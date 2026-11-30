@@ -50,3 +50,4 @@ bolderwood/*.csv
 # scheitert hier ab ~1 MB. "bolderwood_io.py --qc-images" erzeugt sie neu.
 bolderwood/QC_scene*.png
 Paper_ODT/Hecken_Paper/lit/pdf/
+Paper_ODT/Forst_Benchmark_Paper/zenodo/*.zip
