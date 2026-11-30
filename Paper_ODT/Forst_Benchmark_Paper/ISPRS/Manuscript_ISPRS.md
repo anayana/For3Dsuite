@@ -25,9 +25,9 @@ band made least-squares fits fail at any coverage, whereas RANSAC fitting was un
 Kasa fitting needed 225° for 80 % within 2 cm; with surrounding points left in, only RANSAC
 approached this. Running 3DFin on twelve real plots with partial coverage, 88 % of accepted
 diameters were within 2 cm, but about half the stems received a diameter with four to six
-spread scan positions. At plot level, basal area from all estimates was within 2.5 % of the truth with
-four or more spread positions, whereas the accepted 3DFin diameters alone underestimated basal area by
-38–47 % on the real plots. Coverage thresholds must be stated per estimator and segmentation
+spread scan positions. At plot level, all estimates of clean stem points gave basal area within 2.5 %
+of the truth with four or more spread positions; branch points inflated it, and the accepted 3DFin
+diameters alone underestimated it by 38–47 % on the real plots. Coverage thresholds must be stated per estimator and segmentation
 quality, rejected stems must be reported or imputed, and scan positions should be spread rather than added.
 
 **Keywords:** Terrestrial laser scanning; Diameter at breast height; Occlusion; Circle fitting; Virtual laser scanning; Scan design
@@ -275,7 +275,8 @@ To assess the consequences at plot level, the basal area of the core stems,
 
 $$G = \frac{\pi}{4} \sum_i \mathrm{DBH}_i^2, \qquad (7)$$
 
-was computed for each HELIOS++ configuration (a) from all successful Kasa and RANSAC estimates and (b) from
+was computed for each HELIOS++ configuration, including the stand with branches (S1b-B), (a) from all
+successful Kasa and RANSAC estimates and (b) from
 the estimates of stems that pass the 3DFin sector rule; stems without an (accepted) diameter contribute
 zero, as they would in an inventory that relies on these diameters. The relative difference to the true
 basal area is averaged over the repetitions of a configuration (`scripts/paperC_basal_area.py`). On the
@@ -490,6 +491,12 @@ underestimate basal area by 51 % (S1a 21 %, S1b 30 %).
 estimates ("all") or only stems that pass the 3DFin sector rule ("rule"; share of accepted stems in %
 in brackets). Stems without an (accepted) diameter contribute zero. Random: mean of 10 draws.
 
+With branches crossing the breast-height band (S1b-B), retaining all estimates no longer gives an
+accurate total. Because branch points pull the fitted circles outwards, the basal area from Kasa fits
+is 360–560 % too high in every configuration. RANSAC limits the error, but still overestimates basal
+area by 12 % and 23 % with four and six grid positions and by 2–7 % with four or six random or clustered
+positions.
+
 On the twelve real plots, the basal area of the stems accepted by 3DFin was within 2.5 % of their
 full-coverage value in every configuration, but these stems carried only 11 %, 47 %, 59 % and 62 % of the
 reference basal area with one, three, four and six spread positions (52 % with four clustered positions).
@@ -556,7 +563,8 @@ share of stems without DBH, and scan designs should aim at more coverage than th
 
 The plot-level analysis shows what this means for inventory totals. Errors of individual diameters
 largely cancel when basal area is summed: with four or more spread positions and all estimates retained,
-simulated basal area was within 2.5 % of the truth. An acceptance rule removes this robustness, because
+simulated basal area was within 2.5 % of the truth, provided the stem points were clean. An acceptance
+rule removes this robustness, because
 rejected stems are missing rather than slightly wrong. On the real plots the accepted diameters
 reproduced the basal area of their own stems within 2.5 %, yet these stems held only about 60 % of the
 plot basal area with four or six spread positions, so that basal area from accepted diameters alone was
@@ -564,8 +572,10 @@ plot basal area with four or six spread positions, so that basal area from accep
 coverage rule is therefore useful only together with a way of filling the gaps: retaining the estimates
 of rejected stems with a quality flag, imputing their diameters, or adding spread scan positions; in the
 simulated stands, six grid positions were needed to bring the deficit below 3 %. Where the aim is the
-plot total rather than individual diameters, retaining all estimates of a robust estimator appears
-preferable to rejecting stems.
+plot total rather than individual diameters and stem points are cleanly segmented, retaining all
+estimates appears preferable to rejecting stems. With branch points in the breast-height slice, however,
+least-squares fits multiplied the simulated basal area and even RANSAC overestimated it by up to 23 %,
+so that clean segmentation is the first requirement for plot totals as well.
 
 The accuracies obtained here are of the same order as those reported for ground-based laser scanning.
 For hand-held mobile scanning, Bauwens et al. (2016) found a DBH bias of −0.08 cm and an RMSE of 1.11 cm,
@@ -619,7 +629,8 @@ scan positions should be spread over the plot; in the simulated stands, four to 
 brought most stems above 180°, while clustering near the centre lost a large part of that benefit in
 dense stands. Fifth, inventories that apply acceptance rules should report the share of rejected
 stems, because the accepted diameters alone can give a misleading impression of completeness; for plot
-totals such as basal area, rejected stems should be imputed or their estimates retained with a flag.
+totals such as basal area, rejected stems should be imputed or, if stem points are clean, their
+estimates retained with a flag.
 
 Several limitations apply. In the HELIOS++ scenes, segmentation was perfect, crowns were absent,
 branches were represented in one scene only and as simple cylinders, the terrain was flat, a single
@@ -649,8 +660,9 @@ as RANSAC with an arc constraint are then the main lever. Scan positions should 
 clustered, especially in dense stands. Coverage rules such as 3DFin's keep the accepted diameters accurate
 but leave many stems without a DBH; the share of rejected stems belongs in every TLS inventory report.
 At plot level the rejected stems matter more than the errors of the accepted ones: basal area summed
-from accepted diameters alone was 38–47 % too low on real plots, whereas all estimates from four or more
-spread positions gave basal area within 2.5 % of the truth.
+from accepted diameters alone was 38–47 % too low on real plots, whereas in the simulations all
+estimates of clean stem points from four or more spread positions gave basal area within 2.5 % of the
+truth; with branch points, retaining all estimates overestimated basal area instead.
 Because the error is controlled by the visible arc rather than by point density, and because thick stems
 need more coverage than thin ones, scan planning for TLS as well as for mobile systems should be based
 on the expected visible arc of the stems that matter most for the inventory.
@@ -669,7 +681,7 @@ During the preparation of this work the author used Claude (Anthropic) in order 
 
 ## Data availability
 
-All result tables underlying the figures and numbers are included in the Zenodo archive (Naya, 2026); simulated scenes are reproducible from the scripts and seeds. The real point clouds are third-party open data and are not redistributed: SegmentedForests (Laino et al., 2026; MIT), LAUT (Gollob et al., 2020b; CC BY 4.0). All scripts used for this study (Monte Carlo, HELIOS++ scenes and evaluation, real-data analyses, 3DFin experiment, bootstrap, basal area and figures) are archived on Zenodo (https://doi.org/10.5281/zenodo.24696927; GPL-3.0-or-later). Third-party software: HELIOS++ 2.2.2 (conda-forge), 3DFin 0.6.0 with dendromatics 0.7.0, scikit-image 0.26, NumPy, SciPy, pandas.
+All result tables underlying the figures and numbers are included in the Zenodo archive (Naya, 2026); simulated scenes are reproducible from the scripts and seeds. The real point clouds are third-party open data and are not redistributed: SegmentedForests (Laino et al., 2026; MIT), LAUT (Gollob et al., 2020b; CC BY 4.0). All scripts used for this study (Monte Carlo, HELIOS++ scenes and evaluation, real-data analyses, 3DFin experiment, bootstrap, basal area and figures) are archived on Zenodo (https://doi.org/10.5281/zenodo.24697003; GPL-3.0-or-later). Third-party software: HELIOS++ 2.2.2 (conda-forge), 3DFin 0.6.0 with dendromatics 0.7.0, scikit-image 0.26, NumPy, SciPy, pandas.
 
 ## Funding
 
@@ -748,7 +760,7 @@ HELIOS++, 3DFin and scikit-image.
 - Molina-Valero, J.A., Martínez-Calvo, A., Ginzo Villamayor, M.J., Novo Pérez, M.A., Álvarez-González, J.G.,
   Montes, F., Pérez-Cruzado, C., 2022. Operationalizing the use of TLS in forest inventories: the R package
   FORTLS. Environmental Modelling & Software 150, 105337. https://doi.org/10.1016/j.envsoft.2022.105337
-- [dataset] Naya, A., 2026. Code and results for: How much of the stem must a terrestrial laser scanner see? Diameter error as a function of circumferential coverage. Zenodo, v2. https://doi.org/10.5281/zenodo.24696927
+- [dataset] Naya, A., 2026. Code and results for: How much of the stem must a terrestrial laser scanner see? Diameter error as a function of circumferential coverage. Zenodo, v3. https://doi.org/10.5281/zenodo.24697003
 - Olofsson, K., Holmgren, J., Olsson, H., 2014. Tree stem and height measurements using terrestrial laser scanning
   and the RANSAC algorithm. Remote Sensing 6 (5), 4323–4344. https://doi.org/10.3390/rs6054323
 - Pueschel, P., Newnham, G., Rock, G., Udelhoven, T., Werner, W., Hill, J., 2013. The influence of scan mode and

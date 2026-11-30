@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """paperC_basal_area.py -- Grundflaeche je Flaeche (m2/ha) aus geschaetzten BHD (Paper C).
 
-HELIOS (S1a-S1c): wahre Grundflaeche der Kernstaemme gegen
+HELIOS (S1a-S1c, S1b-B mit Aesten): wahre Grundflaeche der Kernstaemme gegen
   (a) alle Schaetzungen (fehlgeschlagene Fits fehlen),
   (b) nur Staemme, die die 3DFin-Sektorregel erfuellen (>= 9/16 Sektoren, arc_deg >= 202.5).
 Echte Plots (3DFin, reduzierte Abdeckung): Grundflaeche der akzeptierten 3DFin-BHD gegen die
@@ -21,7 +21,7 @@ G = lambda d_cm: np.pi / 4 * (np.asarray(d_cm, float) / 100) ** 2
 
 def helios():
     rows = []
-    for sc in ("S1a", "S1b", "S1c"):
+    for sc in ("S1a", "S1b", "S1c", "S1b_ast"):              # S1b_ast = S1b-B (Aeste in Brusthoehe)
         h = pd.read_csv(RES / f"helios_{sc}.csv")
         for (lay, n, rep), g in h.groupby(["layout", "n_scans", "rep"]):
             true = G(g.dbh_true_cm).sum()

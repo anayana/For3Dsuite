@@ -16,7 +16,7 @@ HIGHLIGHTS = [
     "Visible stem arc, not point density, controls DBH error from laser scans",
     "Least-squares fits need about 200-225° of visible arc on clean stem points",
     "Branch points ruin least-squares fits at any coverage; RANSAC stays robust",
-    "3DFin sector rule keeps diameters accurate but plot basal area 38-47 % low",
+    "3DFin sector rule keeps diameters accurate but real plot basal area 38-47 % low",
     "Spread scan positions add more coverage than additional clustered positions",
 ]
 KEYWORDS = ["Terrestrial laser scanning", "Diameter at breast height", "Occlusion", "Circle fitting",
@@ -31,8 +31,8 @@ ABBR = ("Abbreviations: CDRC, cumulative degree of ring closure; DBH, diameter a
         "RMSE, root mean square error; SLAM, simultaneous localization and mapping; "
         "TLS, terrestrial laser scanning.")
 OWN = ("- [dataset] Naya, A., 2026. Code and results for: How much of the stem must a terrestrial laser "
-       "scanner see? Diameter error as a function of circumferential coverage. Zenodo, v2. "
-       "https://doi.org/10.5281/zenodo.24696927")
+       "scanner see? Diameter error as a function of circumferential coverage. Zenodo, v3. "
+       "https://doi.org/10.5281/zenodo.24697003")
 
 
 def refs(r):
@@ -77,7 +77,7 @@ def main():
     assert len(done) == len(figs) + len(tabs), done
     body = "\n\n".join(out)
     data = (section(s, "Data availability") + " " + section(s, "Code availability")).replace("\n", " ")
-    data = data.replace("Zenodo archive (https://doi.org/10.5281/zenodo.24696927)", "Zenodo archive (Naya, 2026)", 1)
+    data = data.replace("Zenodo archive (https://doi.org/10.5281/zenodo.24697003)", "Zenodo archive (Naya, 2026)", 1)
     body = re.sub(r"\(see Data availability statement\)", "(Naya, 2026; see Data availability)", body)
     md = f"""---
 title: "{title}"
