@@ -29,3 +29,8 @@
 
 ## Paper B (Journal of Cultural Heritage)
 - Eingereicht 06.11.2026, Manuskript-Nr. CULHER-D-26-02461. Details: `Paper_ODT/Heritage_Toolkit_Paper/PLAN.md`.
+
+## Paper A (Computers & Geosciences)
+- Eingereicht 30.11.2026, 22:16, Research Paper, Abo-Weg (keine Gebühr), Preprint auf SSRN: ja.
+  Manuskriptnummer folgt mit der Bestätigungsmail. Dateien: `Paper_ODT/Panorama_Pipeline_Paper/`.
+  Status: Editorial Manager https://www.editorialmanager.com/cageo/ (Link beim Nutzer geprüft).
