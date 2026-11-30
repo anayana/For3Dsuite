@@ -32,5 +32,5 @@
 
 ## Paper A (Computers & Geosciences)
 - Eingereicht 30.11.2026, 22:16, Research Paper, Abo-Weg (keine Gebühr), Preprint auf SSRN: ja.
-  Manuskriptnummer folgt mit der Bestätigungsmail. Dateien: `Paper_ODT/Panorama_Pipeline_Paper/`.
+  Manuskript-Nr. **CAGEO-D-26-02346**. Dateien: `Paper_ODT/Panorama_Pipeline_Paper/`.
   Status: Editorial Manager https://www.editorialmanager.com/cageo/ (Link beim Nutzer geprüft).
