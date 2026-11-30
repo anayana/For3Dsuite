@@ -189,3 +189,7 @@ Prüft, ob die Schwellen aus S1/S2 auf echte Rinde/Äste übertragbar sind.
   Problem werde durch bessere MLS-Systeme und schnellere TLS kleiner. Neueinreichung bei Forestry ausgeschlossen.
 - Neue Zielzeitschrift: **European Journal of Forest Research** (Springer, Hybrid, ohne Pflichtgebühr;
   JCR 2024 Q1 Forestry laut Peeref). Einreichfassung in `EJFR/` (`scripts/paperC_ejfr.py`).
+- Ziel geändert (13.11.2026): **ISPRS Journal of Photogrammetry and Remote Sensing** (Elsevier, hybrid).
+  Einreichfassung nach Guide for Authors in `ISPRS/` (`scripts/paperC_isprs.py`): Manuskript (docx/pdf),
+  Highlights, Anschreiben. Offen vor Einreichung: volle Postanschrift, Elsevier-Formular Interessenkonflikte,
+  Farbe nur online, KI-Erklärung bestätigen, Zenodo-Titel prüfen. Einreichung: noch nicht vermerkt.
