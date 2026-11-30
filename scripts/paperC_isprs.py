@@ -30,8 +30,9 @@ ABBR = ("Abbreviations: CDRC, cumulative degree of ring closure; DBH, diameter a
         "MLS, mobile laser scanning; PLS, personal laser scanning; RANSAC, random sample consensus; "
         "RMSE, root mean square error; SLAM, simultaneous localization and mapping; "
         "TLS, terrestrial laser scanning.")
-OWN = ("- [dataset] Naya, A., 2026. Code and results for: \"How much of the stem must a terrestrial laser "
-       "scanner see?\" Zenodo, v1. https://doi.org/10.5281/zenodo.23911186")
+OWN = ("- [dataset] Naya, A., 2026. Code and results for: How much of the stem must a terrestrial laser "
+       "scanner see? Diameter error as a function of circumferential coverage. Zenodo, v2. "
+       "https://doi.org/10.5281/zenodo.24696927")
 
 
 def refs(r):
@@ -76,7 +77,7 @@ def main():
     assert len(done) == len(figs) + len(tabs), done
     body = "\n\n".join(out)
     data = (section(s, "Data availability") + " " + section(s, "Code availability")).replace("\n", " ")
-    data = data.replace("Zenodo archive (https://doi.org/10.5281/zenodo.23911186)", "Zenodo archive (Naya, 2026)", 1)
+    data = data.replace("Zenodo archive (https://doi.org/10.5281/zenodo.24696927)", "Zenodo archive (Naya, 2026)", 1)
     body = re.sub(r"\(see Data availability statement\)", "(Naya, 2026; see Data availability)", body)
     md = f"""---
 title: "{title}"

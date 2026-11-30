@@ -193,3 +193,5 @@ Prüft, ob die Schwellen aus S1/S2 auf echte Rinde/Äste übertragbar sind.
   Einreichfassung nach Guide for Authors in `ISPRS/` (`scripts/paperC_isprs.py`): Manuskript (docx/pdf),
   Highlights, Anschreiben. Offen vor Einreichung: volle Postanschrift, Elsevier-Formular Interessenkonflikte,
   Farbe nur online, KI-Erklärung bestätigen, Zenodo-Titel prüfen. Einreichung: noch nicht vermerkt.
+- Zenodo v2 veröffentlicht (30.11.2026): doi:10.5281/zenodo.24696927 (Concept-DOI 10.5281/zenodo.23911185),
+  mit Grundflächen-Auswertung, Abbildungen in Paper-Nummerierung. Paper zitiert v2.

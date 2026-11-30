@@ -36,7 +36,7 @@ complements the recent simulation study of hand-held trajectories by Kuželka (2
 addressing static scan positions, the choice of estimator and the acceptance rules of processing
 software.
 
-All code and result tables are archived on Zenodo (https://doi.org/10.5281/zenodo.23911186); all
+All code and result tables are archived on Zenodo (https://doi.org/10.5281/zenodo.24696927); all
 third-party data are openly licensed.
 
 The manuscript is original, has not been published and is not under consideration elsewhere. The

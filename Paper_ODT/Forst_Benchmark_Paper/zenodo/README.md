@@ -12,6 +12,9 @@ Result tables: CC BY 4.0.
   - `paperC_bootstrap.py`, `paperC_basal_area.py` (plot-level basal area, Table 3), `paperC_figures.py` (Figures 1–7 from the result tables)
   - Breast-height band extraction from the original point clouds: `ext_band.py`
 - `results/` – all result tables behind the paper.
+- `figures/` – Figures 1–7 as in the paper (PDF and PNG).
+- `workflows/` – CI workflows used for the 3DFin and Hough runs and for downloading the open data
+  (with `ci_fetch_one.py`, `zenodo_zip_pick.py`; `paperC_merge_recompute.py` merges their results).
 
 ## Third-party data (not included; cite and download from the original sources)
 - SegmentedForests: Laino et al. (2026), doi:10.5281/zenodo.17396681 (MIT)

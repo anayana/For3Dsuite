@@ -11,13 +11,13 @@
 Stem diameters at breast height (DBH) are derived from terrestrial laser scanning (TLS) data by fitting circles or cylinders
 to stem points, but occlusion leaves each stem partly hidden. Algorithms apply coverage rules — 3DFin accepts a
 diameter only if at least 9 of 16 angular sectors (202.5°) contain points — yet the required coverage
-has not been quantified. We combined a Monte Carlo experiment (six estimators, seven
-perturbations), HELIOS++ simulations of three stands (400–1200 stems ha⁻¹) with geometrically computed visible arc, a stand with branches at breast
-height, and two open real datasets. For round stems without outliers, 45–180° of visible arc gave a
+has not been quantified. We combined a Monte Carlo experiment (six estimators including random sample
+consensus (RANSAC), seven perturbations), HELIOS++ simulations of three stands (400–1200 stems ha⁻¹) with geometrically computed visible arc, a stand with branches at breast
+height, and two open real datasets. For round stems without outliers, least-squares and RANSAC fits needed 45–180° of visible arc for a
 DBH root mean square error (RMSE) ≤ 2 cm; non-circularity raised this to 157.5–202.5° for 40 cm stems; with outliers, only
 robust estimators reached it. In simulated stands 82 % of stems were within 2 cm at 180–225° and
 over 90 % beyond 225°; the 3DFin rule corresponds to a median of 190°. Branches in the breast-height
-band made least-squares fits fail at any coverage, whereas random sample consensus (RANSAC) fitting was unaffected. On 458 real stems
+band made least-squares fits fail at any coverage, whereas RANSAC fitting was unaffected. On 458 real stems
 Kasa fitting needed 225° for 80 % within 2 cm; with surrounding points left in, only RANSAC
 approached this. Running 3DFin on twelve real plots with partial coverage, 88 % of accepted
 diameters were within 2 cm, but about half the stems received a diameter with four to six
@@ -378,7 +378,7 @@ When branches, understorey and unlabelled points within 30 cm (SegmentedForests)
 remain (Fig. 6b, c), the least-squares fits saturate: at full coverage only
 55 % (Kasa) and 64 % (geometric) of SegmentedForests stems are within 2 cm, and 35–38 % of LAUT trees
 against field DBH. RANSAC rises with coverage to 84 % (SegmentedForests) and 62 % (LAUT) and is the
-best estimator from about 112° on, reproducing the outlier scenario of the Monte Carlo experiment (Section 3.1) on real data. The
+best estimator from 112.5° on, reproducing the outlier scenario of the Monte Carlo experiment (Section 3.1) on real data. The
 lower LAUT values include field-measurement error and the absence of any segmentation. Bootstrap 80 % points
 (95 % CI) on SegmentedForests: Kasa 225° (225–270°), cylinder 270° (270°), geometric 270° (270–315°),
 RANSAC and Huber 315° (270–315° for Huber); with surrounding points only RANSAC at 360° (315–360°);
@@ -424,7 +424,7 @@ four spread positions, 49 % of the stems carried 59 % of the basal area.
 
 The coverage needed for a reliable DBH is not a single number. Under ideal conditions least-squares
 circle fits reached an RMSE of 2 cm with less than half of the circumference visible, whereas
-non-circular cross-sections raised the requirement to 160–200° for 40 cm stems, and outliers prevented
+non-circular cross-sections raised the requirement to 157.5–202.5° for 40 cm stems, and outliers prevented
 least-squares fits from reaching it at any coverage (Fig. 1). The threshold is therefore a property of
 the estimator and of the expected cross-section rather than of the point cloud alone. For least-squares
 fits of clean stem points, the simulations confirm the guideline of Li et al. (2021) that a CDRC of
@@ -436,7 +436,7 @@ line with the negative DBH bias that Bauwens et al. (2016) found for all scannin
 attributed to bark roughness and non-circular cross-sections.
 
 The required coverage also grows with stem diameter. In the simulated stands, stems of 40 cm or more
-reached the 80 % level only beyond 270°, whereas stems below 20 cm reached it at 135–180° (Section
+reached the 80 % level only beyond 270° (79.9 % at 225–270°), whereas stems below 20 cm reached it at 135–180° (Section
 3.3). A rule expressed as a fixed angle is therefore stricter than necessary
 for thin stems and too lenient for thick ones, at least where cross-sections deviate from a circle. In
 absolute terms the effect is plausible: the same relative non-circularity displaces the fitted circle by
@@ -581,14 +581,14 @@ on the expected visible arc of the stems that matter most for the inventory.
 ## Code availability
 
 All scripts used for this study (Monte Carlo, HELIOS++ scenes and evaluation, real-data analyses,
-3DFin experiment, bootstrap and figures) are archived on Zenodo (https://doi.org/10.5281/zenodo.23911186; GPL-3.0-or-later).
+3DFin experiment, bootstrap, basal area and figures) are archived on Zenodo (https://doi.org/10.5281/zenodo.24696927; GPL-3.0-or-later).
 Third-party software: HELIOS++ 2.2.2 (conda-forge), 3DFin 0.6.0 with dendromatics 0.7.0,
 scikit-image 0.26, NumPy, SciPy, pandas.
 
 ## Data availability
 
 All result tables underlying the figures and numbers are included in the Zenodo archive
-(https://doi.org/10.5281/zenodo.23911186); simulated scenes are reproducible from the scripts and seeds. The real point clouds
+(https://doi.org/10.5281/zenodo.24696927); simulated scenes are reproducible from the scripts and seeds. The real point clouds
 are third-party open data and are not redistributed: SegmentedForests (Laino et al., 2026; MIT), LAUT (Gollob et al., 2020b; CC BY 4.0).
 
 ## Declaration of competing interest
