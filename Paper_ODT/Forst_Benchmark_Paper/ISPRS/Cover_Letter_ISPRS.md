@@ -28,7 +28,9 @@ The results are directly relevant to forest inventory practice: the required cov
 estimator and on how well stem points are separated from branches; least-squares fits fail at any
 coverage when branch points remain, whereas an arc-constrained RANSAC does not; the 202.5° rule keeps
 accepted diameters accurate but leaves about half of the stems without a diameter even with four to
-six spread scan positions; and spreading scan positions matters more than adding them. The manuscript
+six spread scan positions, so that plot basal area from accepted diameters alone is 38–47 % too low on
+real plots, whereas all estimates from four or more spread positions give basal area within 2.5 %; and
+spreading scan positions matters more than adding them. The manuscript
 also discusses why the coverage question remains relevant for mobile and personal laser scanning, and it
 complements the recent simulation study of hand-held trajectories by Kuželka (2025) in this journal by
 addressing static scan positions, the choice of estimator and the acceptance rules of processing

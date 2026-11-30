@@ -14,7 +14,7 @@ P = REPO / "Paper_ODT" / "Forst_Benchmark_Paper"
 SCRIPTS = ["arc_error_mc.py", "arc_error_mc_real.py", "dbh_methods.py", "inventory_from_cloud.py",
            "validate_detection_gt.py", "helios_run.py", "ext_band.py",
            "paperC_scene.py", "paperC_run.py", "paperC_pack.py", "paperC_eval.py", "paperC_real.py",
-           "paperC_laut.py", "paperC_3dfin_real.py", "paperC_bootstrap.py", "paperC_figures.py"]
+           "paperC_laut.py", "paperC_3dfin_real.py", "paperC_bootstrap.py", "paperC_basal_area.py", "paperC_figures.py"]
 
 
 def main():

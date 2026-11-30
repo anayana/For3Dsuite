@@ -21,8 +21,10 @@ band made least-squares fits fail at any coverage, whereas random sample consens
 Kasa fitting needed 225° for 80 % within 2 cm; with surrounding points left in, only RANSAC
 approached this. Running 3DFin on twelve real plots with partial coverage, 88 % of accepted
 diameters were within 2 cm, but about half the stems received a diameter with four to six
-spread scan positions. Coverage thresholds must be stated per estimator and segmentation
-quality, rejected stems must be reported, and scan positions should be spread rather than added.
+spread scan positions. At plot level, basal area from all estimates was within 2.5 % of the truth with
+four or more spread positions, whereas the accepted 3DFin diameters alone underestimated basal area by
+38–47 % on the real plots. Coverage thresholds must be stated per estimator and segmentation
+quality, rejected stems must be reported or imputed, and scan positions should be spread rather than added.
 
 **Keywords:** terrestrial laser scanning; diameter at breast height; occlusion; circle fitting;
 scan design; HELIOS++; forest inventory
@@ -93,8 +95,8 @@ quantified.
 This study therefore asks: (i) how does the DBH error of common estimators depend on the visible arc,
 and how is this modified by non-circular stems, outliers, branches and registration offsets; (ii) does
 a sector-based rule such as that of 3DFin correspond to a meaningful coverage threshold, and what does
-it cost in completeness; and (iii) which scan designs achieve the required coverage in stands of
-different density? We combine three levels of evidence: a Monte Carlo experiment in which coverage,
+it cost in completeness; (iii) which scan designs achieve the required coverage in stands of
+different density; and (iv) how do diameter errors and acceptance rules propagate to plot-level basal area? We combine three levels of evidence: a Monte Carlo experiment in which coverage,
 cross-section shape, outliers and registration errors are controlled; virtual laser scanning of three
 simulated stands and of one stand with branches at breast height with HELIOS++ (Winiwarter et al.,
 2022), in which the visible arc of every stem is known geometrically; and two open real datasets,
@@ -266,6 +268,17 @@ confidence intervals for the shares and for the 80 % point were therefore obtain
 bootstrap that resamples stems with replacement and keeps all cases of a drawn stem together
 (B = 300; `scripts/paperC_bootstrap.py`).
 
+To assess the consequences at plot level, the basal area of the core stems,
+
+$$G = \frac{\pi}{4} \sum_i \mathrm{DBH}_i^2, \qquad (7)$$
+
+was computed for each HELIOS++ configuration (a) from all successful Kasa and RANSAC estimates and (b) from
+the estimates of stems that pass the 3DFin sector rule; stems without an (accepted) diameter contribute
+zero, as they would in an inventory that relies on these diameters. The relative difference to the true
+basal area is averaged over the repetitions of a configuration (`scripts/paperC_basal_area.py`). On the
+real plots the same comparison uses the diameters accepted by 3DFin under reduced coverage and the
+full-coverage 3DFin reference.
+
 ## 3. Results
 
 ### 3.1 Monte Carlo
@@ -388,6 +401,25 @@ diameters come from stems with less than 180° visible. On real plots the sector
 intended — it filters poorly covered stems — but at the price of completeness: with four spread
 positions half of the reference stems receive no DBH.
 
+### 3.7 Plot-level basal area
+
+Table 3 shows how the stem-level results propagate to the basal area of the plot. When all estimates are
+used, the basal area from Kasa fits is within 2.5 % of the true value with four or more grid positions in
+all three stands (RANSAC within 2.4 %): errors of single diameters largely cancel in the sum. A single
+position underestimates basal area by 2 %, 11 % and 32 % in S1b, S1a and S1c, because stems without a
+usable fit are missing and short arcs bias the Kasa fit. If only diameters that pass the 3DFin sector
+rule are kept, the picture changes: with one position 10–11 % of the stems pass and basal area is 91 %
+too low; with four grid positions 79–91 % pass and basal area is 6–16 % too low; six grid positions
+reduce the deficit to 2–3 %. Clustering costs most in the dense stand, where four clustered positions
+underestimate basal area by 51 % (S1a 21 %, S1b 30 %).
+
+On the twelve real plots, the basal area of the stems accepted by 3DFin was within 2.5 % of their
+full-coverage value in every configuration, but these stems carried only 11 %, 47 %, 59 % and 62 % of the
+reference basal area with one, three, four and six spread positions (52 % with four clustered positions).
+Plot basal area from accepted diameters alone was therefore 89 %, 54 %, 41 % and 38 % too low, and 47 %
+too low with four clustered positions. Accepted stems were thicker than rejected ones on average: with
+four spread positions, 49 % of the stems carried 59 % of the basal area.
+
 ## 4. Discussion
 
 The coverage needed for a reliable DBH is not a single number. Under ideal conditions least-squares
@@ -445,6 +477,19 @@ diameter, and a quarter of the stems with more than 315° visible were still rej
 rejected stems are measured otherwise or imputed, inventories that rely on such rules should report the
 share of stems without DBH, and scan designs should aim at more coverage than the nominal 202.5°.
 
+The plot-level analysis shows what this means for inventory totals. Errors of individual diameters
+largely cancel when basal area is summed: with four or more spread positions and all estimates retained,
+simulated basal area was within 2.5 % of the truth. An acceptance rule removes this robustness, because
+rejected stems are missing rather than slightly wrong. On the real plots the accepted diameters
+reproduced the basal area of their own stems within 2.5 %, yet these stems held only about 60 % of the
+plot basal area with four or six spread positions, so that basal area from accepted diameters alone was
+38–41 % too low (Section 3.7). For stand-level quantities such as basal area, volume or biomass, a
+coverage rule is therefore useful only together with a way of filling the gaps: retaining the estimates
+of rejected stems with a quality flag, imputing their diameters, or adding spread scan positions; in the
+simulated stands, six grid positions were needed to bring the deficit below 3 %. Where the aim is the
+plot total rather than individual diameters, retaining all estimates of a robust estimator appears
+preferable to rejecting stems.
+
 The accuracies obtained here are of the same order as those reported for ground-based laser scanning.
 For hand-held mobile scanning, Bauwens et al. (2016) found a DBH bias of −0.08 cm and an RMSE of 1.11 cm,
 with the full cross-section scanned for 91 % of the trees, and Ryding et al. (2015) an RMSE of 1.5 cm
@@ -496,7 +541,8 @@ stems, about 200–225° of visible arc should be the target, more for thick or 
 scan positions should be spread over the plot; in the simulated stands, four to six positions on a grid
 brought most stems above 180°, while clustering near the centre lost a large part of that benefit in
 dense stands. Fifth, inventories that apply acceptance rules should report the share of rejected
-stems, because the accepted diameters alone can give a misleading impression of completeness.
+stems, because the accepted diameters alone can give a misleading impression of completeness; for plot
+totals such as basal area, rejected stems should be imputed or their estimates retained with a flag.
 
 Several limitations apply. In the HELIOS++ scenes, segmentation was perfect, crowns were absent,
 branches were represented in one scene only and as simple cylinders, the terrain was flat, a single
@@ -525,6 +571,9 @@ Without clean segmentation, no amount of coverage rescues least-squares fits; ro
 as RANSAC with an arc constraint are then the main lever. Scan positions should be spread rather than
 clustered, especially in dense stands. Coverage rules such as 3DFin's keep the accepted diameters accurate
 but leave many stems without a DBH; the share of rejected stems belongs in every TLS inventory report.
+At plot level the rejected stems matter more than the errors of the accepted ones: basal area summed
+from accepted diameters alone was 38–47 % too low on real plots, whereas all estimates from four or more
+spread positions gave basal area within 2.5 % of the truth.
 Because the error is controlled by the visible arc rather than by point density, and because thick stems
 need more coverage than thin ones, scan planning for TLS as well as for mobile systems should be based
 on the expected visible arc of the stems that matter most for the inventory.
@@ -621,6 +670,23 @@ arc; real-data values are retained arcs. "–": 80 % not reached at any arc.
 | SegmentedForests, stem points (458 stems) | 225 (225–270) | 270 (270–315) | 315 (315) | 270 (270) | 315 (270–315) | – |
 | SegmentedForests, with surroundings (458 stems) | – | – | 360 (315–360) | – | – | – |
 | LAUT, field DBH (460 trees) | – | – | – | – | – | – |
+
+**Table 3.** Relative error (%) of plot basal area in the HELIOS++ stands for the Kasa fit, using all
+estimates ("all") or only stems that pass the 3DFin sector rule ("rule"; share of accepted stems in %
+in brackets). Stems without an (accepted) diameter contribute zero. Random: mean of 10 draws.
+
+| Configuration | S1a all | S1a rule | S1b all | S1b rule | S1c all | S1c rule |
+|----------------|--------|-----------|--------|-----------|--------|-----------|
+| Grid, 1 | −11.1 | −90.8 (11) | −2.1 | −91.4 (10) | −31.7 | −90.7 (10) |
+| Grid, 2 | −0.4 | −63.2 (38) | −8.2 | −63.7 (32) | −2.9 | −68.8 (30) |
+| Grid, 3 | +1.5 | −37.6 (64) | −2.9 | −41.5 (55) | +4.0 | −33.9 (60) |
+| Grid, 4 | +2.1 | −5.7 (91) | +1.5 | −15.5 (79) | +2.4 | −12.8 (83) |
+| Grid, 6 | +1.9 | −2.6 (96) | +1.3 | −2.8 (95) | +2.5 | −2.0 (94) |
+| Grid, 9 | +0.5 | +0.5 (100) | +0.5 | +0.5 (100) | +2.4 | +2.0 (99) |
+| Clustered, 4 | +2.7 | −21.0 (70) | −0.7 | −29.9 (65) | +6.9 | −51.3 (49) |
+| Clustered, 6 | +2.0 | −0.9 (95) | −1.0 | −16.1 (79) | −1.2 | −19.0 (79) |
+| Random, 4 | +1.9 | −9.6 (89) | +0.1 | −17.0 (81) | +0.3 | −21.2 (76) |
+| Random, 6 | +1.6 | −0.7 (97) | +0.8 | −6.1 (93) | +0.9 | −10.0 (88) |
 
 ## References
 
