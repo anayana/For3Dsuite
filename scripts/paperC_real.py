@@ -31,16 +31,30 @@ ARCS = [45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 270, 315, 360]
 METHODS = ["kreisfit", "geofit", "ransac", "zylinder", "hough", "robust"]
 
 
+UMETHODS = {"geou": False, "geourob": True}   # geometrischer Fit + Unsicherheit u (paperC_uncert); rob = auf RANSAC-Inliern
+
+
 def estimate(pts, methods=None):
-    """BHD je Verfahren; methods = Teilmenge von METHODS (Neuberechnung einzelner Spalten)."""
+    """BHD je Verfahren; methods = Teilmenge von METHODS (Neuberechnung einzelner Spalten).
+    Fuer geou/geourob kommt zusaetzlich <m>_u (Unsicherheit des BHD in cm) zurueck."""
     methods = methods or METHODS
     sl = pts[np.abs(pts[:, 2] - 1.3) <= .25]
     if len(sl) < 12:
-        return {m: None for m in methods}
+        return {k: None for m in methods for k in ([m, m + "_u", m + "_uc", m + "_span"] if m in UMETHODS else [m])}
+    out = {}
+    for m in [m for m in methods if m in UMETHODS]:
+        import paperC_uncert as pu
+        e, u, sp, uc = pu.estimate_with_u(sl, robust=UMETHODS[m])
+        out[m] = None if e is None else round(e, 1)
+        out[m + "_u"] = None if u is None else round(u, 2)
+        out[m + "_uc"] = None if uc is None else round(uc, 3)
+        out[m + "_span"] = None if sp is None else round(sp, 1)
+    methods = [m for m in methods if m not in UMETHODS]
     f = {"kreisfit": lambda: dm.m_kreisfit(sl)[0], "geofit": lambda: dm.m_geofit(sl), "ransac": lambda: dm.m_ransac(sl)[0],
          "zylinder": lambda: dm.m_zylinder(pts[(pts[:, 2] >= 1.0) & (pts[:, 2] <= 1.6)])[0],
          "hough": lambda: m_hough(sl), "robust": lambda: m_robust(sl)}
-    return {m: f[m]() for m in methods}
+    out.update({m: f[m]() for m in methods})
+    return out
 
 
 def main():
@@ -91,8 +105,8 @@ def main():
                     X = S[keep]
                 est = estimate(X, meth)
                 row = {"stem": ci, "ref_dbh_cm": round(ref, 2), "arc_deg": th, "rep": rep, "n_pts": int(keep.sum())}
-                for m in meth:
-                    row[f"{m}_cm"] = "" if est[m] is None else est[m]
+                for m, v in est.items():
+                    row[f"{m}_cm"] = "" if v is None else v
                 rows.append(row)
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="") as fh:

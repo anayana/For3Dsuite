@@ -36,6 +36,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import dbh_methods as dm                                   # noqa: E402
 from arc_error_mc_real import m_hough, m_robust            # noqa: E402
+import paperC_uncert as pu                                 # noqa: E402
 
 NS = [1, 2, 3, 4, 6, 9]
 N_RANDOM = 10
@@ -159,7 +160,14 @@ def main():
                 if "zylinder" in methods: est["zylinder"] = dm.m_zylinder(pts[(z >= 1.0) & (z <= 1.6)])[0]
                 if "hough" in methods: est["hough"] = m_hough(sl)
                 if "robust" in methods: est["robust"] = m_robust(sl)
-            for m in methods:
+                for m, rob in (("geou", False), ("geourob", True)):      # geometrischer Fit + Unsicherheit
+                    if m in methods:
+                        e_, u_, sp_, uc_ = pu.estimate_with_u(sl, robust=rob)
+                        est[m] = None if e_ is None else round(e_, 1)
+                        est[m + "_u"] = None if u_ is None else round(u_, 2)
+                        est[m + "_uc"] = None if uc_ is None else round(uc_, 3)
+                        est[m + "_span"] = None if sp_ is None else round(sp_, 1)
+            for m in [k for m in methods for k in ([m, m + "_u", m + "_uc", m + "_span"] if m in ("geou", "geourob") else [m])]:
                 v = est.get(m)
                 row[f"{m}_cm"] = "" if v is None else v
             rows.append(row)

@@ -82,7 +82,7 @@ def main():
             est = estimate(S, meth)
             row = {**base, "kind": "observed", "arc_sec_deg": sec, "arc5_deg": a5,
                    "center_off_m": round(float(np.hypot(cx - t.X, cy - t.Y)), 3)}
-            row.update({f"{m}_cm": ("" if est[m] is None else est[m]) for m in meth})
+            row.update({f"{m}_cm": ("" if v is None else v) for m, v in est.items()})
             rows.append(row)
             if a5 >= 330:
                 for th in ARCS:
@@ -91,7 +91,7 @@ def main():
                         keep = np.abs((ang - mid + 180) % 360 - 180) <= th / 2
                         e = estimate(S[keep], meth)
                         rr = {**base, "kind": "reduced", "arc_sec_deg": th, "arc5_deg": th, "center_off_m": row["center_off_m"], "rep": rep}
-                        rr.update({f"{m}_cm": ("" if e[m] is None else e[m]) for m in meth})
+                        rr.update({f"{m}_cm": ("" if v is None else v) for m, v in e.items()})
                         rows.append(rr)
         print(f"Plot {pid}: {len(trees)} Baeume", flush=True)
     keys = sorted({k for r in rows for k in r}, key=lambda k: (k not in rows[0], k))

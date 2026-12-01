@@ -94,7 +94,7 @@ def top_peak(acc, radii):
     return row, col, radii[ri]
 
 
-def m_hough(sl):
+def m_hough(sl, px1=.01, normalize=True):
     """Kreis-Hough mit scikit-image (hough_circle, normalisierte Akkumulatoren),
     zweistufig: grob auf 1-cm-Raster ueber alle Radien R_MIN..R_MAX (Akkumulator ueber
     den Bildrand hinaus, damit Zentren kurzer Boegen ausserhalb der Punkte liegen
@@ -108,16 +108,16 @@ def m_hough(sl):
         ok = (ij >= 0).all(1) & (ij < size).all(1)
         img = np.zeros((size, size), bool); img[ij[ok, 0], ij[ok, 1]] = True
         return img
-    px = .01; lo = p.min(axis=0) - .02
+    px = px1; lo = p.min(axis=0) - .02
     size = int(np.ptp(p, axis=0).max() / px) + 5
-    if size > 300: return None
+    if size > int(round(3.0 / px)): return None
     radii = np.arange(int(dm.R_MIN / px), int(dm.R_MAX / px) + 1)
-    pk = top_peak(hough_circle(raster(px, lo, size), radii, normalize=True, full_output=True), radii)
+    pk = top_peak(hough_circle(raster(px, lo, size), radii, normalize=normalize, full_output=True), radii)
     if pk is None: return None
     pad = radii.max(); c0 = lo + (np.array(pk[:2]) - pad + .5) * px; r0 = float(pk[2]) * px
     px = .0025; half = r0 + .03; lo = c0 - half; size = int(2 * half / px) + 1
     radii = np.arange(max(int(dm.R_MIN / px), int((r0 - .015) / px)), int(min(dm.R_MAX, r0 + .015) / px) + 1)
-    pk = top_peak(hough_circle(raster(px, lo, size), radii, normalize=True), radii)
+    pk = top_peak(hough_circle(raster(px, lo, size), radii, normalize=normalize), radii)
     if pk is None: return None
     r = float(pk[2]) * px
     if r <= dm.R_MIN + 1e-4 or r >= dm.R_MAX - 1e-4: return None
