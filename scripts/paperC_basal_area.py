@@ -12,14 +12,19 @@ Relativer Fehler in %, Mittel ueber Wiederholungen (Zufallsanordnung: 10 Ziehung
 """
 from pathlib import Path
 
+import sys
+
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paperC_uncert as pu                                 # noqa: E402
 
 RES = Path(__file__).resolve().parents[1] / "Paper_ODT" / "Forst_Benchmark_Paper" / "results"
 G = lambda d_cm: np.pi / 4 * (np.asarray(d_cm, float) / 100) ** 2
 
 
-U_MAX = 1.0      # Annahmeregel ueber die Unsicherheit: u <= 1 cm (paperC_uncert)
+U_MAX = 2.0      # Annahmeregel ueber die (kalibrierte) Unsicherheit: u <= 2 cm (paperC_uncert)
 
 
 def imputed(d, acc):
@@ -46,6 +51,11 @@ def helios():
     rows = []
     for sc in ("S1a", "S1b", "S1c", "S1b_ast"):              # S1b_ast = S1b-B (Aeste in Brusthoehe)
         h = pd.read_csv(RES / f"helios_{sc}.csv")
+        fu = RES / f"helios_u_{sc}.csv"                     # Neuberechnung mit Unsicherheit u (nur S1b)
+        if fu.exists():
+            hu = pd.read_csv(fu)
+            h = hu[[c for c in hu if c.startswith("geou") or c in ("layout", "n_scans", "rep", "stem")]].merge(
+                h, on=["layout", "n_scans", "rep", "stem"])
         for (lay, n, rep), g in h.groupby(["layout", "n_scans", "rep"]):
             true = G(g.dbh_true_cm).sum()
             acc = g.arc_deg >= 202.5
@@ -58,7 +68,9 @@ def helios():
             for m in ("geou", "geourob"):                     # Unsicherheit u je Stamm (falls gerechnet)
                 if f"{m}_u_cm" not in g:
                     continue
-                d, u = g[f"{m}_cm"], g[f"{m}_u_cm"]
+                d = g[f"{m}_cm"]
+                u = pd.Series([pu.combine(c, sp, e, pu.K_REAL, pu.EPS0_REAL) if pd.notna(c) and pd.notna(e) else np.nan
+                               for c, sp, e in zip(g[f"{m}_uc_cm"], g[f"{m}_span_cm"].fillna(0), d)], index=g.index)
                 ua = d.notna() & (u <= U_MAX)
                 r[f"{m}_uacc_pct"] = 100 * ua.mean()
                 r[f"{m}_all_pct"] = 100 * (G(d.fillna(0)).sum() / true - 1)
