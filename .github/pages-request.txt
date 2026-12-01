@@ -1,5 +1,10 @@
-# ISPRS J. Photogramm. Remote Sens.: Guide for Authors
-https://www.sciencedirect.com/journal/isprs-journal-of-photogrammetry-and-remote-sensing/publish/guide-for-authors
-https://www.elsevier.com/journals/isprs-journal-of-photogrammetry-and-remote-sensing/0924-2716/guide-for-authors
-https://www.isprs.org/publications/journal.aspx
-https://www.isprs.org/news/announcements/details.aspx?ID=317
+# Paper C: Zeitaufwand TLS vs. MLS/PLS (offene MDPI-Artikel)
+https://www.mdpi.com/1999-4907/7/6/127/htm
+https://www.mdpi.com/2072-4292/7/1/1095/htm
+https://www.mdpi.com/2072-4292/12/9/1509/htm
+https://www.mdpi.com/1999-4907/9/7/395/htm
+https://www.mdpi.com/1999-4907/10/3/277/htm
+https://www.mdpi.com/2072-4292/12/20/3327/htm
+https://www.mdpi.com/2306-5729/5/4/103/htm
+https://www.mdpi.com/2072-4292/11/13/1602/htm
+https://hrcak.srce.hr/file/366543
