@@ -52,7 +52,10 @@ def estimate(pts, methods=None):
     methods = [m for m in methods if m not in UMETHODS]
     f = {"kreisfit": lambda: dm.m_kreisfit(sl)[0], "geofit": lambda: dm.m_geofit(sl), "ransac": lambda: dm.m_ransac(sl)[0],
          "zylinder": lambda: dm.m_zylinder(pts[(pts[:, 2] >= 1.0) & (pts[:, 2] <= 1.6)])[0],
-         "hough": lambda: m_hough(sl), "robust": lambda: m_robust(sl)}
+         "hough": lambda: m_hough(sl), "robust": lambda: m_robust(sl),
+         # Empfindlichkeit (paperC_sensitivity.py): andere Einstellungen
+         "hough_raw": lambda: m_hough(sl, normalize=False), "ransac6": lambda: dm.m_ransac(sl, tol=.006)[0],
+         "ransac24": lambda: dm.m_ransac(sl, tol=.024)[0]}
     out.update({m: f[m]() for m in methods})
     return out
 

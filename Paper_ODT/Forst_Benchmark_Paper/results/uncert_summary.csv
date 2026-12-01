@@ -1,0 +1,7 @@
+dataset,variant,n,valid_pct,cov1_MC_pct,cov2_MC_pct,cov1_calibrated_pct,cov2_calibrated_pct,auc_u,auc_arc,arc_rule_acc_pct,arc_rule_within2_pct,arc_u_rule_acc_pct,arc_u_rule_within2_pct
+"SegmentedForests, stem points",geou,22546,82.045,37.031,58.299,73.738,86.676,0.768,0.835,49.006,80.777,32.773,93.111
+"SegmentedForests, stem points",geourob,25289,92.027,21.112,35.221,45.356,65.732,0.707,0.759,44.177,72.879,33.983,83.616
+"SegmentedForests, with surroundings",geou,24236,88.195,23.304,40.023,56.771,75.404,0.818,0.729,46.394,53.362,19.686,91.364
+"SegmentedForests, with surroundings",geourob,25794,93.865,19.57,32.562,41.572,59.518,0.702,0.746,43.692,68.74,33.19,79.769
+LAUT (field DBH),geou,15310,95.093,16.865,34.422,52.992,78.694,0.793,0.562,58.406,35.63,19.484,66.678
+LAUT (field DBH),geourob,15556,96.621,19.022,36.192,47.454,69.504,0.745,0.613,57.92,55.738,35.048,71.148

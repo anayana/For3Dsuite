@@ -30,6 +30,9 @@ import dbh_methods as dm                                   # noqa: E402
 BIN_DEG = 5.0
 K_CAL = 1.0          # Faktor auf den Schranken-Term (Monte Carlo, ideal: Verhaeltnis 0,77 -> 1 = vorsichtig)
 EPS0 = 0.094         # Formterm: relativer BHD-Fehler kurzer Boegen bei Achsverhaeltnis U(0.85, 1) (Monte Carlo)
+# Empirisch an SegmentedForests (saubere Stammpunkte) kalibriert, an LAUT unabhaengig geprueft
+# (paperC_uncert_eval.py): echte Querschnitte weichen staerker vom Kreis ab als im Monte Carlo.
+K_REAL, EPS0_REAL = 4.0, 0.25
 
 
 def span_deg(phi):
