@@ -25,7 +25,8 @@ rejected stems reduced the deficit to 4–9 %. A per-stem uncertainty derived fr
 calibrated on one real dataset and tested on another, removed most large errors among accepted stems
 when combined with the sector rule and, used as a weight, kept simulated basal area within 1 %. A single
 40 m walking path gave every simulated stem at least 216° of visible arc, which six static positions
-did not achieve for all stems, but the Kasa fit was biased by mobile range noise. Coverage rules must be stated
+did not achieve for all stems; on 1 828 real trees, hand-held scans covered 99 % of the trees on at least
+270° (TLS: 51 %), but their noisier points needed more arc for the same accuracy. Coverage rules must be stated
 per estimator, segmentation quality and sensor, and rejected stems must enter plot totals.
 
 **Keywords:** Terrestrial laser scanning; Diameter at breast height; Occlusion; Circle fitting; Virtual laser scanning; Scan design
@@ -296,6 +297,11 @@ without drift (`scripts/paperC_mls.py`). Four patterns were simulated in the 40 
 line through the centre (40 m), a square loop 10 m inside the plot edge (80 m), and serpentines with
 20 m (100 m) and 10 m (190 m) line spacing. The visible arc of each stem was computed as in eq. (5) from
 trajectory points every 0.5 m, and all estimators and $u$ were applied as for TLS.
+
+As a test with real data, LAUT also provides hand-held personal laser scanning (PLS) clouds of the same
+plots, recorded with a GeoSLAM ZEB Horizon (based on the Velodyne VLP-16) along a loop around the plot
+and two crossings (Gollob et al., 2020a, c). They were processed exactly like the LAUT TLS data
+(Section 2.4) and compared with them on the trees observed in both clouds (`scripts/paperC_pls_compare.py`).
 
 ## 3. Results
 
@@ -595,6 +601,28 @@ the stands S1b and S1c. (a) Geometrically visible arc of the core stems (box: qu
 dotted line: 202.5°). (b) Share of stems within 2 cm per estimator. Path length below the pattern name;
 Serp.: serpentine with the given line spacing.](figures/fig9_mobile.png){width=16cm}
 
+The real hand-held data confirmed the coverage result (Table 6). On the 1 828 trees of 17 LAUT plots
+observed in both clouds, the median observed arc was 360° with PLS and 270° with TLS, and 99 % versus
+51 % of the trees were covered on at least 270°. Accuracy against field DBH, however, was not better:
+without stem segmentation, RANSAC placed 59 % (PLS) and 54 % (TLS) of the trees within 2 cm, the Kasa fit
+21 % and 31 %. When the arc was reduced artificially on the 455 trees with at least 330° in both clouds,
+the noisier PLS points needed more arc for the same accuracy (RANSAC within 2 cm: 36 % versus 52 % at
+202.5°, 51 % versus 58 % at 270°) and reached the TLS level only at full coverage (61 % versus 62 %). The
+uncertainty calibrated on TLS data did not transfer: only 36 % of the PLS errors lay within $\pm 2u$.
+
+| | TLS | PLS |
+|------------------------------|--------|--------|
+| Median observed arc (°) | 270 | 360 |
+| Trees with ≥ 270° (%) | 51 | 99 |
+| Trees passing the sector rule (%) | 92 | 100 |
+| Within 2 cm, Kasa (%) | 31 | 21 |
+| Within 2 cm, geometric (%) | 29 | 28 |
+| Within 2 cm, RANSAC (%) | 54 | 59 |
+| RANSAC within 2 cm at 202.5° / 270° / 360° retained arc (%) | 52 / 58 / 62 | 36 / 51 / 61 |
+
+**Table 6.** Real hand-held (PLS, ZEB Horizon) versus static (TLS) scans of the same 1 828 trees on 17
+LAUT plots, against field-measured DBH; stem points not segmented (all points within DBH/2 + 25 cm).
+
 ## 4. Discussion
 
 ### 4.1 Coverage thresholds
@@ -648,15 +676,19 @@ For static scanning, spreading positions mattered more than adding them (Section
 Abegg et al. (2017): a single position never saw more than 172° of a stem, four grid positions brought
 80–89 % of the stems above 180°, and six brought 96–98 %. Walking paths changed the picture. A single
 40 m line gave every simulated stem at least 216° of visible arc, a coverage that six static positions did
-not reach for all stems (Section 3.10). The required arc is the same for both systems, since it depends on
-the recorded part of the circumference and the estimator, not on the sensor; mobile scanning simply
-reaches it far more easily. Published comparisons on the same plots report three to six times shorter
+not reach for all stems (Section 3.10), and the real hand-held data were covered almost completely. The
+required arc, however, is not independent of the sensor: on the same real trees the noisier hand-held
+points needed more arc than TLS for the same accuracy and matched it only at full coverage, as the
+Monte Carlo experiment predicts for higher noise (Section 3.1). Mobile scanning compensates for this by
+recording nearly the whole circumference. Published comparisons on the same plots report three to six times shorter
 field times for hand-held scanning (Table 5; Ryding et al., 2015; Bauwens et al., 2016; Gollob et al.,
 2020a, c), whereas processing is not necessarily faster (Bauwens et al., 2016). With mobile data the
 estimator and the acceptance rule become the limiting factors: with 3 cm range noise the Kasa fit
 underestimated DBH by 1–2 cm despite ample coverage, and a sector rule evaluated in a thin slice rejected
-a third of the stems because the few laser channels missed the slice. Rules and estimators should
-therefore be matched to the sensor rather than transferred from TLS.
+a third of the stems because the few laser channels missed the slice. On the real plots, where stem points were
+not segmented, neither system reached more than 59 % within 2 cm, which underlines that segmentation,
+not coverage, limits mobile data. Rules, estimators and uncertainty models should therefore be
+calibrated for the sensor rather than transferred from TLS.
 
 | Study | Plots | TLS setup | TLS time | Mobile setup | Mobile time | Ratio |
 |--------------|------------|----------------|--------|----------------|-----------|-------|
@@ -698,7 +730,7 @@ plot basal area from accepted stems alone is far too low; rejected stems must be
 totals through imputation or, better, an uncertainty-weighted estimate. A per-stem uncertainty from the
 point geometry flags poorly fitted stems that an angular rule accepts, but needs calibration on real
 stems. Static scan positions should be spread rather than added; walking paths reach the required
-coverage far more easily and faster, so that for mobile data the estimator and the acceptance rule,
+coverage far more easily and faster, although noisier mobile points need more arc, so that for mobile data the estimator and the acceptance rule,
 matched to the sensor, matter more than coverage itself.
 
 ## CRediT authorship contribution statement
@@ -715,7 +747,7 @@ During the preparation of this work the author used Claude (Anthropic) in order 
 
 ## Data availability
 
-All result tables underlying the figures and numbers are included in the Zenodo archive (Naya, 2026); simulated scenes are reproducible from the scripts and seeds. The real point clouds are third-party open data and are not redistributed: SegmentedForests (Laino et al., 2026; MIT), LAUT (Gollob et al., 2020b; CC BY 4.0). All scripts used for this study (Monte Carlo, HELIOS++ scenes and evaluation, real-data analyses, 3DFin experiment, bootstrap, basal area, per-stem uncertainty, mobile simulation, sensitivity analysis and figures) are archived on Zenodo (https://doi.org/10.5281/zenodo.24712649; GPL-3.0-or-later). Third-party software: HELIOS++ 2.2.2 (conda-forge), 3DFin 0.6.0 with dendromatics 0.7.0, scikit-image 0.26, NumPy, SciPy, pandas.
+All result tables underlying the figures and numbers are included in the Zenodo archive (Naya, 2026); simulated scenes are reproducible from the scripts and seeds. The real point clouds are third-party open data and are not redistributed: SegmentedForests (Laino et al., 2026; MIT), LAUT (Gollob et al., 2020b; CC BY 4.0). All scripts used for this study (Monte Carlo, HELIOS++ scenes and evaluation, real-data analyses, 3DFin experiment, bootstrap, basal area, per-stem uncertainty, mobile simulation, sensitivity analysis and figures) are archived on Zenodo (https://doi.org/10.5281/zenodo.24721586; GPL-3.0-or-later). Third-party software: HELIOS++ 2.2.2 (conda-forge), 3DFin 0.6.0 with dendromatics 0.7.0, scikit-image 0.26, NumPy, SciPy, pandas.
 
 ## Funding
 
@@ -783,7 +815,7 @@ HELIOS++, 3DFin and scikit-image.
 - Liang, X., Kukko, A., Kaartinen, H., Hyyppä, J., Yu, X., Jaakkola, A., Wang, Y., 2014. Possibilities of a personal
   laser scanning system for forest mapping and ecosystem services. Sensors 14 (1), 1228–1248.
   https://doi.org/10.3390/s140101228
-- [dataset] Naya, A., 2026. Code and results for: How much of the stem must a terrestrial laser scanner see? Diameter error as a function of circumferential coverage. Zenodo, v4. https://doi.org/10.5281/zenodo.24712649
+- [dataset] Naya, A., 2026. Code and results for: How much of the stem must a terrestrial laser scanner see? Diameter error as a function of circumferential coverage. Zenodo, v5. https://doi.org/10.5281/zenodo.24721586
 - Olofsson, K., Holmgren, J., Olsson, H., 2014. Tree stem and height measurements using terrestrial laser scanning
   and the RANSAC algorithm. Remote Sensing 6 (5), 4323–4344. https://doi.org/10.3390/rs6054323
 - Pueschel, P., Newnham, G., Rock, G., Udelhoven, T., Werner, W., Hill, J., 2013. The influence of scan mode and

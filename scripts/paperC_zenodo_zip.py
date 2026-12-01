@@ -16,7 +16,7 @@ SCRIPTS = ["arc_error_mc.py", "arc_error_mc_real.py", "dbh_methods.py", "invento
            "paperC_scene.py", "paperC_run.py", "paperC_pack.py", "paperC_eval.py", "paperC_real.py",
            "paperC_laut.py", "paperC_3dfin_real.py", "paperC_bootstrap.py", "paperC_basal_area.py", "paperC_figures.py", "paperC_merge_recompute.py",
            "ci_fetch_one.py", "zenodo_zip_pick.py",
-           "paperC_uncert.py", "paperC_uncert_mc.py", "paperC_uncert_eval.py", "paperC_mls.py", "paperC_sensitivity.py"]
+           "paperC_uncert.py", "paperC_uncert_mc.py", "paperC_uncert_eval.py", "paperC_mls.py", "paperC_sensitivity.py", "paperC_pls_compare.py"]
 WORKFLOWS = ["compute-3dfin.yml", "compute-hough.yml", "fetch-data.yml"]
 
 

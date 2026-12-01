@@ -12,6 +12,7 @@ Result tables: CC BY 4.0.
   - `paperC_bootstrap.py`, `paperC_basal_area.py` (plot-level basal area, imputation and shrinkage, Table 3), `paperC_figures.py` (Figures 1–9 from the result tables)
   - Per-stem uncertainty: `paperC_uncert.py` (method), `paperC_uncert_mc.py` (Monte Carlo), `paperC_uncert_eval.py` (calibration and tests, Table 4)
   - Mobile laser scanning along walking paths: `paperC_mls.py`
+  - Real hand-held (PLS) versus TLS scans of the LAUT plots: `paperC_laut.py --sensor pls`, `paperC_pls_compare.py` (Table 6)
   - Sensitivity of RANSAC and Hough settings: `paperC_sensitivity.py`
   - Breast-height band extraction from the original point clouds: `ext_band.py`
 - `results/` – all result tables behind the paper.
