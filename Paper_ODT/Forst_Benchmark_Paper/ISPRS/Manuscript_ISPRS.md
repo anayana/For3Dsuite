@@ -29,7 +29,10 @@ derived from the points of each stem, calibrated on one real dataset, covered 79
 twice its value on the other; combined with the sector rule it raised the share of accepted stems within
 2 cm from 53 % to 91 % where surrounding points had entered the stem slice, and as a weight it kept
 simulated basal area within 1 % of the truth. A single 40 m walking line gave every simulated stem at
-least 216° of visible arc, but the Kasa fit was biased by the range noise of the mobile sensor. Coverage
+least 216° of visible arc, which even six static positions did not reach for all stems, and published
+comparisons report
+three to six times shorter field times for hand-held scanning; the Kasa fit, however, was biased by the
+range noise of the mobile sensor. Coverage
 thresholds must be stated per estimator, segmentation quality and sensor, rejected stems must be reported
 and included in plot totals, and static scan positions should be spread rather than added.
 
@@ -798,12 +801,35 @@ geometric and robust fits stayed within 2 cm for 90–99 % of the stems, and a s
 dense static scans rejected a third of the stems because the few laser channels missed its thin slice.
 Acceptance rules and estimators should therefore be matched to the sensor rather than transferred from
 TLS. The simulated trajectories were ideal; SLAM drift adds a registration error that, like the offsets
-in the Monte Carlo experiment, sets a floor for the achievable accuracy. Mobile workflows also fit stems from partial arcs; one workflow, for
+in the Monte Carlo experiment, sets a floor for the achievable accuracy.
+
+The difference in coverage comes with a difference in field time (Table 5). In the comparisons in which
+both systems were used on the same plots, hand-held scanning took 24 min instead of 1 h 15 min for five
+registered TLS scans (Bauwens et al., 2016), 7–16 min (mean 11 min) instead of 49.6 min for four TLS scans
+with target spheres (Gollob et al., 2020a, c), and five minutes for one person instead of thirty minutes
+for two operators on 10 m × 10 m subplots (Ryding et al., 2015), i.e. three to six times less time, or up
+to twelve times fewer person-minutes. Combined with the present coverage results, the gap widens further:
+in the simulated stands, six grid positions per 0.16 ha were needed to bring 96–98 % of the stems above
+180°, which at 12.4 min per position (49.6 min for four positions in the LAUT protocol) amounts to about
+75 min, whereas a single walk of 40–100 m gave every stem more than 200°. Processing time does not
+necessarily shrink in the same way; in one comparison the SLAM registration and stem extraction of the
+hand-held data took longer than for TLS (1 h 46 min versus 1 h 24 min; Bauwens et al., 2016). These
+figures are indicative, because devices, plot sizes and protocols differ between studies. Mobile workflows also fit stems from partial arcs; one workflow, for
 example, detects stem arcs and matches them iteratively to cope with drift of the simultaneous localization and mapping (SLAM) trajectory
 (Hyyppä et al., 2020). The visible arc used here describes the geometry between sensor and stem, not the
 sensor type, so the thresholds apply to any ground-based point cloud once the recorded arc of each stem
 is known. Static TLS also remains in use where its accuracy and repeatability are needed, including
 tests in national forest inventories (Holvoet et al., 2025).
+
+| Study | Plots | TLS setup | TLS time | Mobile setup | Mobile time | Ratio |
+|--------------|------------|----------------|--------|----------------|-----------|-------|
+| Bauwens et al. (2016) | 10 inventory plots | 5 scans with spheres (FARO) | 1 h 15 min | ZEB1, walked path | 24 min | 3.1 |
+| Gollob et al. (2020a, c) | 20 plots, 20 m radius | 4 scans with 9 spheres (FARO Focus) | 49.6 min | ZEB Horizon, loop and two crossings | 7.3–15.5 min (mean 11.0) | 4.5 |
+| Ryding et al. (2015) | 10 m × 10 m subplots | 3 scans, two operators (FARO Focus 3D) | 30 min | ZEB1, one person | < 5 min | ≥ 6 |
+
+**Table 5.** Field time per plot for static TLS and hand-held mobile or personal laser scanning in
+studies that used both systems on the same plots (values as reported). Ratio: TLS time divided by mobile
+time.
 
 Several practical recommendations follow. First, the estimator should be chosen with the segmentation
 in mind: least-squares fits are adequate, and on short arcs the geometric fit preferable, only for

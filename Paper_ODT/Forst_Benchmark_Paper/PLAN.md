@@ -199,3 +199,4 @@ Prüft, ob die Schwellen aus S1/S2 auf echte Rinde/Äste übertragbar sind.
 - Erweiterung (01.12.2026): Unsicherheit je Stamm (2.7/3.8, Tab. 4, Abb. 8), Grundflaeche mit Imputation/Schrumpfschaetzer
   (2.8/3.9), mobile Laufwege VLP-16 (2.9/3.10, Abb. 9), Empfindlichkeit RANSAC/Hough (2.10/3.11).
   Zenodo v4: doi:10.5281/zenodo.24712649. Paper zitiert v4.
+- Zeitaufwand TLS vs. MLS aus Bauwens 2016, Gollob 2020a/c, Ryding 2015 (Quellen in lit/pages) als Tab. 5 und Diskussionsabsatz (01.12.2026).
