@@ -15,7 +15,8 @@ SCRIPTS = ["arc_error_mc.py", "arc_error_mc_real.py", "dbh_methods.py", "invento
            "validate_detection_gt.py", "helios_run.py", "ext_band.py",
            "paperC_scene.py", "paperC_run.py", "paperC_pack.py", "paperC_eval.py", "paperC_real.py",
            "paperC_laut.py", "paperC_3dfin_real.py", "paperC_bootstrap.py", "paperC_basal_area.py", "paperC_figures.py", "paperC_merge_recompute.py",
-           "ci_fetch_one.py", "zenodo_zip_pick.py"]
+           "ci_fetch_one.py", "zenodo_zip_pick.py",
+           "paperC_uncert.py", "paperC_uncert_mc.py", "paperC_uncert_eval.py", "paperC_mls.py", "paperC_sensitivity.py"]
 WORKFLOWS = ["compute-3dfin.yml", "compute-hough.yml", "fetch-data.yml"]
 
 
@@ -28,7 +29,7 @@ def main():
             z.write(REPO / "scripts" / s, f"paperC/scripts/{s}")
         for w in WORKFLOWS:
             z.write(REPO / ".github" / "workflows" / w, f"paperC/workflows/{w}")
-        for f in sorted((P / "figures").glob("fig[1-7]_*.*")):
+        for f in sorted((P / "figures").glob("fig[1-9]_*.*")):
             z.write(f, f"paperC/figures/{f.name}")
         for f in sorted(glob.glob(str(P / "results" / "**" / "*.csv"), recursive=True)):
             rel = Path(f).relative_to(P)

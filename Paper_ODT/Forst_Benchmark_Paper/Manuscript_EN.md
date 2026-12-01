@@ -322,12 +322,13 @@ receive the mean basal area of the accepted stems of the same plot (mean imputat
 kept but shrunk towards the plot mean according to its uncertainty,
 $\widetilde{\mathrm{DBH}}_i = w_i\,\widehat{\mathrm{DBH}}_i + (1 - w_i)\,\mu$ with
 $w_i = \tau^2/(\tau^2 + u_i^2)$, where $\mu$ and $\tau^2$ are the mean and variance of the estimates with
-$u \le 2$ cm (an empirical Bayes estimator). The three treatments were compared on the HELIOS++ stands
-and, for mean imputation, on the real 3DFin plots, where only stems detected by 3DFin can be imputed.
+$u \le 2$ cm (an empirical Bayes estimator). The three treatments were compared on the HELIOS++ stands (shrinkage on
+S1b, for which $u$ was computed) and, for mean imputation, on the real 3DFin plots, where only stems detected by 3DFin can be imputed.
 
 ### 2.9 Mobile laser scanning
 
-To extend the analysis to mobile systems, the HELIOS++ stands were scanned along walking paths with the
+To extend the analysis to mobile systems, the HELIOS++ stands S1b, S1c and S1b-B were scanned along
+walking paths with the
 Velodyne VLP-16 model of HELIOS++ (16 channels between −15° and +15°, 10 Hz rotation, 18.75 kHz per
 channel, 3 cm range accuracy) mounted 1.5 m above ground and moving at 1 m s⁻¹ along an ideal trajectory
 without drift (`scripts/paperC_mls.py`). Four patterns were simulated in the 40 × 40 m core plot: one
@@ -541,7 +542,10 @@ the sensor it underestimated DBH by 1.2–1.6 cm on average despite more than 20
 the denser serpentines (94–97 %) brought it close to the other estimators. The cylinder fit behaved like
 the Kasa fit, and Hough failed (5–18 %). The 3DFin sector count, evaluated in its 10 cm slice, rejected a
 third of the stems along the single line although every stem had more than 200° visible: the sixteen
-channels of the sensor, 2° apart, missed the 10 cm slice on 28 % of the stems.
+channels of the sensor, 2° apart, missed the 10 cm slice on 28 % of the stems. With branches crossing the breast-height
+band (S1b-B), more coverage did not help the least-squares fits: the Kasa, geometric and cylinder fits
+placed only 7–18 % of the stems within 2 cm along any pattern, whereas RANSAC reached 83 % (line), 92 %
+(loop), 95 % and 98 % (serpentines), reproducing the static results (Section 3.2).
 
 ### 3.11 Sensitivity to estimator settings
 
@@ -758,14 +762,14 @@ inventory.
 ## Code availability
 
 All scripts used for this study (Monte Carlo, HELIOS++ scenes and evaluation, real-data analyses,
-3DFin experiment, bootstrap, basal area and figures) are archived on Zenodo (https://doi.org/10.5281/zenodo.24697003; GPL-3.0-or-later).
+3DFin experiment, bootstrap, basal area, per-stem uncertainty, mobile simulation, sensitivity analysis and figures) are archived on Zenodo (https://doi.org/10.5281/zenodo.24712649; GPL-3.0-or-later).
 Third-party software: HELIOS++ 2.2.2 (conda-forge), 3DFin 0.6.0 with dendromatics 0.7.0,
 scikit-image 0.26, NumPy, SciPy, pandas.
 
 ## Data availability
 
 All result tables underlying the figures and numbers are included in the Zenodo archive
-(https://doi.org/10.5281/zenodo.24697003); simulated scenes are reproducible from the scripts and seeds. The real point clouds
+(https://doi.org/10.5281/zenodo.24712649); simulated scenes are reproducible from the scripts and seeds. The real point clouds
 are third-party open data and are not redistributed: SegmentedForests (Laino et al., 2026; MIT), LAUT (Gollob et al., 2020b; CC BY 4.0).
 
 ## Declaration of competing interest
@@ -877,14 +881,14 @@ in brackets). Stems without an (accepted) diameter contribute zero. Random: mean
 | Random, 4 | +1.9 | −9.6 (89) | +0.1 | −17.0 (81) | +0.3 | −21.2 (76) |
 | Random, 6 | +1.6 | −0.7 (97) | +0.8 | −6.1 (93) | +0.9 | −10.0 (88) |
 
-**Table 4.** Per-stem uncertainty $u$ of the geometric fit (all values in %, except AUC). Within 2u:
-share of DBH errors within $\pm 2u$ for the Monte Carlo parameters ($k = 1$, $\varepsilon_0 = 0.094$) and
-after calibration on the SegmentedForests stem points ($k = 4$, $\varepsilon_0 = 0.25$). AUC: area under
+**Table 4.** Per-stem uncertainty $u$ of the geometric fit (all values in %, except AUC). ±2u:
+share of DBH errors within $\pm 2u$ for the Monte Carlo parameters (MC; $k = 1$, $\varepsilon_0 = 0.094$)
+and after calibration on the SegmentedForests stem points (cal.; $k = 4$, $\varepsilon_0 = 0.25$). AUC: area under
 the ROC curve for separating errors above 2 cm by $u$ and by the visible arc. Rule: visible (or retained)
-arc ≥ 202.5°; accepted: share of all cases.
+arc ≥ 202.5°; acc.: accepted share of all cases; ≤ 2 cm: share of accepted stems within 2 cm.
 
-| Dataset | Within 2u, MC form | Within 2u, calibrated | AUC u | AUC arc | Rule: accepted / within 2 cm | Rule and u ≤ 2 cm: accepted / within 2 cm |
-|------------------|-----|-----|----|----|----------|----------|
+| Dataset | ±2u (MC) | ±2u (cal.) | AUC u | AUC arc | Rule: acc. / ≤ 2 cm | Rule + u ≤ 2 cm: acc. / ≤ 2 cm |
+|------------------------------|--------|--------|------|------|------------|------------|
 | MC non-circular | 94 | 100 | 0.90 | 0.88 | 53 / 98 | 42 / 100 |
 | MC combined | 48 | 96 | 0.84 | 0.82 | 53 / 72 | 14 / 88 |
 | SegmentedForests, stem points | 58 | 87 | 0.77 | 0.83 | 49 / 81 | 33 / 93 |

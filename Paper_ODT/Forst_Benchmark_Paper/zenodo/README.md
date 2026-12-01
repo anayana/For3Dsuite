@@ -9,10 +9,13 @@ Result tables: CC BY 4.0.
   - Estimators: `dbh_methods.py` (+ `inventory_from_cloud.py`, `validate_detection_gt.py` for helpers)
   - HELIOS++ 2.2.2: `paperC_scene.py` (scenes, `--branches` for S1b-B), `paperC_run.py` + `helios_run.py` + `paperC_pack.py` (simulation), `paperC_eval.py` (evaluation)
   - Real data: `paperC_real.py` (SegmentedForests), `paperC_laut.py` (LAUT), `paperC_3dfin_real.py` (3DFin with reduced coverage)
-  - `paperC_bootstrap.py`, `paperC_basal_area.py` (plot-level basal area, Table 3), `paperC_figures.py` (Figures 1–7 from the result tables)
+  - `paperC_bootstrap.py`, `paperC_basal_area.py` (plot-level basal area, imputation and shrinkage, Table 3), `paperC_figures.py` (Figures 1–9 from the result tables)
+  - Per-stem uncertainty: `paperC_uncert.py` (method), `paperC_uncert_mc.py` (Monte Carlo), `paperC_uncert_eval.py` (calibration and tests, Table 4)
+  - Mobile laser scanning along walking paths: `paperC_mls.py`
+  - Sensitivity of RANSAC and Hough settings: `paperC_sensitivity.py`
   - Breast-height band extraction from the original point clouds: `ext_band.py`
 - `results/` – all result tables behind the paper.
-- `figures/` – Figures 1–7 as in the paper (PDF and PNG).
+- `figures/` – Figures 1–9 as in the paper (PDF and PNG).
 - `workflows/` – CI workflows used for the 3DFin and Hough runs and for downloading the open data
   (with `ci_fetch_one.py`, `zenodo_zip_pick.py`; `paperC_merge_recompute.py` merges their results).
 

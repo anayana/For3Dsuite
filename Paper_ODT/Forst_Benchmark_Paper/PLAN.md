@@ -196,3 +196,6 @@ Prüft, ob die Schwellen aus S1/S2 auf echte Rinde/Äste übertragbar sind.
 - Zenodo v2 veröffentlicht (30.11.2026): doi:10.5281/zenodo.24696927 (Concept-DOI 10.5281/zenodo.23911185),
   mit Grundflächen-Auswertung, Abbildungen in Paper-Nummerierung. Paper zitiert v2.
 - Zenodo v3 veröffentlicht (30.11.2026): doi:10.5281/zenodo.24697003 (Grundfläche inkl. S1b-B mit Ästen). Paper zitiert v3.
+- Erweiterung (01.12.2026): Unsicherheit je Stamm (2.7/3.8, Tab. 4, Abb. 8), Grundflaeche mit Imputation/Schrumpfschaetzer
+  (2.8/3.9), mobile Laufwege VLP-16 (2.9/3.10, Abb. 9), Empfindlichkeit RANSAC/Hough (2.10/3.11).
+  Zenodo v4: doi:10.5281/zenodo.24712649. Paper zitiert v4.
