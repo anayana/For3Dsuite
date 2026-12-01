@@ -228,7 +228,7 @@ def fig_mobile():
     d = pd.concat([pd.read_csv(f).assign(scene=Path(f).stem[4:]) for f in fs])
     d = d[d.scene != "S1b_ast"]
     pats = ["line", "loop", "serp20", "serp10"]
-    lab = {"line": "Line\n(40 m)", "loop": "Loop\n(80 m)", "serp20": "Serpentine\n20 m (100 m)", "serp10": "Serpentine\n10 m (190 m)"}
+    lab = {"line": "Line\n40 m", "loop": "Loop\n80 m", "serp20": "Serp. 20 m\n100 m", "serp10": "Serp. 10 m\n190 m"}
     fig, axs = plt.subplots(1, 2, figsize=(7.4, 2.9))
     ax = axs[0]
     data = [d[d.pattern == p].arc_geo_deg.values for p in pats]

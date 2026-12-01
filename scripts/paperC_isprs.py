@@ -17,7 +17,7 @@ HIGHLIGHTS = [
     "Least-squares fits need about 200-225° of visible arc on clean stem points",
     "Branch points ruin least-squares fits at any coverage; RANSAC stays robust",
     "3DFin sector rule keeps diameters accurate but real plot basal area 38-47 % low",
-    "Spread scan positions add more coverage than additional clustered positions",
+    "Per-stem uncertainty flags poor fits and lets rejected stems enter plot totals",
 ]
 KEYWORDS = ["Terrestrial laser scanning", "Diameter at breast height", "Occlusion", "Circle fitting",
             "Virtual laser scanning", "Scan design"]
