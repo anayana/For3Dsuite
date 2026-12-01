@@ -280,6 +280,63 @@ basal area is averaged over the repetitions of a configuration (`scripts/paperC_
 real plots the same comparison uses the diameters accepted by 3DFin under reduced coverage and the
 full-coverage 3DFin reference.
 
+### 2.7 Per-stem uncertainty from the point geometry
+
+A coverage rule judges a stem by the angle it was seen from, not by how well its points describe a
+circle. As an alternative we derive an uncertainty $u$ of each DBH estimate from the points
+themselves (`scripts/paperC_uncert.py`). The points of the 1.05–1.55 m band are fitted with the
+geometric fit (eq. 2), grouped into 5° classes of their angle $\varphi$ around the fitted centre, and
+each occupied class $k$ contributes its mean angle $\bar\varphi_k$ and mean residual $\bar e_k$.
+Using classes instead of single points prevents $u$ from shrinking with the number of points, because
+residuals on real stems are spatially correlated. With
+$s^2 = \overline{\bar e_k^{\,2}} + \hat\sigma^2/\bar n$ (systematic misfit plus point noise
+$\hat\sigma^2$ divided by the mean class occupancy $\bar n$), the bound of eq. (4) evaluated over the
+classes gives $u_c = 2\sqrt{(\mathbf{J}^{-1})_{33}}$ with
+$\mathbf{J} = s^{-2}\sum_k \mathbf{g}_k^{\mathsf T}\mathbf{g}_k$. Because a partial view of a
+non-circular stem is fitted well by a wrong circle, the bias from non-circularity cannot be seen in the
+residuals; it is added as a shape term that depends on the arc $\theta$ spanned by the points
+(360° minus the largest angular gap):
+
+$$u = \sqrt{(k\,u_c)^2 + \left(\widehat{\mathrm{DBH}}\;\varepsilon(\theta)\right)^2}, \qquad
+\varepsilon(\theta) = \varepsilon_0 \left[1 - \frac{\max(\theta - 90^\circ, 0)}{240^\circ}\right]_+^{1.5}. \qquad (8)$$
+
+The form of $\varepsilon(\theta)$ and $\varepsilon_0 = 0.094$ ($k = 1$) were derived from the
+non-circular Monte Carlo scenario. Because real cross-sections deviate more from a circle, $k$ and
+$\varepsilon_0$ were also calibrated on the SegmentedForests stem points (target: 68 % of errors within
+$u$ and 95 % within $2u$), giving $k = 4$ and $\varepsilon_0 = 0.25$, and then tested without change on
+LAUT, on the HELIOS++ stand S1b and on the mobile simulations. A robust variant computes the same
+quantities on the RANSAC inliers. We report the share of errors within $u$ and $2u$, the ability of $u$
+and of the visible arc to separate errors above 2 cm (area under the ROC curve, AUC), and the accuracy
+of the diameters that pass the sector rule alone or together with $u \le 2$ cm.
+
+### 2.8 Filling the gaps at plot level
+
+Rejected stems can be treated in three ways when basal area is summed (eq. 7): they are left out, they
+receive the mean basal area of the accepted stems of the same plot (mean imputation), or every estimate is
+kept but shrunk towards the plot mean according to its uncertainty,
+$\widetilde{\mathrm{DBH}}_i = w_i\,\widehat{\mathrm{DBH}}_i + (1 - w_i)\,\mu$ with
+$w_i = \tau^2/(\tau^2 + u_i^2)$, where $\mu$ and $\tau^2$ are the mean and variance of the estimates with
+$u \le 2$ cm (an empirical Bayes estimator). The three treatments were compared on the HELIOS++ stands
+and, for mean imputation, on the real 3DFin plots, where only stems detected by 3DFin can be imputed.
+
+### 2.9 Mobile laser scanning
+
+To extend the analysis to mobile systems, the HELIOS++ stands were scanned along walking paths with the
+Velodyne VLP-16 model of HELIOS++ (16 channels between −15° and +15°, 10 Hz rotation, 18.75 kHz per
+channel, 3 cm range accuracy) mounted 1.5 m above ground and moving at 1 m s⁻¹ along an ideal trajectory
+without drift (`scripts/paperC_mls.py`). Four patterns were simulated in the 40 × 40 m core plot: one
+line through the centre (40 m), a square loop 10 m inside the plot edge (80 m), and serpentines with
+20 m (100 m) and 10 m (190 m) line spacing. The visible arc of each stem was computed as in eq. (5) from
+trajectory points every 0.5 m, and all estimators and $u$ were applied as for TLS.
+
+### 2.10 Sensitivity to estimator settings
+
+To check that the comparison does not hinge on default settings, RANSAC was rerun with inlier tolerances
+of 6 and 24 mm, without the 90° arc constraint and with 2000 iterations, and the Hough transform with a
+0.5 cm coarse raster and with unnormalised accumulators, in the Monte Carlo scenarios (ideal,
+non-circular, 15 % outliers, combined; 50 replicates per cell; `scripts/paperC_sensitivity.py`) and on
+the SegmentedForests stems.
+
 ## 3. Results
 
 ### 3.1 Monte Carlo
@@ -427,6 +484,58 @@ Plot basal area from accepted diameters alone was therefore 89 %, 54 %, 41 % and
 too low with four clustered positions. Accepted stems were thicker than rejected ones on average: with
 four spread positions, 49 % of the stems carried 59 % of the basal area.
 
+### 3.8 Per-stem uncertainty
+
+In the Monte Carlo experiment, $u$ with the parameters derived there covered the errors as intended for
+clean stems: 94 % of the errors of non-circular stems lay within $\pm 2u$ (100 % for circular stems,
+where $u$ is conservative). With outliers, $u$ of the plain geometric fit was far too small (15 % within
+$2u$ at 15 % outliers), whereas the robust variant on the RANSAC inliers covered 98 %. On real stems the
+Monte Carlo form of $u$ was too optimistic: only 58 % (SegmentedForests), 34 % (LAUT) and 44 % (mobile
+simulation) of the errors lay within $2u$, because real cross-sections and real noise deviate more from a
+circle than the simulated ellipses. After calibration on the SegmentedForests stem points ($k = 4$,
+$\varepsilon_0 = 0.25$), 87 % of their errors lay within $2u$; on the independent data the share was
+79 % on LAUT with field-measured DBH, 75 % on SegmentedForests with surrounding points, 96 % in the mobile
+simulation and 99.9 % in the HELIOS++ stand S1b, where $u$ is conservative (Table 4).
+
+As a quality measure, $u$ separated errors above 2 cm about as well as the visible arc on clean stem
+points (AUC 0.8 for both) and better than the arc where the points were not segmented (LAUT: 0.8
+versus 0.6). Its main value lies in combination with the sector rule. Among the stems that passed the
+rule, additionally requiring $u \le 2$ cm raised the share within 2 cm from 81 % to 93 % on the
+SegmentedForests stem points, from 53 % to 91 % when surrounding points were left in, from 36 % to 67 %
+on LAUT and from 94 % to 99.7 % in the HELIOS++ stand, at the cost of a lower acceptance (33 %, 20 %,
+20 % and 41 % of all cases instead of 49 %, 46 %, 58 % and 58 %). The uncertainty therefore flags the
+accepted stems whose points do not describe a circle well, which an angular criterion cannot detect.
+
+### 3.9 Filling the gaps at plot level
+
+Mean imputation recovers most of the basal area lost by rejecting stems but overestimates it, because
+the accepted stems are thicker on average: in the HELIOS++ stands it gave +4 % to +7 % with four grid
+positions and +1 % to +5 % with six (Kasa fit, S1a–S1c), compared with −6 % to −16 % and −2 % to −3 %
+when rejected stems were left out. Shrinking every estimate towards the plot mean according to its
+uncertainty removed this bias in the stand S1b: the basal area was within 1 % of the truth with four or
+six grid positions (+0.7 %) and with four or six random positions (−1.5 % and +0.1 %), and −3 % with three
+grid positions; with clustered positions it remained 4–6 % too low. With one or two positions too few
+stems had $u \le 2$ cm for the estimator to work. On the twelve real plots, mean imputation of the stems
+that 3DFin detected but rejected reduced the basal-area deficit from −41 % to −6 % with four spread
+positions, from −38 % to −9 % with six and from −47 % to −4 % with four clustered positions (per plot,
+median −1 %, −8 % and −2 %); the remaining deficit stems from stems that 3DFin did not detect at all
+(7 % and 4 % of the reference stems with four and six spread positions).
+
+### 3.11 Sensitivity to estimator settings
+
+RANSAC was insensitive to its settings. Averaged over arcs, scenarios and diameters in the Monte Carlo
+experiment, the share within 2 cm changed by at most one percentage point without the arc constraint or
+with 2000 iterations; a tolerance of 6 mm raised it for round stems (95 % instead of 87 % in the ideal
+case) but not for non-circular ones (75–76 % for all tolerances), and 24 mm changed it by at most two
+points. On the SegmentedForests stems, 24 mm performed slightly better than 12 mm (79 % versus 75 % at
+270° and 91 % versus 87 % at full coverage), confirming that the 12 mm tolerance excludes valid points
+on rough bark; 6 mm performed slightly worse. Hough, in contrast, depended strongly on the accumulator
+normalisation: without normalisation it reached 87–88 % within 2 cm in the ideal and outlier scenarios
+instead of 64–67 %, and on the SegmentedForests stems 67 % instead of 17 % at 270°, while a finer coarse
+raster did not help. Even unnormalised, Hough remained the weakest estimator on real stems (72 % at full
+coverage versus 87 % for RANSAC), so that the ranking of the estimators does not depend on these choices,
+but the absolute values reported for Hough should be read as those of the scikit-image default.
+
 ## 4. Discussion
 
 The coverage needed for a reliable DBH is not a single number. Under ideal conditions least-squares
@@ -500,6 +609,24 @@ estimates appears preferable to rejecting stems. With branch points in the breas
 least-squares fits multiplied the simulated basal area and even RANSAC overestimated it by up to 23 %,
 so that clean segmentation is the first requirement for plot totals as well.
 
+How the gaps are filled matters (Section 3.9). Mean imputation recovered most of the lost basal area but
+overestimated it by up to 7 % in the simulated stands, because stems that pass a coverage rule tend to
+be the thicker stems, which are seen from more directions. Shrinking every estimate towards the plot
+mean according to its uncertainty avoided this bias and kept basal area within 1 % of the truth with
+four or six spread positions in the stand where it was tested. On the real plots, imputing the stems
+that 3DFin detected but rejected reduced the deficit from about 40 % to 4–9 %; what remained was due to
+stems that were not detected at all, which no diameter rule can recover. For inventory totals the
+decision is therefore less whether a stem passes a rule than how its diameter enters the sum.
+
+The per-stem uncertainty (Section 3.8) addresses a weakness of angular rules: they cannot tell whether
+the points on a well-covered stem actually describe a circle. A bound derived from the point geometry
+and the residuals did this, but its theoretical form was too optimistic on real stems, and even after
+calibration on one real dataset it covered 79 % rather than 95 % of the errors on the other. It is
+therefore better used as a ranking than as a confidence interval. Combined with the sector rule it
+removed most of the large errors among accepted stems, in particular where surrounding points had
+entered the stem slice (53 % to 91 % within 2 cm), at the cost of rejecting more stems; together with
+the shrinkage estimator, the rejected stems then still contribute to plot totals instead of being lost.
+
 The accuracies obtained here are of the same order as those reported for ground-based laser scanning.
 For hand-held mobile scanning, Bauwens et al. (2016) found a DBH bias of −0.08 cm and an RMSE of 1.11 cm,
 with the full cross-section scanned for 91 % of the trees, and Ryding et al. (2015) an RMSE of 1.5 cm
@@ -553,22 +680,27 @@ brought most stems above 180°, while clustering near the centre lost a large pa
 dense stands. Fifth, inventories that apply acceptance rules should report the share of rejected
 stems, because the accepted diameters alone can give a misleading impression of completeness; for plot
 totals such as basal area, rejected stems should be imputed or, if stem points are clean, their
-estimates retained with a flag.
+estimates retained with a flag. Sixth, a per-stem uncertainty such as $u$ should be reported with each
+diameter; used together with an angular rule it identifies poorly fitted stems, and used as a weight it
+allows rejected stems to enter plot totals without biasing them.
 
 Several limitations apply. In the HELIOS++ scenes, segmentation was perfect, crowns were absent,
 branches were represented in one scene only and as simple cylinders, the terrain was flat, a single
 scanner model was used, and outliers and registration offsets were idealised; range-dependent incidence
-effects and beam divergence were simulated but not varied systematically. Mobile trajectories were not
-simulated. Hough was run with scikit-image defaults; other accumulator normalisations or smoothing may
-behave differently, but no parameter was tuned for any estimator. On SegmentedForests the reference DBH
+effects and beam divergence were simulated but not varied systematically. The mobile simulations used an
+ideal trajectory without SLAM drift and one sensor model, so that they show the geometric potential of
+walking paths rather than the accuracy of a particular device. Hough was evaluated with the
+scikit-image default; unnormalised accumulators improved it considerably (Section 3.11) without changing
+the ranking. The uncertainty $u$ was calibrated on one real dataset and covered fewer errors than nominal
+on the other, and the shrinkage estimator was tested on one simulated stand only. On SegmentedForests the reference DBH
 is itself a fit to well-covered points, not a field measurement, and the 3DFin experiment simulated
 reduced coverage by removing points from a multi-scan cloud with a stem-only occlusion model; real
 single-position scans differ in point density and range effects, and the reference there is the
 full-coverage result of 3DFin itself.
 
-Future work should extend the geometric analysis to mobile trajectories, so that walking or flight
-paths can be planned with the same coverage targets, and to scenes with crowns, sloped terrain and
-realistic branch and understorey structure. Field campaigns with measured stem perimeters and recorded
+Future work should test the mobile results with real trajectories including SLAM drift and with
+several sensors, extend the scenes to crowns, sloped terrain and realistic branch and understorey
+structure, and calibrate the per-stem uncertainty on more real datasets. Field campaigns with measured stem perimeters and recorded
 scan positions would allow the visible-arc thresholds to be tested directly against tape measurements.
 
 ## 5. Conclusions

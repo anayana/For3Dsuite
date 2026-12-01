@@ -189,6 +189,65 @@ def fig_fin_real():
     save(fig, "fig7_3dfin_real")
 
 
+def fig_uncert():
+    f = RES / "uncert_summary.csv"
+    if not f.exists():
+        return
+    d = pd.read_csv(f)
+    d = d[d.variant == "geou"].set_index("dataset")
+    order = [k for k in ["MC unrund", "SegmentedForests, stem points", "SegmentedForests, with surroundings",
+                         "LAUT (field DBH)", "HELIOS++ TLS", "HELIOS++ mobile"] if k in d.index]
+    short = {"MC unrund": "MC non-circ.", "SegmentedForests, stem points": "SF stem pts",
+             "SegmentedForests, with surroundings": "SF + surr.", "LAUT (field DBH)": "LAUT",
+             "HELIOS++ TLS": "HELIOS TLS", "HELIOS++ mobile": "HELIOS mobile"}
+    d = d.loc[order]; y = np.arange(len(d))[::-1]
+    fig, axs = plt.subplots(1, 2, figsize=(7.4, 2.9), sharey=True)
+    ax = axs[0]
+    ax.barh(y + .18, d.cov2_MC_pct, height=.34, color="#9ab8e6", label="u from Monte Carlo")
+    ax.barh(y - .18, d.cov2_calibrated_pct, height=.34, color="#2a78d6", label="u calibrated (SF stem pts)")
+    ax.axvline(95, color=INK, lw=.8, ls=(0, (4, 3)))
+    ax.set_yticks(y); ax.set_yticklabels([short[k] for k in d.index]); ax.set_xlim(0, 100)
+    ax.set_xlabel("Errors within ±2u (%)"); ax.legend(fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.08), ncol=2); ax.set_title("a", loc="left", fontweight="bold")
+    ax = axs[1]
+    dd = d.dropna(subset=["arc_rule_within2_pct"])
+    yy = y[[order.index(k) for k in dd.index]]
+    for yi, (_, r) in zip(yy, dd.iterrows()):
+        ax.plot([r.arc_rule_within2_pct, r.arc_u_rule_within2_pct], [yi, yi], color=GRID, lw=2.5, zorder=1)
+    ax.scatter(dd.arc_rule_within2_pct, yy, color="#eb6834", marker="s", s=22, zorder=2, label="Sector/arc rule")
+    ax.scatter(dd.arc_u_rule_within2_pct, yy, color="#1baf7a", marker="^", s=26, zorder=3, label="Rule and u ≤ 2 cm")
+    ax.set_xlim(0, 102); ax.set_xlabel("Accepted stems within 2 cm (%)"); ax.legend(fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.08), ncol=2)
+    ax.set_title("b", loc="left", fontweight="bold")
+    save(fig, "fig8_uncertainty")
+
+
+def fig_mobile():
+    import glob
+    fs = sorted(glob.glob(str(RES / "mls_S*.csv")))
+    if not fs:
+        return
+    d = pd.concat([pd.read_csv(f).assign(scene=Path(f).stem[4:]) for f in fs])
+    d = d[d.scene != "S1b_ast"]
+    pats = ["line", "loop", "serp20", "serp10"]
+    lab = {"line": "Line\n(40 m)", "loop": "Loop\n(80 m)", "serp20": "Serpentine\n20 m (100 m)", "serp10": "Serpentine\n10 m (190 m)"}
+    fig, axs = plt.subplots(1, 2, figsize=(7.4, 2.9))
+    ax = axs[0]
+    data = [d[d.pattern == p].arc_geo_deg.values for p in pats]
+    bp = ax.boxplot(data, widths=.5, patch_artist=True, showfliers=False, medianprops=dict(color=INK))
+    for b in bp["boxes"]:
+        b.set(facecolor="#9ab8e6", edgecolor=MUTED)
+    ax.axhline(202.5, color=MUTED, lw=.8, ls=":"); ax.set_ylim(150, 365)
+    ax.set_xticks(range(1, 5)); ax.set_xticklabels([lab[p] for p in pats], fontsize=7)
+    ax.set_ylabel("Geometrically visible arc (°)"); ax.set_title("a", loc="left", fontweight="bold")
+    ax = axs[1]
+    for m in METHODS:
+        v = [100 * ((d[d.pattern == p][f"{m}_cm"] - d[d.pattern == p].dbh_true_cm).abs() <= 2).mean() for p in pats]
+        ax.plot(range(1, 5), v, color=COLOR[m], marker=MARK[m], ms=4, lw=1.6, label=LABEL[m])
+    ax.set_xticks(range(1, 5)); ax.set_xticklabels([lab[p] for p in pats], fontsize=7); ax.set_ylim(0, 102)
+    ax.set_ylabel("Stems within 2 cm (%)"); ax.legend(fontsize=6.5, loc="center right")
+    ax.set_title("b", loc="left", fontweight="bold")
+    save(fig, "fig9_mobile")
+
+
 def main():
     fig_real()
     fig_fin_real()
@@ -197,6 +256,8 @@ def main():
     fig_helios_error(d.copy()); fig_design(d); fig_sector(d)
     if (RES / "helios_S1b_ast.csv").exists():
         fig_branches()
+    fig_uncert()
+    fig_mobile()
     print("->", FIG)
 
 
