@@ -51,3 +51,4 @@ bolderwood/*.csv
 bolderwood/QC_scene*.png
 Paper_ODT/Hecken_Paper/lit/pdf/
 Paper_ODT/Forst_Benchmark_Paper/zenodo/*.zip
+extdata/laut/pls_plot_*_band.npz
