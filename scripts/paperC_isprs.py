@@ -130,7 +130,8 @@ The author declares no known competing financial interests or personal relations
     OUT.mkdir(exist_ok=True)
     (OUT / "Manuscript_ISPRS.md").write_text(md)
     (OUT / "Highlights_ISPRS.md").write_text("# Highlights\n\n" + "\n".join(f"- {h}" for h in HIGHLIGHTS) + "\n")
-    for f in ("Manuscript_ISPRS", "Highlights_ISPRS"):
+    (OUT / "Supplementary_ISPRS.md").write_text((P / "Supplementary_EN.md").read_text())
+    for f in ("Manuscript_ISPRS", "Highlights_ISPRS", "Supplementary_ISPRS"):
         subprocess.run(["pandoc", f"ISPRS/{f}.md", "--resource-path=.", "-o", f"ISPRS/{f}.docx"], cwd=P, check=True)
     print("->", OUT)
 
