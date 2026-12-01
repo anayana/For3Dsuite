@@ -41,14 +41,15 @@ def main():
     ap.add_argument("--reps", type=int, default=5); ap.add_argument("--seed", type=int, default=5)
     ap.add_argument("--plots", help="nur diese Plot-Nummern, kommagetrennt")
     ap.add_argument("--methods", help="nur diese Verfahren rechnen (kommagetrennt)")
+    ap.add_argument("--sensor", default="tls", choices=["tls", "pls"], help="TLS- oder PLS-Baender (mobil, ZEB Horizon)")
     a = ap.parse_args()
     meth = a.methods.split(",") if a.methods else METHODS
     rng = np.random.default_rng(a.seed)
     import pandas as pd
     ref = pd.read_csv(Path(a.lautdir) / "reference_data.csv")
     rows = []
-    for f in sorted(glob.glob(str(Path(a.lautdir) / "tls_plot_*_band.npz"))):
-        pid = int(re.search(r"tls_plot_(\d+)", f).group(1))
+    for f in sorted(glob.glob(str(Path(a.lautdir) / f"{a.sensor}_plot_*_band.npz"))):
+        pid = int(re.search(r"(?:tls|pls)_plot_(\d+)", f).group(1))
         if a.plots and pid not in {int(x) for x in a.plots.split(",")}:
             continue
         d = np.load(f)
