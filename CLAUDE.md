@@ -34,3 +34,6 @@
 - Eingereicht 30.11.2026, 22:16, Research Paper, Abo-Weg (keine Gebühr), Preprint auf SSRN: ja.
   Manuskript-Nr. **CAGEO-D-26-02346**. Dateien: `Paper_ODT/Panorama_Pipeline_Paper/`.
   Status: Editorial Manager https://www.editorialmanager.com/cageo/ (Link beim Nutzer geprüft).
+- **Abgelehnt** (Desk Reject, bis 02.12.2026). Transfer-Vorschläge von Elsevier kosten alle Gebühr,
+  außer *Geodata and AI* (0 $ bis 31.12.2026, aber noch kein Impact Factor). Nächstes Ziel: *PFG* (Springer,
+  Hybrid, Abo-Weg kostenlos).
