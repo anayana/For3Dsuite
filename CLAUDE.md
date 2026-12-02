@@ -36,7 +36,6 @@
   Manuskript-Nr. **CAGEO-D-26-02346**. Dateien: `Paper_ODT/Panorama_Pipeline_Paper/`.
   Status: Editorial Manager https://www.editorialmanager.com/cageo/ (Link beim Nutzer geprüft).
 - **Abgelehnt** (Desk Reject, bis 02.12.2026). Transfer-Vorschläge von Elsevier kosten alle Gebühr,
-  außer *Geodata and AI* (0 $ bis 31.12.2026, aber noch kein Impact Factor). Nächstes Ziel: *The Visual Computer*
-  (Springer, Hybrid, IF ~3, Abo-Weg kostenlos). Dateien: `Paper_ODT/Panorama_Pipeline_Paper/TVC/`.
-  Verworfen: PFG (Fotogrammetrie), Earth Science Informatics (Geodaten – Paper hat kaum Geodaten,
-  vermutlich auch der Grund für den C&G-Desk-Reject).
+  außer *Geodata and AI* (0 $ bis 31.12.2026, aber noch kein Impact Factor). Nächstes Ziel (vom Nutzer gewählt, 02.12.2026):
+  *Journal of Visual Communication and Image Representation* (Elsevier, Hybrid, Abo-Weg kostenlos).
+  Dateien: `Paper_ODT/Panorama_Pipeline_Paper/JVCIR/`.
