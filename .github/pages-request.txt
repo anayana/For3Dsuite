@@ -1,10 +1,4 @@
-# Paper C: Zeitaufwand TLS vs. MLS/PLS (offene MDPI-Artikel)
-https://www.mdpi.com/1999-4907/7/6/127/htm
-https://www.mdpi.com/2072-4292/7/1/1095/htm
-https://www.mdpi.com/2072-4292/12/9/1509/htm
-https://www.mdpi.com/1999-4907/9/7/395/htm
-https://www.mdpi.com/1999-4907/10/3/277/htm
-https://www.mdpi.com/2072-4292/12/20/3327/htm
-https://www.mdpi.com/2306-5729/5/4/103/htm
-https://www.mdpi.com/2072-4292/11/13/1602/htm
-https://hrcak.srce.hr/file/366543
+# Paper A: Autorenrichtlinien PFG (Springer)
+https://link.springer.com/journal/41064/submission-guidelines
+https://link.springer.com/journal/41064/aims-and-scope
+https://www.schweizerbart.de/journals/pfg/instructions
