@@ -35,5 +35,6 @@
   Manuskript-Nr. **CAGEO-D-26-02346**. Dateien: `Paper_ODT/Panorama_Pipeline_Paper/`.
   Status: Editorial Manager https://www.editorialmanager.com/cageo/ (Link beim Nutzer geprüft).
 - **Abgelehnt** (Desk Reject, bis 02.12.2026). Transfer-Vorschläge von Elsevier kosten alle Gebühr,
-  außer *Geodata and AI* (0 $ bis 31.12.2026, aber noch kein Impact Factor). Nächstes Ziel: *PFG* (Springer,
-  Hybrid, Abo-Weg kostenlos).
+  außer *Geodata and AI* (0 $ bis 31.12.2026, aber noch kein Impact Factor). Nächstes Ziel: *Earth Science
+  Informatics* (Springer, Hybrid, IF ~2,7, Software-Artikel, Abo-Weg kostenlos). Dateien: `Paper_ODT/Panorama_Pipeline_Paper/ESI/`.
+  PFG verworfen (Fotogrammetrie-Journal, passt inhaltlich nicht).
