@@ -8,6 +8,7 @@
   Cloud gesperrt), das ausdrücklich sagen. Einen Link, der beim Nutzer nicht funktioniert hat, nie
   wieder schicken und keine Adressen raten.
 - Der Nutzer arbeitet oft am Handy.
+- **Keine Journal-Fassungen/Anschreiben auf eigene Faust.** Journal wählt der Nutzer; erst danach anpassen.
 - **Klick-Anleitungen nur nach dem, was wirklich auf dem Bildschirm steht.** Keine Knöpfe nennen,
   die es dort vielleicht nicht gibt (z. B. „Add file“ in einem leeren GitHub-Repo). Lage genau
   beschreiben (Kasten, Farbe, Zeile). Wenn nicht sicher bekannt ist, was zu sehen ist: um ein
