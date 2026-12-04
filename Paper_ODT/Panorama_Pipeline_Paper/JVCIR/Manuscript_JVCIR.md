@@ -7,25 +7,20 @@
 
 ## Abstract
 
-Walkable 360° panoramas and point clouds are widely used for documentation,
-monitoring, and outreach, but producing them usually relies on proprietary,
-cloud-bound tools. We present an open-source, containerized processing chain with
-a browser-based graphical user interface that turns multi-image captures into
-walkable web scenes. The chain handles two input classes that are normally
-treated separately: captures without known pose (consumer 360° cameras, DSLR with
-fisheye lens), which are stitched with Hugin, and the RGB images of terrestrial
-laser scanners, whose poses are stored in the E57 file and which are therefore
-reprojected directly. The input class is detected automatically. Scenes are served
-by an open-source web viewer (Pannellum, three.js) and can be self-hosted (Docker,
-Caddy, Garage) or exported as a static site. In an evaluation against eleven CC0
-reference panoramas, the pose-based branch outperforms stitching on every measure
-(26.9 vs 23.0 dB PSNR, 0.886 vs 0.837 SSIM, 0.10 vs 0.14 px seam offset), yields a
-usable panorama for all eleven scenes versus six, and is about seven times faster.
-Software, container recipe, and evaluation code are openly available; all example
-data are third-party open data.
+Walkable 360° panoramas are widely used for documentation and outreach, but producing
+them usually relies on proprietary, cloud-bound tools. We present an open-source,
+containerized processing chain with a browser-based interface that turns multi-image
+captures into walkable web scenes. It handles two input classes that are normally
+treated separately: captures without known pose, which are stitched with Hugin, and
+the RGB images of terrestrial laser scanners, whose poses are stored in the E57 file
+and which are reprojected directly. The input class is detected automatically. In an
+evaluation against eleven CC0 reference panoramas, the pose-based branch outperforms
+stitching on every measure (26.9 vs 23.0 dB PSNR, 0.886 vs 0.837 SSIM, 0.10 vs 0.14
+px seam offset), yields a usable panorama for all eleven scenes versus six, and is
+about seven times faster. Software and evaluation code are openly available.
 
 **Keywords:** panorama stitching; 360° imaging; image reprojection; image quality
-assessment; terrestrial laser scanning; open-source software; web visualization
+assessment; terrestrial laser scanning; open-source software
 
 ## 1. Introduction
 
