@@ -31,7 +31,7 @@
 ## Paper B (Journal of Cultural Heritage)
 - Eingereicht 06.11.2026, Manuskript-Nr. CULHER-D-26-02461. Details: `Paper_ODT/Heritage_Toolkit_Paper/PLAN.md`.
 
-## Paper A (Computers & Geosciences)
+## Paper A (Panorama-Pipeline)
 - Eingereicht 30.11.2026, 22:16, Research Paper, Abo-Weg (keine Gebühr), Preprint auf SSRN: ja.
   Manuskript-Nr. **CAGEO-D-26-02346**. Dateien: `Paper_ODT/Panorama_Pipeline_Paper/`.
   Status: Editorial Manager https://www.editorialmanager.com/cageo/ (Link beim Nutzer geprüft).
@@ -39,3 +39,5 @@
   außer *Geodata and AI* (0 $ bis 31.12.2026, aber noch kein Impact Factor). Nächstes Ziel (vom Nutzer gewählt, 02.12.2026):
   *Journal of Visual Communication and Image Representation* (Elsevier, Hybrid, Abo-Weg kostenlos).
   Dateien: `Paper_ODT/Panorama_Pipeline_Paper/JVCIR/`.
+- **Eingereicht bei JVCIR am 04.12.2026** (Abo-Weg, Daten: Zenodo). Status „Submitted“.
+  Übersicht: https://submit.editorialmanager.com/JVCI (Link beim Nutzer geprüft). Manuskript-Nr. folgt per E-Mail.
