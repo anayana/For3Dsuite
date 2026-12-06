@@ -42,3 +42,8 @@
 - **Eingereicht bei JVCIR am 04.12.2026** (Abo-Weg, Daten: Zenodo). Status „Submitted“.
   Übersicht: https://submit.editorialmanager.com/JVCI (Link beim Nutzer geprüft). Manuskript-Nr. **JVCI-26-4439**.
 - **Abgelehnt** (Desk Reject, 06.12.2026): „does not meet the scientific standard“ / „required quality standards“.
+
+## Paper C (TLS-Stammabdeckung, Forst_Benchmark_Paper)
+- Forestry: Desk Reject (12.11.2026). **Eingereicht beim ISPRS Journal of Photogrammetry and Remote Sensing
+  am 04.12.2026** (Elsevier Editorial Manager, Abo-Weg). Dateien: `Paper_ODT/Forst_Benchmark_Paper/ISPRS/`.
+  Code/Daten: Zenodo doi:10.5281/zenodo.24721586 (v5). Manuskript-Nr. folgt per E-Mail.

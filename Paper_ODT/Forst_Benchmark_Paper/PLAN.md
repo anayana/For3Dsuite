@@ -201,3 +201,4 @@ Prüft, ob die Schwellen aus S1/S2 auf echte Rinde/Äste übertragbar sind.
   Zenodo v4: doi:10.5281/zenodo.24712649. Paper zitiert v4.
 - Zeitaufwand TLS vs. MLS aus Bauwens 2016, Gollob 2020a/c, Ryding 2015 (Quellen in lit/pages) als Tab. 5 und Diskussionsabsatz (01.12.2026).
 - Echte PLS-Daten LAUT (ZEB Horizon) gegen TLS: Tab. 6, Abschn. 2.9/3.10/4.4. Zenodo v5: doi:10.5281/zenodo.24721586.
+- **Eingereicht beim ISPRS Journal of Photogrammetry and Remote Sensing am 04.12.2026** (Editorial Manager, Abo-Weg, Druck s/w, Farbe online). Dateien: Manuskript, Supplement, Anschreiben, Declaration of Interest (ISPRS/). Manuskript-Nr. folgt per E-Mail.
