@@ -40,4 +40,5 @@
   *Journal of Visual Communication and Image Representation* (Elsevier, Hybrid, Abo-Weg kostenlos).
   Dateien: `Paper_ODT/Panorama_Pipeline_Paper/JVCIR/`.
 - **Eingereicht bei JVCIR am 04.12.2026** (Abo-Weg, Daten: Zenodo). Status „Submitted“.
-  Übersicht: https://submit.editorialmanager.com/JVCI (Link beim Nutzer geprüft). Manuskript-Nr. folgt per E-Mail.
+  Übersicht: https://submit.editorialmanager.com/JVCI (Link beim Nutzer geprüft). Manuskript-Nr. **JVCI-26-4439**.
+- **Abgelehnt** (Desk Reject, 06.12.2026): „does not meet the scientific standard“ / „required quality standards“.
