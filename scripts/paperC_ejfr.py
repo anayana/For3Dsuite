@@ -47,6 +47,26 @@ def ref_springer(e):
     return (out.replace("Maas H-G,vonOheimb,G", "Maas H-G, von Oheimb G")
                .replace("Novo Pérez MA,Álvarez-González,JG", "Novo Pérez MA, Álvarez-González JG"))
 
+# Hoechstens 9 Darstellungen (EJFR): 7 Abbildungen + 2 Tabellen im Text, Rest ins Online-Supplement.
+FIG_MAP = {1: "1", 2: "2", 3: "S1", 4: "S2", 5: "3", 6: "4", 7: "5", 8: "6", 9: "7"}
+TAB_MAP = {1: "S1", 2: "1", 3: "S2", 4: "S3", 5: "S4", 6: "2"}
+
+
+def renumber(t):
+    t = t.replace("(Figs. 3 and 6)", "(Fig. 4; Fig. S1)")
+    t = re.sub(r"Supplementary\s+Section S1", "Online Resource 1, Section S1", t)
+    t = re.sub(r"Fig\. (\d)(?![0-9])", lambda m: f"Fig. @{FIG_MAP[int(m.group(1))]}", t)
+    t = re.sub(r"Table (\d)(?![0-9])", lambda m: f"Table @{TAB_MAP[int(m.group(1))]}", t)
+    t = re.sub(r"\*\*Figure (\d)\.\*\*", lambda m: f"**Fig. @{FIG_MAP[int(m.group(1))]}**", t)
+    t = re.sub(r"\*\*Table (\d)\.\*\*", lambda m: f"**Table @{TAB_MAP[int(m.group(1))]}**", t)
+    return t.replace("@", "")
+
+
+def split_tables(sec):
+    return {int(n): ("**Table " + n + ".**" + b).strip()
+            for n, b in re.findall(r"\*\*Table (\d)\.\*\*(.*?)(?=\n\*\*Table \d\.\*\*|\Z)", sec, re.S)}
+
+
 
 def main():
     s = (P / "Manuscript_EN.md").read_text()
@@ -54,11 +74,21 @@ def main():
     abstract = section(s, "Abstract").split("**Keywords")[0].strip()
     body = s[s.index("## 1. Introduction"):s.index("## Code availability")]
     body = body.replace("## 2. Methods", "## 2. Materials and methods")
-    body = cite_style(body)
-    figs = re.findall(r"!\[(\*\*Figure (\d)\.\*\*.*?)\]\((figures/[^)]+)\)", section(s, "Figures"), re.S)
-    caps = "\n\n".join(" ".join(c.split()) for c, n, f in figs)
+    body = renumber(cite_style(body))
+    allfigs = re.findall(r"!\[(\*\*Figure (\d)\.\*\*.*?)\]\((figures/[^)]+)\)", section(s, "Figures"), re.S)
+    figs = sorted([(renumber(c), FIG_MAP[int(n)], f) for c, n, f in allfigs if not FIG_MAP[int(n)].startswith("S")],
+                  key=lambda x: int(x[1]))
+    sfigs = [(renumber(c), FIG_MAP[int(n)], f) for c, n, f in allfigs if FIG_MAP[int(n)].startswith("S")]
+    caps = "\n\n".join(cite_style(" ".join(c.split())) for c, n, f in figs)
     figblocks = "\n\n".join(f"![]({f}){{width=16cm}}\n\n**Fig. {n}**\n\n\\newpage" for c, n, f in figs)
-    tables = "## Tables\n\n" + section(s, "Tables")
+    tabs = split_tables(section(s, "Tables"))
+    intab = sorted([(TAB_MAP[n], renumber(t)) for n, t in tabs.items() if not TAB_MAP[n].startswith("S")])
+    stab = sorted([(TAB_MAP[n], renumber(t)) for n, t in tabs.items() if TAB_MAP[n].startswith("S")])
+    tables = "## Tables\n\n" + "\n\n".join(cite_style(t) for _, t in intab)
+    sup = (P / "Supplementary_EN.md").read_text().replace("# Supplementary material", "# Online Resource 1")
+    sup = cite_style(sup) + "\n\n## Supplementary figures\n\n" + "\n\n".join(
+        f"![{cite_style(' '.join(c.split()))}]({f}){{width=16cm}}" for c, n, f in sfigs)
+    sup += "\n\n## Supplementary tables\n\n" + "\n\n".join(cite_style(t) for _, t in stab) + "\n"
     refs_raw = re.split(r"\n(?=- )", section(s, "References"))
     refs = "\n\n".join(ref_springer(e) for e in refs_raw if e.startswith("- "))
     data = cite_style((section(s, "Data availability") + " " + section(s, "Code availability")).replace("\n", " "))
@@ -76,7 +106,7 @@ Corresponding author: Angel Naya, angel.naya@posteo.de
 
 {abstract}
 
-**Keywords** Terrestrial laser scanning · Diameter at breast height · Occlusion · Circle fitting · Scan design
+**Keywords** Terrestrial laser scanning · Mobile laser scanning · Diameter at breast height · Occlusion · Forest inventory
 
 {body.strip()}
 
@@ -94,6 +124,10 @@ Corresponding author: Angel Naya, angel.naya@posteo.de
 
 **Data availability** {data}
 
+**Use of generative AI** During the preparation of this work the author used Claude (Anthropic) to assist with programming, data analysis and drafting of the text. The author reviewed and edited all content and takes full responsibility for the publication.
+
+**Ethics approval** Not applicable.
+
 ## References
 
 {refs}
@@ -110,7 +144,9 @@ Corresponding author: Angel Naya, angel.naya@posteo.de
 """
     OUT.mkdir(exist_ok=True)
     (OUT / "Manuscript_EJFR.md").write_text(md)
-    subprocess.run(["pandoc", "EJFR/Manuscript_EJFR.md", "--resource-path=.", "-o", "EJFR/Manuscript_EJFR.docx"], cwd=P, check=True)
+    (OUT / "Online_Resource_1_EJFR.md").write_text(sup)
+    for f in ("Manuscript_EJFR", "Online_Resource_1_EJFR"):
+        subprocess.run(["pandoc", f"EJFR/{f}.md", "--resource-path=.", "-o", f"EJFR/{f}.docx"], cwd=P, check=True)
     print("->", OUT / "Manuscript_EJFR.docx")
 
 

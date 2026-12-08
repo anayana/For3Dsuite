@@ -11,19 +11,17 @@
 Diameters at breast height (DBH) from terrestrial laser scanning (TLS) are fitted to the visible part of
 each stem, and software such as 3DFin accepts a diameter only if 9 of 16 angular sectors (202.5°) contain
 points, yet the required coverage has not been quantified. We combined a Monte Carlo experiment with six
-estimators, HELIOS++ simulations of three stands scanned from static positions and along walking paths,
-and two open real datasets. For clean stem points, least-squares fits needed about 200° of visible arc in
-simulation and 225° on real bark for 80 % of stems within 2 cm; thick and non-circular stems needed more,
-and with branch points only random sample consensus (RANSAC) fits succeeded at any coverage. On twelve
-real plots, 88 % of the diameters accepted by 3DFin were within 2 cm, but only half the stems received
-one with four to six spread positions, so that basal area was 38–47 % too low; imputing detected but
-rejected stems reduced the deficit to 4–9 %. A per-stem uncertainty derived from the point geometry,
-calibrated on one real dataset and tested on another, removed most large errors among accepted stems
-when combined with the sector rule and, used as a weight, kept simulated basal area within 1 %. A single
-40 m walking path gave every simulated stem at least 216° of visible arc, which six static positions
-did not achieve for all stems; on 1 828 real trees, hand-held scans covered 99 % of the trees on at least
-270° (TLS: 51 %), but their noisier points needed more arc for the same accuracy. Coverage rules must be stated
-per estimator, segmentation quality and sensor, and rejected stems must enter plot totals.
+estimators, HELIOS++ simulations of stands scanned from static positions and along walking paths, and
+open real data. For clean stem points, least-squares fits needed about 200° of visible arc in simulation
+and 225° on real bark for 80 % of stems within 2 cm; thick and non-circular stems needed more, and with
+branch points only random sample consensus (RANSAC) fits succeeded. On twelve real plots, 88 % of the diameters accepted by 3DFin
+were within 2 cm, but only half the stems received one, so that basal area was 38–47 % too low; imputing
+rejected stems reduced the deficit to 4–9 %. A per-stem uncertainty derived from the point geometry
+removed most large errors among accepted stems and, used as a weight, kept simulated basal area within
+1 %. A single 40 m walking path gave every simulated stem at least 216° of visible arc; on 1 828 real
+trees, hand-held scans covered 99 % of the trees on at least 270° (TLS: 51 %), but their noisier points
+needed more arc for the same accuracy. Coverage rules must be stated per estimator, segmentation quality
+and sensor, and rejected stems must enter plot totals.
 
 **Keywords:** terrestrial laser scanning; diameter at breast height; occlusion; circle fitting;
 scan design; HELIOS++; forest inventory
@@ -92,7 +90,7 @@ $$\min_{a,b,r} \sum_{i=1}^{N} \left(\sqrt{(x_i - a)^2 + (y_i - b)^2} - r\right)^
 solved iteratively from the Kasa solution with the centre bounded to ±0.3 m around the start and the
 radius to 4–75 cm; a solution on a bound is treated as a failure.
 
-*RANSAC.* Circle hypotheses are formed from three randomly drawn points (400 iterations), and points
+*Random sample consensus (RANSAC).* Circle hypotheses are formed from three randomly drawn points (400 iterations), and points
 within 12 mm of a hypothesis count as inliers (Fischler and Bolles, 1981). A hypothesis is admitted only
 if its inliers span at least 90° around its centre, which prevents small circles through dense clusters
 of points on a short arc from winning; the final estimate is a Kasa fit to the inliers of the best

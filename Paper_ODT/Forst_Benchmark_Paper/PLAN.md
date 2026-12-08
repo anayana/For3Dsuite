@@ -204,3 +204,4 @@ Prüft, ob die Schwellen aus S1/S2 auf echte Rinde/Äste übertragbar sind.
 - **Eingereicht beim ISPRS Journal of Photogrammetry and Remote Sensing am 04.12.2026** (Editorial Manager, Abo-Weg, Druck s/w, Farbe online). Dateien: Manuskript, Supplement, Anschreiben, Declaration of Interest (ISPRS/). Manuskript-Nr. folgt per E-Mail.
 - Desk Reject ISPRS (PHOTO-D-26-04866, 08.12.2026); Transfer-Angebot Geomatica: Gold-OA, APC 865 USD laut DOAJ (lit/pages) -> nicht zulaessig.
 - Begruendung ISPRS-Editor (Qin): "While the topic is of interest, the work is rather applied. ISPRS JP&RS focuses more on methodology development. Hence I suggest the authors submit this work to a more applied journal."
+- EJFR-Fassung neu gebaut (08.12.2026): 7 Abb. + 2 Tab. im Text, Rest in Online Resource 1; ~8 700 Woerter (EJFR-Zaehlung); Abstract 247 W.; 5 Keywords. Paket: einreichung/Paper_C_EJFR_Einreichung.zip.
