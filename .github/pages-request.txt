@@ -1,3 +1,3 @@
-# Paper A: Autorenrichtlinien PFG (Springer), Adresse www.springer.com (link.springer.com blockt)
-https://www.springer.com/journal/41064/submission-guidelines
-https://www.springer.com/journal/41064/aims-and-scope
+# Geomatica (Transfer-Angebot ISPRS, Paper C): Gebuehr?
+https://api.openalex.org/sources?search=Geomatica
+https://doaj.org/api/search/journals/bibjson.title:Geomatica
