@@ -46,6 +46,9 @@
   Evaluation (60 Poly-Haven-Szenen, Hugin/OpenCV-Vergleich, 20 echte Renon-TLS-Setups gegen Punktwolke).
   Noch kein Journal gewählt. Zenodo v1.1: Tag-Push aus der Cloud gesperrt (403) → Release legt der Nutzer
   auf GitHub an (Ziel-Zweig `claude/for3dsuite-medien-marker-1ihant`); danach neue DOI in „Code availability“ eintragen.
+- Ziel für v2 (vom Nutzer gewählt, 08.12.2026): *The Photogrammetric Record* (Wiley, Hybrid, Abo-Weg).
+  Dateien: `Paper_ODT/Panorama_Pipeline_Paper/PhotRec/`. Wiley-Seiten aus Cloud und Actions gesperrt (Bot-Sperre);
+  Vorgaben nur aus Websuche (Abstract ≤ 200 Wörter, Free Format, DOIs, UK-Englisch, alle Autoren im Literaturverzeichnis).
 - JOSS frühestens ab 10.01.2027 (6 Monate öffentliche Historie nötig).
 
 ## Paper C (TLS-Stammabdeckung, Forst_Benchmark_Paper)
