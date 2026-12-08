@@ -1,0 +1,3 @@
+Quelle: https://doaj.org/api/search/journals/bibjson.title:%22Canadian%20Journal%20of%20Forest%20Research%22
+
+{"total": 0, "page": 1, "pageSize": 10, "timestamp": "2026-12-08T12:37:41.115658Z", "query": "bibjson.title:\"Canadian Journal of Forest Research\"", "results": [], "last": "https://doaj.org/api/v4/search/journals/bibjson.title:%22Canadian%20Journal%20of%20Forest%20Research%22?page=1&pageSize=10"}
