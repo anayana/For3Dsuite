@@ -1,82 +1,17 @@
-20 E57-Dateien
-[1/20] Renon cp2- Setup 001.e57
+3 E57-Dateien
+[1/3] Renon cp2- Setup 001.e57
+    wolke   PSNR 17.04  SSIM 0.777  Versatz 0.29 px
     e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 001_poses.json | 6 remappte Kacheln
     hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
     opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[2/20] Renon cp2- Setup 002.e57
+[2/3] Renon cp2- Setup 002.e57
+    wolke   PSNR 12.43  SSIM 0.751  Versatz 0.28 px
     e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 002_poses.json | 6 remappte Kacheln
     hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
     opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[3/20] Renon cp2- Setup 003.e57
+[3/3] Renon cp2- Setup 003.e57
+    wolke   PSNR 8.72  SSIM 0.685  Versatz 0.26 px
     e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 003_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[4/20] Renon cp2- Setup 004.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 004_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[5/20] Renon cp2- Setup 005.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 005_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[6/20] Renon cp2- Setup 006.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 006_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[7/20] Renon cp2- Setup 007.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 007_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[8/20] Renon cp2- Setup 008.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 008_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[9/20] Renon cp2- Setup 009.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 009_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[10/20] Renon cp2- Setup 011.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 011_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[11/20] Renon cp2- Setup 012.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 012_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[12/20] Renon cp2- Setup 013.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 013_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[13/20] Renon cp2- Setup 014.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 014_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[14/20] Renon cp2- Setup 015.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 015_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[15/20] Renon cp2- Setup 016.e57
-    e57     FEHLGESCHLAGEN: /Renon_cp2-_Setup_016/Renon cp2- Setup 016_04.jpg' |  | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 016_poses.json
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: .1.0) /io/opencv/modules/imgproc/src/resize.cpp:3587: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
-[16/20] Renon cp2- Setup 017.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 017_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[17/20] Renon cp2- Setup 018.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 018_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[18/20] Renon cp2- Setup 019.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 019_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[19/20] Renon cp2- Setup 020.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 020_poses.json | 6 remappte Kacheln
-    hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
-    opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
-[20/20] Renon cp2- Setup 021.e57
-    e57     FEHLGESCHLAGEN: ertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 021_poses.json | 6 remappte Kacheln
     hugin   FEHLGESCHLAGEN: eschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)
     opencv  FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
 -> out/ergebnisse_tls.csv
