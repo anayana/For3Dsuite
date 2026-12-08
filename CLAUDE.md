@@ -42,6 +42,11 @@
 - **Eingereicht bei JVCIR am 04.12.2026** (Abo-Weg, Daten: Zenodo). Status „Submitted“.
   Übersicht: https://submit.editorialmanager.com/JVCI (Link beim Nutzer geprüft). Manuskript-Nr. **JVCI-26-4439**.
 - **Abgelehnt** (Desk Reject, 06.12.2026): „does not meet the scientific standard“ / „required quality standards“.
+- Neue journalneutrale Fassung **v2** (08.12.2026): `Paper_ODT/Panorama_Pipeline_Paper/v2/` mit erweiterter
+  Evaluation (60 Poly-Haven-Szenen, Hugin/OpenCV-Vergleich, 20 echte Renon-TLS-Setups gegen Punktwolke).
+  Noch kein Journal gewählt. Zenodo v1.1: Tag-Push aus der Cloud gesperrt (403) → Release legt der Nutzer
+  auf GitHub an (Ziel-Zweig `claude/for3dsuite-medien-marker-1ihant`); danach neue DOI in „Code availability“ eintragen.
+- JOSS frühestens ab 10.01.2027 (6 Monate öffentliche Historie nötig).
 
 ## Paper C (TLS-Stammabdeckung, Forst_Benchmark_Paper)
 - Forestry: Desk Reject (12.11.2026). **Eingereicht beim ISPRS Journal of Photogrammetry and Remote Sensing
