@@ -54,3 +54,5 @@
   Code/Daten: Zenodo doi:10.5281/zenodo.24721586 (v5). Manuskript-Nr. **PHOTO-D-26-04866**.
 - **Abgelehnt** (Desk Reject, 08.12.2026) mit Transfer-Angebot zu *Geomatica* (Elsevier) – Geomatica ist
   reines Open Access mit 865 $ Gebühr (DOAJ) → widerspricht der Kostenregel. Frist Transfer: 06.01.2027.
+- Nächstes Ziel (vom Nutzer gewählt, 08.12.2026): *European Journal of Forest Research* (Springer, Hybrid, Abo-Weg).
+  Dateien: `Paper_ODT/Forst_Benchmark_Paper/EJFR/` (Manuskript, Online Resource 1, Anschreiben). Ersatz danach: CroJFE oder iForest (beide ohne Gebühr).
