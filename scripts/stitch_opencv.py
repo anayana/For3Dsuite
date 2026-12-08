@@ -135,7 +135,7 @@ def main():
     t1 = time.time()
     p = subprocess.run([sys.executable, str(HERE / "reproject_pano.py"),
                         str(tmp / "poses.json"), str(args.imgdir), str(out),
-                        "--w", str(args.width), "--sx", "-1", "--sy", "1", "--fwd", "+z"],
+                        "--w", str(args.width), "--sx", "-1", "--sy", "1", "--fwd=+z"],
                        capture_output=True, text=True)
     if p.returncode != 0:
         sys.exit("Rendern fehlgeschlagen: " + (p.stderr or p.stdout)[-400:])

@@ -1,0 +1,50 @@
+name: eval-tls
+
+# Paper A: Vergleich auf echten Scannerbildern (Renon / ICOS IT-Ren, Leica BLK360,
+# Zenodo 10.5281/zenodo.17186174, CC BY 4.0). Die ersten N Setups werden aus dem
+# verschachtelten ZIP gestreamt (zip_remote.py), dann e57 / Hugin / OpenCV.
+# Ausgeloest durch eine Aenderung an .github/eval-tls-request.txt (Zeile "n=20").
+on:
+  push:
+    paths: [".github/eval-tls-request.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eval-tls-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq hugin-tools enblend > /dev/null
+          pip install -q opencv-python-headless numpy pillow
+      - name: E57 holen
+        run: |
+          N=$(grep -oP '^n=\K[0-9]+' .github/eval-tls-request.txt || echo 20)
+          URL="https://zenodo.org/api/records/17186174/files/2024-11-13-leicaBLK360-icos-CP2.zip/content"
+          python scripts/zip_remote.py getnested "$URL" e57_setup_archive.zip .e57 e57 "$N"
+          ls -la e57
+      - name: Auswerten
+        env: { HUGIN_BIN: /usr/bin }
+        run: |
+          mkdir -p out
+          python scripts/eval_real_tls.py e57 --out out/ergebnisse_tls.csv 2>&1 | tee out/log_tls.txt
+      - name: Sichern
+        run: |
+          D=Paper_ODT/Panorama_Pipeline_Paper/eval_tls
+          mkdir -p $D && cp out/* $D/
+          git config user.name "eval-tls bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f $D
+          git commit -m "Evaluation Paper A: echte TLS-Bilder Renon (CI)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 5; done

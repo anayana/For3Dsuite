@@ -113,6 +113,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("imgdir")
     ap.add_argument("--pto", help="fertiges Hugin-Projekt statt eigener Registrierung")
+    ap.add_argument("--poses", help="poses.json (Format reproject_pano.py): jede Kamera "
+                    "einzeln mit diesen Posen in die Panoramaflaeche rendern statt mit "
+                    "Hugin -- fuer den posen-basierten Zweig (E57) und fuer OpenCV")
+    ap.add_argument("--sx", type=int, default=1)
+    ap.add_argument("--sy", type=int, default=-1)
+    ap.add_argument("--fwd", default="-z", choices=["+z", "-z"])
     ap.add_argument("--fov", type=float, default=180.0)
     ap.add_argument("--lens", type=int, default=2)
     ap.add_argument("--width", type=int, default=4096)
@@ -132,24 +138,41 @@ def main():
     work.mkdir()
 
     T = lambda n: tool(args.hugin_bin, n)          # noqa: E731
-    if args.pto:
-        shutil.copy2(args.pto, work / "p.pto")
-        for n in imgs:
-            shutil.copy2(src / n, work / n)
-        print(f"Projekt uebernommen: {Path(args.pto).name}")
+    if args.poses:
+        # jede Kamera allein rendern -> eine Kachel je Bild, gleiche Leinwand
+        allp = json.loads(Path(args.poses).read_text(encoding="utf-8"))
+        cams = [e for e in allp if e.get("representation") == "pinholeRepresentation"
+                and "file" in e]
+        print(f"Posen uebernommen: {len(cams)} Kameras aus {Path(args.poses).name}")
+        for i, e in enumerate(cams):
+            one = work / f"pose{i:02d}.json"
+            one.write_text(json.dumps([e]), encoding="utf-8")
+            p = subprocess.run([sys.executable, str(Path(__file__).resolve().parent /
+                                "reproject_pano.py"), str(one), str(src),
+                                str(work / f"rem{i:04d}.tif"), "--w", str(args.width),
+                                "--sx", str(args.sx), "--sy", str(args.sy), f"--fwd={args.fwd}"],
+                               capture_output=True, text=True)
+            if p.returncode != 0:
+                raise SystemExit("Rendern fehlgeschlagen: " + (p.stderr or p.stdout)[-300:])
     else:
-        for n in imgs:
-            shutil.copy2(src / n, work / n)
-        print(f"Registriere {len(imgs)} Aufnahmen (FOV {args.fov:g}, Objektiv {args.lens})")
-        run([T("pto_gen"), "-o", "p.pto", "-p", str(args.lens), "-f", str(args.fov)]
-            + imgs, work)
-        run([T("cpfind"), "--multirow", "-o", "p.pto", "p.pto"], work)
-        run([T("cpclean"), "-o", "p.pto", "p.pto"], work)
-        run([T("autooptimiser"), "-a", "-m", "-l", "-s", "-o", "p.pto", "p.pto"], work)
-    run([T("pano_modify"), "-p", "2", "--fov=360x180",
-         f"--canvas={args.width}x{args.width // 2}", "-o", "p.pto", "p.pto"], work)
-    uncrop(work / "p.pto")
-    run([T("nona"), "-m", "TIFF_m", "-o", "rem", "p.pto"], work)
+        if args.pto:
+            shutil.copy2(args.pto, work / "p.pto")
+            for n in imgs:
+                shutil.copy2(src / n, work / n)
+            print(f"Projekt uebernommen: {Path(args.pto).name}")
+        else:
+            for n in imgs:
+                shutil.copy2(src / n, work / n)
+            print(f"Registriere {len(imgs)} Aufnahmen (FOV {args.fov:g}, Objektiv {args.lens})")
+            run([T("pto_gen"), "-o", "p.pto", "-p", str(args.lens), "-f", str(args.fov)]
+                + imgs, work)
+            run([T("cpfind"), "--multirow", "-o", "p.pto", "p.pto"], work)
+            run([T("cpclean"), "-o", "p.pto", "p.pto"], work)
+            run([T("autooptimiser"), "-a", "-m", "-l", "-s", "-o", "p.pto", "p.pto"], work)
+        run([T("pano_modify"), "-p", "2", "--fov=360x180",
+             f"--canvas={args.width}x{args.width // 2}", "-o", "p.pto", "p.pto"], work)
+        uncrop(work / "p.pto")
+        run([T("nona"), "-m", "TIFF_m", "-o", "rem", "p.pto"], work)
 
     tiles = sorted(work.glob("rem*.tif"))
     print(f"{len(tiles)} remappte Kacheln")
@@ -178,7 +201,8 @@ def main():
            "median_deg": round(float(np.median(arr)) * deg, 4),
            "anteil_ueber_1px_pct": round(100.0 * float((arr > 1).mean()), 1),
            "panoramabreite": args.width,
-           "quelle": "eigene Registrierung" if not args.pto else Path(args.pto).name}
+           "quelle": (Path(args.poses).name if args.poses else
+                      Path(args.pto).name if args.pto else "eigene Registrierung")}
     print(f"\n{res['label']}: {pairs} ueberlappende Paare, {len(arr)} Bloecke")
     print(f"  Nahtversatz  Median {res['median_px']:.2f} px  p95 {res['p95_px']:.2f} px  "
           f"max {res['max_px']:.2f} px")
