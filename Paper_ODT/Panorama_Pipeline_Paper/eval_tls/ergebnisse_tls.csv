@@ -11,3 +11,71 @@ Renon_cp2-_Setup_003,e57_vs_wolke,ok,6,,,,0.26,0.67,,3.1,8.72,0.685,74.28,,
 Renon_cp2-_Setup_003,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 003_poses.json | 6 remappte Kacheln
 Renon_cp2-_Setup_003,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
 Renon_cp2-_Setup_003,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_004,e57_vs_wolke,ok,6,,,,0.26,0.64,,2.9,8.6,0.6752,74.21,,
+Renon_cp2-_Setup_004,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 004_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_004,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_004,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_005,e57_vs_wolke,ok,6,,,,0.3,0.91,,4.6,12.4,0.7246,73.92,,
+Renon_cp2-_Setup_005,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 005_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_005,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_005,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_006,e57_vs_wolke,ok,6,,,,0.29,0.97,,4.7,11.89,0.7311,74.2,,
+Renon_cp2-_Setup_006,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 006_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_006,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_006,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_007,e57_vs_wolke,ok,6,,,,0.25,0.75,,3.4,12.55,0.7438,74.06,,
+Renon_cp2-_Setup_007,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 007_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_007,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_007,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_008,e57_vs_wolke,ok,6,,,,0.27,0.9,,3.5,15.38,0.7571,74.54,,
+Renon_cp2-_Setup_008,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 008_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_008,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_008,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_009,e57_vs_wolke,ok,6,,,,0.26,0.93,,4.1,13.68,0.7553,74.18,,
+Renon_cp2-_Setup_009,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 009_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_009,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_009,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_011,e57_vs_wolke,ok,6,,,,0.25,0.84,,3.3,13.64,0.7721,74.86,,
+Renon_cp2-_Setup_011,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 011_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_011,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_011,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_012,e57_vs_wolke,ok,6,,,,0.26,0.82,,3.6,12.5,0.7588,73.79,,
+Renon_cp2-_Setup_012,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 012_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_012,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_012,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_013,e57_vs_wolke,ok,6,,,,0.27,0.74,,2.6,13.05,0.7574,73.93,,
+Renon_cp2-_Setup_013,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 013_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_013,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_013,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_014,e57_vs_wolke,ok,6,,,,0.27,0.71,,2.4,14.04,0.7507,74.38,,
+Renon_cp2-_Setup_014,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 014_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_014,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_014,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_015,e57_vs_wolke,ok,6,,,,0.29,0.89,,3.5,15.71,0.7612,73.89,,
+Renon_cp2-_Setup_015,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 015_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_015,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_015,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_016,e57_vs_wolke,fehler,,,,,,,,,,,,,"  File ""/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py"", line 3730, in open |     raise UnidentifiedImageError(msg) | PIL.UnidentifiedImageError: cannot identify image file 'work_tls/Renon_cp2-_Setup_016/Renon cp2- Setup 016_04.jpg'"
+Renon_cp2-_Setup_016,e57,fehler,6,,,,,,,,,,,,PIL.UnidentifiedImageError: cannot identify image file '/home/runner/work/For3Dsuite/For3Dsuite/work_tls/Renon_cp2-_Setup_016/Renon cp2- Setup 016_04.jpg' |  | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 016_poses.json
+Renon_cp2-_Setup_016,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_016,opencv,fehler,6,,,,,,,,,,,,    status = st.estimateTransform(imgs) |              ^^^^^^^^^^^^^^^^^^^^^^^^^^ | cv2.error: OpenCV(5.1.0) /io/opencv/modules/imgproc/src/resize.cpp:3587: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
+Renon_cp2-_Setup_017,e57_vs_wolke,ok,6,,,,0.26,0.7,,2.1,14.1,0.7631,74.47,,
+Renon_cp2-_Setup_017,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 017_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_017,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_017,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_018,e57_vs_wolke,ok,6,,,,0.25,0.79,,2.6,12.85,0.7576,74.4,,
+Renon_cp2-_Setup_018,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 018_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_018,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_018,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_019,e57_vs_wolke,ok,6,,,,0.24,0.63,,2.0,11.74,0.7509,74.55,,
+Renon_cp2-_Setup_019,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 019_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_019,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_019,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_020,e57_vs_wolke,ok,6,,,,0.25,0.7,,2.9,12.19,0.7502,74.43,,
+Renon_cp2-_Setup_020,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 020_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_020,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_020,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+Renon_cp2-_Setup_021,e57_vs_wolke,ok,6,,,,0.25,0.84,,3.2,15.13,0.7649,74.44,,
+Renon_cp2-_Setup_021,e57,fehler,6,,,,,,,,,,,,Keine auswertbaren Ueberlappungen gefunden | Posen uebernommen: 6 Kameras aus Renon cp2- Setup 021_poses.json | 6 remappte Kacheln
+Renon_cp2-_Setup_021,hugin,fehler,6,,,,,,,,,,,,"autooptimiser fehlgeschlagen: |   Panorama have to have control points to optimise positions | Registriere 6 Aufnahmen (FOV 90, Objektiv 0)"
+Renon_cp2-_Setup_021,opencv,fehler,6,,,,,,,,,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
