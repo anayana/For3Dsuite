@@ -60,6 +60,22 @@ def main():
             continue
         poses = sorted(d.glob("*_poses.json"))[0]
         n_img = len([p for p in d.iterdir() if p.suffix.lower() in (".jpg", ".png")])
+        # Gegenprobe des posen-basierten Zweigs gegen die Punktwolke desselben Scans
+        try:
+            run([HERE / "eval_tls_cloud.py", f, poses, d, work / sid, "--w", "2048"])
+            c = json.loads((work / f"{sid}_cloud.json").read_text(encoding="utf-8"))
+            dz = c.get("nahtversatz") or {}
+            rows.append({"setup": sid, "zweig": "e57_vs_wolke", "status": "ok",
+                         "bilder": n_img, "psnr_db": c["psnr_db"], "ssim": c["ssim"],
+                         "abdeckung_pct": c["abdeckung_pct"],
+                         "median_px": dz.get("median_px", ""), "p95_px": dz.get("p95_px", ""),
+                         "ueber1px_pct": dz.get("anteil_ueber_1px_pct", "")})
+            print(f"    wolke   PSNR {c['psnr_db']:.2f}  SSIM {c['ssim']:.3f}  "
+                  f"Versatz {dz.get('median_px', '-')} px", flush=True)
+        except RuntimeError as e:
+            rows.append({"setup": sid, "zweig": "e57_vs_wolke", "status": "fehler",
+                         "fehler": str(e)})
+            print(f"    wolke   FEHLGESCHLAGEN: {str(e)[-150:]}", flush=True)
         for zw in ("e57", "hugin", "opencv"):
             js = work / f"{sid}_{zw}.json"
             extra = {}
@@ -95,7 +111,8 @@ def main():
                 print(f"    {zw:7} FEHLGESCHLAGEN: {str(e)[-120:]}", flush=True)
 
     fields = ["setup", "zweig", "status", "bilder", "registriert", "paare", "bloecke",
-              "median_px", "p95_px", "median_deg", "ueber1px_pct", "sekunden", "fehler"]
+              "median_px", "p95_px", "median_deg", "ueber1px_pct", "psnr_db", "ssim",
+              "abdeckung_pct", "sekunden", "fehler"]
     with open(a.out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
