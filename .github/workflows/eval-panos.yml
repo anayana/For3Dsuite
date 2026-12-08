@@ -54,22 +54,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: art, merge-multiple: true }
       - run: |
-          D=data/eval_polyhaven
+          D=Paper_ODT/Panorama_Pipeline_Paper/eval_polyhaven
           mkdir -p $D
-          cp art/* $D/
+          cp art/*.csv art/*.json art/*.txt $D/
           python - <<'PY'
           import csv, glob
           rows, fields = [], None
-          for f in sorted(glob.glob("data/eval_polyhaven/ergebnisse_*.csv")):
+          for f in sorted(glob.glob("Paper_ODT/Panorama_Pipeline_Paper/eval_polyhaven/ergebnisse_*.csv")):
               with open(f, encoding="utf-8") as fh:
                   r = csv.DictReader(fh); fields = fields or r.fieldnames; rows += list(r)
-          with open("data/eval_polyhaven/ergebnisse.csv", "w", newline="", encoding="utf-8") as fh:
+          with open("Paper_ODT/Panorama_Pipeline_Paper/eval_polyhaven/ergebnisse.csv", "w", newline="", encoding="utf-8") as fh:
               w = csv.DictWriter(fh, fieldnames=fields); w.writeheader(); w.writerows(rows)
           print(len(rows), "Zeilen")
           PY
       - run: |
           git config user.name "eval-panos bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/eval_polyhaven
+          git add -f Paper_ODT/Panorama_Pipeline_Paper/eval_polyhaven
           git commit -m "Evaluation Paper A: Poly-Haven-Ergebnisse (CI)" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 5; done

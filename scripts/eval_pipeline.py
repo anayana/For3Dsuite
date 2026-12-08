@@ -35,7 +35,7 @@ def run(cmd):
     p = subprocess.run([sys.executable] + cmd, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     if p.returncode != 0:
-        raise RuntimeError((p.stderr or p.stdout).strip()[-500:])
+        raise RuntimeError(" | ".join((p.stderr + p.stdout).strip().splitlines()[-4:])[-400:])
     return p.stdout
 
 
@@ -89,24 +89,23 @@ def main():
         # Szenen, an denen Stitching scheiterte, und ihre Robustheit war
         # systematisch untererfasst. Genau dort ist sie am interessantesten.
         for label in zweige:
+            est = {}
             try:
                 t1 = time.time()
                 if label == "stitching":
                     img = work / f"{sid}_stitch.jpg"
                     run([str(REPO / "scripts" / "stitch_hugin.py"), str(fd), str(img),
                          "--fov", str(args.fov_fisheye), "--lens", "2",
-                         "--width", str(args.width)])
-                    cp = json.loads(Path(str(img) + ".json")
-                                    .read_text(encoding="utf-8"))["kontrollpunkte"]
-                    extra = []
+                         "--width", str(args.width), "--gauge", str(fd / "poses.json")])
+                    oc = json.loads(Path(str(img) + ".json").read_text(encoding="utf-8"))
+                    cp, extra = oc["kontrollpunkte"], ["--no-align"]
                 elif label == "hugin_pinhole":
                     img = work / f"{sid}_huginpin.jpg"
                     run([str(REPO / "scripts" / "stitch_hugin.py"), str(pd), str(img),
                          "--fov", str(args.fov_pinhole), "--lens", "0",
-                         "--width", str(args.width)])
-                    cp = json.loads(Path(str(img) + ".json")
-                                    .read_text(encoding="utf-8"))["kontrollpunkte"]
-                    extra = []
+                         "--width", str(args.width), "--gauge", str(pd / "poses.json")])
+                    oc = json.loads(Path(str(img) + ".json").read_text(encoding="utf-8"))
+                    cp, extra = oc["kontrollpunkte"], ["--no-align"]
                 elif label == "opencv":
                     img = work / f"{sid}_opencv.jpg"
                     run([str(REPO / "scripts" / "stitch_opencv.py"), str(pd), str(img),
@@ -114,8 +113,6 @@ def main():
                          "--gauge", str(pd / "poses.json")])
                     oc = json.loads(Path(str(img) + ".json").read_text(encoding="utf-8"))
                     cp, extra = "", ["--no-align"]
-                    base_oc = {"rotfehler_grad": oc.get("rotfehler_mittel_grad", ""),
-                               "registriert": f'{oc["registriert"]}/{oc["bilder"]}'}
                 else:
                     img = work / f"{sid}_reproj.jpg"
                     run([str(REPO / "scripts" / "reproject_pano.py"),
@@ -123,12 +120,16 @@ def main():
                          "--w", str(args.width), "--sx", "-1", "--sy", "-1"])
                     cp, extra = "", ["--no-align"]
                 dt = time.time() - t1
+                if label != "reprojektion":
+                    est = {"rotfehler_grad": oc.get("rotfehler_median_grad", ""),
+                           "fehlregistriert": oc.get("fehlregistriert", ""),
+                           "registriert": oc.get("registriert", "")}
                 js = work / f"{sid}_{label}.json"
                 run([str(REPO / "scripts" / "eval_pano.py"), str(pano), str(img),
                      "--json", str(js), "--label", label] + extra)
                 m = json.loads(js.read_text(encoding="utf-8"))
                 d = m.get("nahtversatz") or {}
-                rows.append({**base, **(base_oc if label == "opencv" else {}),
+                rows.append({**base, **est,
                              "zweig": label, "status": "ok",
                              "versatz_median_px": d.get("median_px", ""),
                              "versatz_p95_px": d.get("p95_px", ""),
@@ -142,7 +143,7 @@ def main():
                       f"SSIM {m['ssim']:.4f}  Abd {m['abdeckung_pct']:5.1f}%  "
                       f"Yaw {m['yaw_versatz_deg']:+6.2f}°", flush=True)
             except Exception as e:
-                kurz = str(e).strip().splitlines()[-1][:90] if str(e).strip() else "?"
+                kurz = str(e).strip()[-300:] if str(e).strip() else "?"
                 print(f"    {label:14} FEHLGESCHLAGEN: {kurz}", flush=True)
                 rows.append({**base, "zweig": label, "status": "fehler",
                              "psnr_db": "", "ssim": "", "abdeckung_pct": "",
@@ -153,7 +154,7 @@ def main():
     fields = ["szene", "zweig", "status", "psnr_db", "ssim", "versatz_median_px",
               "versatz_p95_px", "versatz_ueber1px_pct", "abdeckung_pct",
               "yaw_versatz_deg", "mae", "sekunden", "kontrollpunkte", "render_s",
-              "rotfehler_grad", "registriert", "fehler"]
+              "rotfehler_grad", "fehlregistriert", "registriert", "fehler"]
     with open(args.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()

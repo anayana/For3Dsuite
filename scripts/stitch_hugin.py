@@ -21,6 +21,7 @@ Ablauf (Hugin 2024, alle Schritte ohne GUI):
 """
 import argparse
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -66,6 +67,9 @@ def main():
     ap.add_argument("--width", type=int, default=2048, help="Panoramabreite")
     ap.add_argument("--hugin-bin", default=os.environ.get("HUGIN_BIN", HUGIN_DEFAULT))
     ap.add_argument("--keep", action="store_true", help="Arbeitsdateien behalten")
+    ap.add_argument("--gauge", help="NUR fuer die Auswertung: poses.json mit den wahren "
+                    "Posen (pano_to_views.py); legt die Gesamtdrehung fest (gauge.py) "
+                    "und berichtet den Winkelfehler je Kamera")
     args = ap.parse_args()
 
     src = Path(args.imgdir).resolve()
@@ -98,19 +102,67 @@ def main():
     run([T("enblend"), "-o", "pano.tif"] + tiles, work, log)
 
     from PIL import Image
+    import numpy as np
     Image.MAX_IMAGE_PIXELS = None
     im = Image.open(work / "pano.tif").convert("RGB")
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    pto = (work / "p.pto").read_text(errors="replace").splitlines()
+    rot_err = n_fehl = None
+    import re
+    ypr = []
+    for r in pto:
+        if r.startswith("i "):
+            v = dict(re.findall(r"\s([yprv])(-?[0-9.eE+-]+)(?=\s|$)", r))
+            ypr.append({k: float(v[k]) for k in v})
+    if args.gauge:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import gauge
+        from pano_to_views import look_at, R_to_quat
+        gt = {e["file"]: e for e in json.loads(Path(args.gauge).read_text(encoding="utf-8"))
+              if "file" in e}
+        Rt = [look_at(gt[n]["yaw_deg"], gt[n]["pitch_deg"]) for n in imgs]
+        Re = [gauge.hugin_R(a.get("y", 0), a.get("p", 0), a.get("r", 0)) for a in ypr]
+        A, errs = gauge.fit(Rt, Re)
+        rot_err = round(float(np.median(errs)), 3)
+        n_fehl = sum(e > 5.0 for e in errs)
+        if args.lens == 0:
+            # Pinhole: mit Hugins geschaetzten Posen durch DENSELBEN Renderer wie
+            # der posen-basierte Zweig und OpenCV -- gleiche Abtastung, gleiche
+            # Ueberblendung; verglichen wird nur die Registrierung.
+            v0 = ypr[0].get("v", args.fov)
+            poses = []
+            for n, a, R in zip(imgs, ypr, Re):
+                w, h = Image.open(src / n).size
+                fov = a.get("v") or v0
+                f = (w / 2) / math.tan(math.radians(fov) / 2)
+                poses.append({"file": n, "width": w, "height": h,
+                              "representation": "pinholeRepresentation",
+                              "pinhole": {"focalLength": f, "pixelWidth": 1.0,
+                                          "principalPointX": w / 2, "principalPointY": h / 2},
+                              "pose": {"quaternion_wxyz": R_to_quat(A @ R),
+                                       "translation_xyz": [0, 0, 0]}})
+            (work / "poses_est.json").write_text(json.dumps(poses), encoding="utf-8")
+            p = subprocess.run([sys.executable, str(Path(__file__).resolve().parent /
+                                "reproject_pano.py"), str(work / "poses_est.json"), str(src),
+                                str(out), "--w", str(args.width), "--sx", "-1", "--sy", "-1"],
+                               capture_output=True, text=True)
+            if p.returncode != 0:
+                raise SystemExit("Rendern fehlgeschlagen: " + (p.stderr or p.stdout)[-300:])
+            im = Image.open(out).convert("RGB")
+        else:
+            im = Image.fromarray(gauge.rotate_equirect(np.asarray(im), A))
     im.save(out, quality=92)
 
     # Wie viele Kontrollpunkte hat Hugin gefunden? Das ist die Kennzahl dafuer,
     # wie gut sich die Aufnahmen ueberhaupt registrieren liessen.
-    pto = (work / "p.pto").read_text(errors="replace").splitlines()
     n_cp = sum(1 for r in pto if r.startswith("c "))
     total = time.time() - t0
     meta = {"bilder": len(imgs), "objektiv": LENS_NAMES[args.lens], "fov_deg": args.fov,
             "kontrollpunkte": n_cp, "sekunden_gesamt": round(total, 1),
+            "rotfehler_median_grad": rot_err,
+            "fehlregistriert": n_fehl,
             "schritte": log, "ausgabe": [im.width, im.height]}
     Path(str(out) + ".json").write_text(json.dumps(meta, ensure_ascii=False, indent=2),
                                         encoding="utf-8")

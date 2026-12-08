@@ -115,7 +115,7 @@ def main():
                         "principalPointX": w / 2, "principalPointY": h / 2},
             "pose": {"quaternion_wxyz": R_to_quat(R), "translation_xyz": [0, 0, 0]},
         })
-    rot_err = None
+    rot_err = n_fehl = None
     if args.gauge:
         gt = {e["file"]: e for e in json.loads(Path(args.gauge).read_text(encoding="utf-8"))
               if "file" in e}
@@ -123,16 +123,14 @@ def main():
         Rg = {f: quat_to_R(e["pose"]["quaternion_wxyz"]) @ np.diag([1.0, -1.0, -1.0])
               for f, e in gt.items()}
         Re = {e["file"]: quat_to_R(e["pose"]["quaternion_wxyz"]) for e in poses}
-        S = sum(Rg[f] @ Re[f].T for f in Re)
-        U, _, Vt = np.linalg.svd(S)
-        A = U @ np.diag([1, 1, np.linalg.det(U @ Vt)]) @ Vt
-        errs = []
+        sys.path.insert(0, str(HERE))
+        import gauge
+        names = [e["file"] for e in poses]
+        A, errs = gauge.fit([Rg[f] for f in names], [Re[f] for f in names])
         for e in poses:
-            R = A @ Re[e["file"]]
-            e["pose"]["quaternion_wxyz"] = R_to_quat(R)
-            c = (np.trace(R.T @ Rg[e["file"]]) - 1) / 2
-            errs.append(math.degrees(math.acos(max(-1.0, min(1.0, c)))))
-        rot_err = round(float(np.mean(errs)), 3)
+            e["pose"]["quaternion_wxyz"] = R_to_quat(A @ Re[e["file"]])
+        rot_err = round(float(np.median(errs)), 3)
+        n_fehl = sum(x > 5.0 for x in errs)
     (tmp / "poses.json").write_text(json.dumps(poses, indent=1), encoding="utf-8")
     t1 = time.time()
     p = subprocess.run([sys.executable, str(HERE / "reproject_pano.py"),
@@ -143,7 +141,7 @@ def main():
         sys.exit("Rendern fehlgeschlagen: " + (p.stderr or p.stdout)[-400:])
     info = {"verfahren": "opencv", "bilder": len(files), "registriert": len(used),
             "registrierung_s": round(dt_reg, 1),
-            "rotfehler_mittel_grad": rot_err, "render_s": round(time.time() - t1, 1)}
+            "rotfehler_median_grad": rot_err, "fehlregistriert": n_fehl, "render_s": round(time.time() - t1, 1)}
     Path(str(out) + ".json").write_text(json.dumps(info), encoding="utf-8")
     print(json.dumps(info))
 
