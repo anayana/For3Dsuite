@@ -11,13 +11,15 @@ Walkable 360° panoramas are widely used for documentation and outreach, but pro
 them usually relies on proprietary, cloud-bound tools. We present an open-source,
 containerized processing chain with a browser-based interface that turns multi-image
 captures into walkable web scenes. It handles two input classes that are normally
-treated separately: captures without known pose, which are stitched with Hugin, and
-the RGB images of terrestrial laser scanners, whose poses are stored in the E57 file
-and which are reprojected directly. The input class is detected automatically. In an
-evaluation against eleven CC0 reference panoramas, the pose-based branch outperforms
-stitching on every measure (26.9 vs 23.0 dB PSNR, 0.886 vs 0.837 SSIM, 0.10 vs 0.14
-px seam offset), yields a usable panorama for all eleven scenes versus six, and is
-about seven times faster. Software and evaluation code are openly available.
+treated separately: captures without known pose, which are stitched, and the RGB
+images of terrestrial laser scanners (TLS), whose poses are stored in the E57 file
+and which are reprojected directly. On sixty automatically selected CC0 reference
+panoramas, pose-based reprojection yields a usable panorama in every case (median
+30.7 dB PSNR, 0.93 SSIM), whereas Hugin and OpenCV fail on the scanner-like camera
+layout: zenith and nadir frames are misplaced or dropped in nearly every run. On
+{N} real TLS setups neither stitcher registers the images at all, while the
+reprojected panoramas agree with the scanner's own coloured point cloud to
+{DISP} px. Software and evaluation code are openly available.
 
 **Keywords:** panorama stitching; 360° imaging; image reprojection; image quality
 assessment; terrestrial laser scanning; open-source software
@@ -46,6 +48,13 @@ failure modes. Scenes can carry georeferenced markers, for example tree-inventor
 data derived from the same point cloud, and are served fully self-hosted, without
 a cloud dependency. The same chain thus covers the device spectrum from consumer
 360° cameras to survey-grade TLS.
+
+We evaluate the two routes against two widely used open stitchers, Hugin and OpenCV,
+on sixty CC0 panoramas selected by a fixed rule, on {N} real TLS setups with an
+independent geometric reference (the scanner's own point cloud), and on a real
+hand-held capture. The evaluation shows that for TLS camera layouts the stored poses
+are not an optimisation but a precondition: without them the images cannot be
+registered at all.
 
 ## 2. Software design
 
@@ -177,6 +186,38 @@ not camera image quality. Absolute PSNR is limited by the resolution chain and i
 meaningful only in the comparison of the routes. The OpenCV and Hugin pinhole
 results use the stitchers' registration only; their own blending was not evaluated.
 
+### 3.3 Real scanner images: stitching versus stored poses
+
+The synthetic layout of Section 3.2 is taken from a real instrument. Every setup of
+the Renon campaign (Leica BLK360, ICOS station IT-Ren; Chang et al., 2025) stores six
+2048×2048 pinhole images of about 90° field of view — four around the horizon, one
+to the zenith, one to the nadir — together with their poses. We streamed the first
+{N} setups of the public archive and processed each one three ways: with the stored
+poses (reprojection branch), and without poses through Hugin and through the OpenCV
+stitcher, configured as in Section 3.2.
+
+**Stitching.** Neither stitcher registers a single setup. Hugin finds no control
+points between the images ({HUGIN}); OpenCV aborts with too few matches ({OPENCV}).
+The images barely overlap — which also means that the reference-free seam offset of
+Section 3.4 cannot be measured on them.
+
+**Stored poses.** As an independent geometric reference we use the scan itself:
+each point of the coloured point cloud is projected from the camera origin into the
+panorama canvas with exactly the mapping of the renderer (nearest point per pixel),
+and the result is compared with the reprojected panorama, without any alignment
+(Fig. 2). Over {NC} setups the median local displacement between the two is
+**{DISP} px** at 2048 px width ({DEG}°; per-setup medians {DMIN}–{DMAX} px), and
+SSIM is {SSIM}. The geometric agreement is therefore at the sub-pixel level. PSNR
+({PSNR} dB) is low because point colours and image pixels differ photometrically
+(exposure, colour processing, gaps between points), not geometrically; it is
+reported for completeness only.
+
+![**Figure 2.** Renon setup 001 (Leica BLK360; data: Chang et al., 2025, CC BY 4.0).
+(a) Panorama reprojected from the six scanner images with the poses stored in the
+E57 file. (b) The coloured point cloud of the same scan, projected from the camera
+origin with the same mapping; black: no point. Both coincide without alignment;
+neither Hugin nor OpenCV could register the six images.](../figures/fig2_tls_cloud.png){width=100%}
+
 ### 3.4 Real captures: the cost of parallax
 
 To quantify how far the synthetic setting is from reality, `eval_seams.py`
@@ -228,34 +269,48 @@ avoids.
 ## 4. Discussion
 
 The tool makes reproducible, self-hosted 360°/3D documentation available without
-vendor lock-in, from consumer cameras to TLS, through one GUI. It turns the
-pose-bearing RGB images of laser scanners into navigable panoramas; the evaluation
-shows why this is preferable whenever pose is available (no stitching failures,
-higher accuracy, ~7× faster). For forest and environmental monitoring, one
-acquisition yields a walkable panorama, the point cloud, and inventory markers in
-the same scene, which supports communication and revisiting of plots. Seam offset
-provides a candidate quality signal for automated batch processing, subject to
-calibration on real captures.
+vendor lock-in, from consumer cameras to TLS, through one GUI. Its central technical
+point is the treatment of TLS images. Their camera layout — a handful of ~90° views
+around the horizon plus zenith and nadir — leaves almost no overlap, which is what
+feature-based stitching needs. In the synthetic comparison both open stitchers
+registered the horizontal ring accurately but misplaced or dropped the polar frames
+in nearly every run; on the real BLK360 images they found nothing to match at all.
+The poses stored in the E57 file remove this problem entirely: the reprojected
+panoramas are complete, five to seven times faster to compute than with Hugin, and coincide with
+the scanner's point cloud at the sub-pixel level.
+
+Three limitations apply. First, the stitchers were run with their default automatic
+settings, as a non-expert user would; expert tuning, manual control points, or rig
+templates can rescue individual scenes, but not the missing overlap of TLS images.
+Second, the synthetic captures are parallax-free; Section 3.4 shows that real
+hand-held captures are considerably harder for stitching, so the gap measured here is
+a lower bound. Third, only one TLS instrument and campaign were available as open
+data with embedded images; other scanners use different camera layouts.
+
+For forest and environmental monitoring, one acquisition yields a walkable panorama,
+the point cloud, and inventory markers in the same scene, which supports
+communication and revisiting of plots. Seam offset provides a candidate quality
+signal for automated batch processing, subject to calibration on real captures.
 
 ## 5. Conclusions
 
 We presented an open-source, containerized, GUI-driven chain that converts
 multi-image captures — with or without known pose — into walkable web scenes,
-self-hostable end to end. A ground-truth evaluation shows the pose-based
-reprojection branch to be more accurate, more robust, and faster than stitching
-when scanner poses are available; a reference-free measurement on real captures
-quantifies how strongly parallax degrades stitching. Future work: calibrate the
-seam-offset quality flag on real captures and integrate it into the GUI; add a
-freely licensed set of raw dual-fisheye frames from a consumer 360° camera to the
-evaluation; and run a usability study with non-expert users (System Usability
-Scale; Brooke, 1996; Sauro and Lewis, 2016).
+self-hostable end to end. On sixty CC0 reference panoramas, pose-based reprojection
+was usable in all cases and the most accurate route, while Hugin and OpenCV failed on
+the polar frames of the scanner-like layout; on {N} real TLS setups neither stitcher
+could register the images, and the reprojected panoramas matched the scanner's point
+cloud to {DISP} px. Future work: calibrate the seam-offset quality flag on real
+captures and integrate it into the GUI; extend the TLS comparison to other
+instruments as open data become available; and run a usability study with non-expert
+users (System Usability Scale; Brooke, 1996; Sauro and Lewis, 2016).
 
 ## Code availability
 
 - Name of the software: For3Dsuite
 - Developer and contact: Angel Naya, angel.naya@posteo.de
 - Year first available: 2026
-- Hardware requirements: consumer PC; no GPU required (runtimes in Section 3.4)
+- Hardware requirements: consumer PC; no GPU required (runtimes in Section 3.5)
 - Software requirements: Docker and Docker Compose
 - Program languages: Python, JavaScript
 - Program size: about 2 MB of source code
@@ -265,9 +320,13 @@ Scale; Brooke, 1996; Sauro and Lewis, 2016).
 ## Data availability
 
 All data used in this work are third-party open data. Terrestrial laser scans:
-Renon / ICOS IT-Ren (Leica BLK360, E57; CC BY 4.0; Chang et al., 2025) and SegmentedForests (MIT; Laino et al., 2026). Reference panoramas: eleven Poly Haven HDRIs (CC0,
-https://polyhaven.com). Real multi-image capture: PASSTA LunchRoom (CC BY 4.0; Meneghetti et al., 2015). Source code, container recipe, and evaluation scripts
-(GPL-3.0-or-later) are archived at https://doi.org/10.5281/zenodo.23323560.
+Renon / ICOS IT-Ren, campaign CP2 (Leica BLK360, E57; CC BY 4.0; Chang et al., 2025),
+first {N} setups of the public archive, and SegmentedForests (MIT; Laino et al., 2026).
+Reference panoramas: sixty Poly Haven HDRIs (CC0, https://polyhaven.com), selected by
+a fixed rule; the list of identifiers is part of the archived evaluation results.
+Real multi-image capture: PASSTA LunchRoom (CC BY 4.0; Meneghetti et al., 2015).
+Source code, container recipe, evaluation scripts and per-scene results
+(GPL-3.0-or-later) are archived on Zenodo (see Code availability).
 
 ## Declaration of competing interest
 
@@ -300,6 +359,9 @@ not-for-profit sectors.
 
 Brooke, J. (1996). SUS: a "quick and dirty" usability scale. In: *Usability
 Evaluation in Industry*, Taylor & Francis, 189–194.
+
+Bradski, G. (2000). The OpenCV library. *Dr. Dobb's Journal of Software Tools* 25(11),
+120–125.
 
 Brown, M., Lowe, D. G. (2007). Automatic panoramic image stitching using
 invariant features. *International Journal of Computer Vision* 74(1), 59–73.
