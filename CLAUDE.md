@@ -46,4 +46,6 @@
 ## Paper C (TLS-Stammabdeckung, Forst_Benchmark_Paper)
 - Forestry: Desk Reject (12.11.2026). **Eingereicht beim ISPRS Journal of Photogrammetry and Remote Sensing
   am 04.12.2026** (Elsevier Editorial Manager, Abo-Weg). Dateien: `Paper_ODT/Forst_Benchmark_Paper/ISPRS/`.
-  Code/Daten: Zenodo doi:10.5281/zenodo.24721586 (v5). Manuskript-Nr. folgt per E-Mail.
+  Code/Daten: Zenodo doi:10.5281/zenodo.24721586 (v5). Manuskript-Nr. **PHOTO-D-26-04866**.
+- **Abgelehnt** (Desk Reject, 08.12.2026) mit Transfer-Angebot zu *Geomatica* (Elsevier) – Geomatica ist
+  reines Open Access mit 865 $ Gebühr (DOAJ) → widerspricht der Kostenregel. Frist Transfer: 06.01.2027.
