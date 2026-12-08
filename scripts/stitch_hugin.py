@@ -99,7 +99,17 @@ def main():
     tiles = sorted(str(p.name) for p in work.glob("rem*.tif"))
     if not tiles:
         raise SystemExit("nona hat keine Kacheln geschrieben")
-    run([T("enblend"), "-o", "pano.tif"] + tiles, work, log)
+    # enblend bricht bei sehr grosser Ueberlappung (180°-Fisheyes) mit
+    # "excessive image overlap detected" ab -- ein Schutz der Nahtsuche, KEIN
+    # Registrierungsfehler. Dann mit Hugins eigenem Blender verdandi mischen.
+    blender = "enblend"
+    try:
+        run([T("enblend"), "-o", "pano.tif"] + tiles, work, log)
+    except SystemExit as e:
+        if "excessive image overlap" not in str(e):
+            raise
+        blender = "verdandi"
+        run([T("verdandi"), "-o", "pano.tif"] + tiles, work, log)
 
     from PIL import Image
     import numpy as np
@@ -161,6 +171,7 @@ def main():
     total = time.time() - t0
     meta = {"bilder": len(imgs), "objektiv": LENS_NAMES[args.lens], "fov_deg": args.fov,
             "kontrollpunkte": n_cp, "sekunden_gesamt": round(total, 1),
+            "blender": blender,
             "rotfehler_median_grad": rot_err,
             "fehlregistriert": n_fehl,
             "schritte": log, "ausgabe": [im.width, im.height]}

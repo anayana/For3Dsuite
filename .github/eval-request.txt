@@ -1,1 +1,1 @@
-n=60  # Lauf 2: einheitliche Ausrichtung (gauge.py) fuer alle Stitching-Zweige
+n=60  # Lauf 3: verdandi-Fallback, Fehlregistrierung statt Abbruch
