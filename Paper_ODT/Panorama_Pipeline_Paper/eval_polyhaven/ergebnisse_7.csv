@@ -1,25 +1,25 @@
 szene,zweig,status,psnr_db,ssim,versatz_median_px,versatz_p95_px,versatz_ueber1px_pct,abdeckung_pct,yaw_versatz_deg,mae,sekunden,kontrollpunkte,render_s,rotfehler_grad,fehlregistriert,registriert,fehler
-bloem_train_track_cloudy,stitching,fehler,,,,,,,,,,,9.9,,,,autooptimiser     0.7s  (exit 0) |   pano_modify       0.1s  (exit 0) |   nona              1.3s  (exit 0) |   enblend           0.1s  (exit 1)
-bloem_train_track_cloudy,hugin_pinhole,ok,20.1,0.8143,0.13,0.38,0.6,48.63,0.0,14.36,10.0,122,9.9,0.02,2,,
-bloem_train_track_cloudy,opencv,ok,24.48,0.7636,0.58,1.08,9.6,48.58,0.0,7.9,1.8,,9.9,0.131,0,6,
-bloem_train_track_cloudy,reprojektion,ok,29.78,0.9183,0.11,0.27,0.0,99.56,0.0,4.45,1.4,,9.9,,,,
-ferndale_studio_08,stitching,fehler,,,,,,,,,,,9.3,,,,autooptimiser     0.5s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.1s  (exit 0) |   enblend           0.0s  (exit 1)
-ferndale_studio_08,hugin_pinhole,ok,21.07,0.9375,0.33,0.87,0.9,48.68,0.0,9.84,7.8,67,9.3,0.133,2,,
-ferndale_studio_08,opencv,ok,31.25,0.9862,0.34,0.69,0.0,27.96,0.0,1.67,1.1,,9.3,0.094,0,3,
-ferndale_studio_08,reprojektion,ok,36.88,0.9842,0.12,0.3,0.0,99.67,0.0,1.34,1.4,,9.3,,,,
-limpopo_golf_course,stitching,ok,13.76,0.4298,3.04,10.47,72.0,99.93,0.0,37.84,8.6,180,9.9,50.29,6,,
-limpopo_golf_course,hugin_pinhole,fehler,,,,,,,,,,,9.9,,,,autooptimiser     1.4s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.6s  (exit 0) |   enblend           1.5s  (exit 1)
-limpopo_golf_course,opencv,ok,24.04,0.709,0.35,2.25,24.3,74.19,0.0,8.69,1.9,,9.9,0.053,0,7,
-limpopo_golf_course,reprojektion,ok,28.45,0.891,0.12,0.29,0.1,99.66,0.0,5.03,1.4,,9.9,,,,
-quarry_01,stitching,fehler,,,,,,,,,,,9.3,,,,autooptimiser     0.7s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.2s  (exit 0) |   enblend           0.1s  (exit 1)
-quarry_01,hugin_pinhole,ok,22.13,0.862,0.13,0.34,0.4,48.82,0.0,9.92,8.8,125,9.3,0.016,2,,
+bloem_train_track_cloudy,stitching,ok,16.88,0.4934,4.99,11.06,84.4,61.45,0.0,25.82,6.9,136,10.2,94.602,6,,
+bloem_train_track_cloudy,hugin_pinhole,ok,20.1,0.8143,0.13,0.38,0.6,48.63,0.0,14.36,10.1,122,10.2,0.02,2,,
+bloem_train_track_cloudy,opencv,ok,24.48,0.7636,0.58,1.08,9.6,48.58,0.0,7.9,1.7,,10.2,0.131,0,6,
+bloem_train_track_cloudy,reprojektion,ok,29.78,0.9183,0.11,0.27,0.0,99.56,0.0,4.45,1.4,,10.2,,,,
+ferndale_studio_08,stitching,ok,8.43,0.6968,2.61,10.28,75.9,51.98,0.0,62.55,6.0,77,9.5,89.997,6,,
+ferndale_studio_08,hugin_pinhole,ok,21.1,0.9391,0.27,0.69,0.3,48.69,0.0,9.81,7.6,66,9.5,0.115,2,,
+ferndale_studio_08,opencv,ok,31.25,0.9862,0.34,0.69,0.0,27.96,0.0,1.67,1.1,,9.5,0.094,0,3,
+ferndale_studio_08,reprojektion,ok,36.88,0.9842,0.12,0.3,0.0,99.67,0.0,1.34,1.4,,9.5,,,,
+limpopo_golf_course,stitching,ok,14.03,0.4407,3.22,10.35,71.4,99.92,0.0,36.93,8.2,180,9.8,50.29,6,,
+limpopo_golf_course,hugin_pinhole,ok,21.8,0.8582,0.13,0.34,0.3,74.17,0.0,9.62,10.7,159,9.8,0.014,1,,
+limpopo_golf_course,opencv,ok,24.04,0.709,0.35,2.25,24.3,74.2,0.0,8.69,1.8,,9.8,0.056,0,7,
+limpopo_golf_course,reprojektion,ok,28.45,0.891,0.12,0.29,0.1,99.66,0.0,5.03,1.4,,9.8,,,,
+quarry_01,stitching,ok,16.61,0.5669,3.27,9.74,79.2,84.6,0.0,26.46,5.9,145,9.3,90.0,6,,
+quarry_01,hugin_pinhole,ok,22.12,0.8597,0.14,0.32,0.2,48.8,0.0,9.98,8.6,127,9.3,0.025,2,,
 quarry_01,opencv,ok,28.35,0.903,0.16,0.35,0.0,48.66,0.0,4.24,1.6,,9.3,0.058,0,6,
 quarry_01,reprojektion,ok,31.42,0.9255,0.11,0.26,0.0,99.67,0.0,3.67,1.4,,9.3,,,,
-stadium_01,stitching,fehler,,,,,,,,,,,9.4,,,,autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.3s  (exit 0) |   enblend           0.1s  (exit 1)
-stadium_01,hugin_pinhole,ok,7.75,0.3838,5.31,11.38,85.2,41.16,0.0,83.05,12.1,133,9.4,107.235,8,,
-stadium_01,opencv,ok,20.15,0.5363,2.95,4.88,95.0,48.84,0.0,12.12,2.0,,9.4,0.664,0,6,
-stadium_01,reprojektion,ok,29.74,0.9183,0.11,0.24,0.0,99.68,0.0,4.2,1.5,,9.4,,,,
-wildflower_field,stitching,fehler,,,,,,,,,,,10.0,,,,autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.1s  (exit 0) |   enblend           0.1s  (exit 1)
-wildflower_field,hugin_pinhole,ok,18.8,0.8216,0.14,0.31,0.0,48.79,0.0,15.87,9.7,117,10.0,0.031,2,,
-wildflower_field,opencv,ok,21.75,0.6454,1.08,4.08,57.1,48.72,0.0,9.97,1.9,,10.0,0.342,0,6,
-wildflower_field,reprojektion,ok,29.04,0.9047,0.11,0.27,0.0,99.63,0.0,4.63,1.4,,10.0,,,,
+stadium_01,stitching,ok,16.36,0.5573,4.84,10.56,92.1,51.18,0.0,21.58,6.2,109,9.3,89.999,6,,
+stadium_01,hugin_pinhole,fehler,,,,,,,,,,,9.3,,,,pto_gen           0.0s  (exit 0) |   cpfind            4.8s  (exit 0) |   cpclean           0.0s  (exit 0) |   autooptimiser    24.3s  (exit 1)
+stadium_01,opencv,ok,20.15,0.5363,2.95,4.88,95.0,48.84,0.0,12.12,1.8,,9.3,0.664,0,6,
+stadium_01,reprojektion,ok,29.74,0.9183,0.11,0.24,0.0,99.68,0.0,4.2,1.4,,9.3,,,,
+wildflower_field,stitching,ok,19.11,0.5711,5.48,11.18,93.2,84.6,0.0,16.67,5.7,117,9.8,90.0,6,,
+wildflower_field,hugin_pinhole,ok,18.79,0.8222,0.13,0.32,0.0,48.79,0.0,15.87,9.3,118,9.8,0.029,2,,
+wildflower_field,opencv,ok,21.75,0.6454,1.08,4.08,57.1,48.72,0.0,9.97,1.8,,9.8,0.342,0,6,
+wildflower_field,reprojektion,ok,29.04,0.9047,0.11,0.27,0.0,99.63,0.0,4.63,1.4,,9.8,,,,

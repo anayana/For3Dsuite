@@ -1,43 +1,43 @@
 6 Referenzpanoramen
 
 [1/6] bismarckturm
-    stitching      FEHLGESCHLAGEN: autooptimiser     0.8s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.5s  (exit 0) |   enblend           0.1s  (exit 1)
-    hugin_pinhole  PSNR  20.16 dB  SSIM 0.7905  Abd  48.9%  Yaw  +0.00°
+    stitching      PSNR  13.53 dB  SSIM 0.4369  Abd  62.5%  Yaw  +0.00°
+    hugin_pinhole  PSNR  20.15 dB  SSIM 0.7900  Abd  48.9%  Yaw  +0.00°
     opencv         PSNR  20.00 dB  SSIM 0.4583  Abd  49.0%  Yaw  +0.00°
     reprojektion   PSNR  26.67 dB  SSIM 0.8600  Abd  99.7%  Yaw  +0.00°
 [2/6] evening_road_01
-    stitching      PSNR  11.27 dB  SSIM 0.4585  Abd  93.9%  Yaw  +0.00°
-    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.3s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.7s  (exit 0) |   enblend           1.7s  (exit 1)
+    stitching      PSNR  13.30 dB  SSIM 0.4953  Abd  99.5%  Yaw  +0.00°
+    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.0s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.6s  (exit 0) |   enblend           1.4s  (exit 1)
     opencv         PSNR  19.00 dB  SSIM 0.5495  Abd  73.6%  Yaw  +0.00°
     reprojektion   PSNR  33.51 dB  SSIM 0.9245  Abd  99.6%  Yaw  +0.00°
 [3/6] lakeside
-    stitching      FEHLGESCHLAGEN: autooptimiser     1.0s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.5s  (exit 0) |   enblend           0.1s  (exit 1)
-    hugin_pinhole  PSNR  24.72 dB  SSIM 0.9415  Abd  74.4%  Yaw  +0.00°
+    stitching      PSNR  12.84 dB  SSIM 0.4501  Abd  67.4%  Yaw  +0.00°
+    hugin_pinhole  PSNR  24.75 dB  SSIM 0.9417  Abd  74.4%  Yaw  +0.00°
     opencv         PSNR  15.48 dB  SSIM 0.5826  Abd  39.6%  Yaw  +0.00°
     reprojektion   PSNR  31.76 dB  SSIM 0.9630  Abd  99.7%  Yaw  +0.00°
 [4/6] pond
-    stitching      PSNR  28.43 dB  SSIM 0.9101  Abd 100.0%  Yaw  +0.00°
-    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.4s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.8s  (exit 0) |   enblend           1.6s  (exit 1)
+    stitching      PSNR  28.71 dB  SSIM 0.9155  Abd 100.0%  Yaw  +0.00°
+    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.1s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.6s  (exit 0) |   enblend           1.3s  (exit 1)
     opencv         PSNR  22.73 dB  SSIM 0.7121  Abd  48.5%  Yaw  +0.00°
     reprojektion   PSNR  31.40 dB  SSIM 0.9513  Abd  99.6%  Yaw  +0.00°
 [5/6] snowy_forest_path_01
-    stitching      PSNR  25.82 dB  SSIM 0.9217  Abd 100.0%  Yaw  +0.00°
-    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.8s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.7s  (exit 0) |   enblend           1.5s  (exit 1)
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.7s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.3s  (exit 0) |   enblend           1.5s  (exit 1)
+    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.4s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.6s  (exit 0) |   enblend           1.2s  (exit 1)
     opencv         PSNR  20.17 dB  SSIM 0.7236  Abd  48.7%  Yaw  +0.00°
     reprojektion   PSNR  29.08 dB  SSIM 0.9449  Abd  99.7%  Yaw  +0.00°
 [6/6] waterkloof_farm
-    stitching      PSNR  14.23 dB  SSIM 0.3482  Abd 100.0%  Yaw  +0.00°
-    hugin_pinhole  PSNR  24.92 dB  SSIM 0.8639  Abd  74.2%  Yaw  +0.00°
+    stitching      PSNR  14.42 dB  SSIM 0.3433  Abd 100.0%  Yaw  +0.00°
+    hugin_pinhole  PSNR  24.95 dB  SSIM 0.8640  Abd  74.2%  Yaw  +0.00°
     opencv         PSNR  24.43 dB  SSIM 0.6823  Abd  43.9%  Yaw  +0.00°
     reprojektion   PSNR  29.26 dB  SSIM 0.9022  Abd  99.7%  Yaw  +0.00°
 
 -> out/ergebnisse_6.csv
 
 Zweig              n            PSNR dB             SSIM   Abdeckung
-  (stitching: 4 von 6 Panoramen erfolgreich)
-stitching          4   19.94 ± 8.45  0.6596 ± 0.2994      98.5%   Versatz 2.09 px
+  (stitching: 5 von 6 Panoramen erfolgreich)
+stitching          5   16.56 ± 6.82  0.5282 ± 0.2234      85.9%   Versatz 3.57 px
   (hugin_pinhole: 3 von 6 Panoramen erfolgreich)
-hugin_pinhole      3   23.27 ± 2.69  0.8653 ± 0.0755      65.8%   Versatz 0.12 px
+hugin_pinhole      3   23.28 ± 2.72  0.8652 ± 0.0759      65.8%   Versatz 0.12 px
   (opencv: 6 von 6 Panoramen erfolgreich)
 opencv             6   20.30 ± 3.10  0.6181 ± 0.1054      50.6%   Versatz 2.08 px
   (reprojektion: 6 von 6 Panoramen erfolgreich)

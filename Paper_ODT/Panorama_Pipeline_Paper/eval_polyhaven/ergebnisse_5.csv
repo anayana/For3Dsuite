@@ -1,25 +1,25 @@
 szene,zweig,status,psnr_db,ssim,versatz_median_px,versatz_p95_px,versatz_ueber1px_pct,abdeckung_pct,yaw_versatz_deg,mae,sekunden,kontrollpunkte,render_s,rotfehler_grad,fehlregistriert,registriert,fehler
-belfast_farmhouse,stitching,fehler,,,,,,,,,,,9.5,,,,autooptimiser     0.5s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.3s  (exit 0) |   enblend           0.1s  (exit 1)
-belfast_farmhouse,hugin_pinhole,fehler,,,,,,,,,,,9.5,,,,autooptimiser     1.0s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.6s  (exit 0) |   enblend           1.3s  (exit 1)
-belfast_farmhouse,opencv,ok,19.22,0.5697,0.72,1.1,11.8,19.74,0.0,17.85,1.1,,9.5,0.096,0,2,
-belfast_farmhouse,reprojektion,ok,25.5,0.8956,0.11,0.25,0.0,99.69,0.0,8.08,1.4,,9.5,,,,
-ehingen_hillside,stitching,fehler,,,,,,,,,,,9.7,,,,autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.1s  (exit 0) |   enblend           0.1s  (exit 1)
-ehingen_hillside,hugin_pinhole,ok,19.61,0.7893,0.14,0.46,0.5,48.77,0.0,15.8,8.3,114,9.7,0.018,2,,
-ehingen_hillside,opencv,fehler,,,,,,,,,,,9.7,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
-ehingen_hillside,reprojektion,ok,25.27,0.8933,0.12,0.28,0.0,99.67,0.0,7.67,1.3,,9.7,,,,
-kloppenheim_02_puresky,stitching,fehler,,,,,,,,,,,9.3,,,,autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.1s  (exit 0) |   enblend           0.1s  (exit 1)
-kloppenheim_02_puresky,hugin_pinhole,ok,20.38,0.8475,0.28,1.54,11.9,48.62,0.0,11.87,7.7,74,9.3,0.447,2,,
-kloppenheim_02_puresky,opencv,fehler,,,,,,,,,,,9.3,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
-kloppenheim_02_puresky,reprojektion,ok,33.29,0.8935,0.14,0.3,0.0,99.69,0.0,2.38,1.3,,9.3,,,,
-photo_studio_01,stitching,fehler,,,,,,,,,,,8.8,,,,autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.2s  (exit 0) |   enblend           0.1s  (exit 1)
-photo_studio_01,hugin_pinhole,ok,24.04,0.9317,0.13,0.3,0.5,48.72,0.0,8.48,8.8,96,8.8,0.026,2,,
-photo_studio_01,opencv,ok,18.61,0.7588,3.04,10.79,71.0,76.23,0.0,16.78,2.0,,8.8,26.645,4,6,
-photo_studio_01,reprojektion,ok,38.16,0.9561,0.12,0.26,0.0,99.61,0.0,1.78,1.3,,8.8,,,,
-small_harbor_01,stitching,fehler,,,,,,,,,,,8.9,,,,autooptimiser     0.5s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.1s  (exit 0) |   enblend           0.1s  (exit 1)
-small_harbor_01,hugin_pinhole,ok,20.05,0.8782,0.14,0.36,0.2,48.78,0.0,12.05,8.5,118,8.9,0.02,2,,
-small_harbor_01,opencv,ok,24.3,0.7201,2.21,3.86,81.1,20.16,0.0,6.27,1.1,,8.9,0.317,0,2,
-small_harbor_01,reprojektion,ok,32.09,0.9464,0.1,0.26,0.0,99.68,0.0,2.91,1.3,,8.9,,,,
-vestibule,stitching,ok,12.78,0.3667,4.43,11.1,85.9,99.63,0.0,42.55,7.9,191,9.6,69.924,6,,
-vestibule,hugin_pinhole,ok,12.29,0.3818,4.0,10.62,82.1,44.79,0.0,52.33,12.7,149,9.6,103.663,8,,
-vestibule,opencv,ok,12.01,0.3892,4.28,11.34,84.4,85.91,0.0,47.51,2.1,,9.6,86.444,6,6,
-vestibule,reprojektion,ok,30.34,0.9254,0.11,0.26,0.0,99.69,0.0,4.35,1.3,,9.6,,,,
+belfast_farmhouse,stitching,ok,14.28,0.4141,5.46,10.99,92.2,60.29,0.0,36.35,7.6,115,14.3,90.0,6,,
+belfast_farmhouse,hugin_pinhole,fehler,,,,,,,,,,,14.3,,,,autooptimiser     1.9s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.7s  (exit 0) |   enblend           1.6s  (exit 1)
+belfast_farmhouse,opencv,ok,19.22,0.5697,0.72,1.1,11.8,19.74,0.0,17.85,1.6,,14.3,0.096,0,2,
+belfast_farmhouse,reprojektion,ok,25.5,0.8956,0.11,0.24,0.0,99.69,0.0,8.08,2.3,,14.3,,,,
+ehingen_hillside,stitching,ok,14.67,0.4933,5.71,11.52,94.7,70.34,0.0,33.09,7.3,143,14.1,90.0,6,,
+ehingen_hillside,hugin_pinhole,ok,19.62,0.7899,0.13,0.45,0.9,48.77,0.0,15.79,11.8,116,14.1,0.017,2,,
+ehingen_hillside,opencv,fehler,,,,,,,,,,,14.1,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+ehingen_hillside,reprojektion,ok,25.27,0.8933,0.12,0.28,0.0,99.67,0.0,7.67,2.3,,14.1,,,,
+kloppenheim_02_puresky,stitching,ok,19.46,0.8052,0.15,0.55,2.0,80.94,0.0,19.87,6.6,169,14.1,90.0,6,,
+kloppenheim_02_puresky,hugin_pinhole,ok,20.39,0.8512,0.26,1.27,9.6,48.66,0.0,11.84,10.1,74,14.1,0.346,2,,
+kloppenheim_02_puresky,opencv,fehler,,,,,,,,,,,14.1,,,,OpenCV-Registrierung fehlgeschlagen (Status 1)
+kloppenheim_02_puresky,reprojektion,ok,33.29,0.8935,0.14,0.29,0.0,99.69,0.0,2.38,2.3,,14.1,,,,
+photo_studio_01,stitching,ok,17.89,0.7209,3.31,10.63,83.6,71.32,0.0,18.61,7.6,124,13.4,89.999,6,,
+photo_studio_01,hugin_pinhole,ok,24.04,0.9317,0.13,0.3,0.5,48.72,0.0,8.48,12.3,96,13.4,0.026,2,,
+photo_studio_01,opencv,ok,18.61,0.7588,3.14,10.79,69.6,76.23,0.0,16.78,3.3,,13.4,26.645,4,6,
+photo_studio_01,reprojektion,ok,38.16,0.9561,0.12,0.26,0.0,99.61,0.0,1.78,2.2,,13.4,,,,
+small_harbor_01,stitching,ok,19.22,0.6137,4.66,10.72,90.5,83.43,0.0,16.75,7.1,144,13.8,90.0,6,,
+small_harbor_01,hugin_pinhole,ok,20.05,0.8785,0.13,0.35,0.0,48.79,0.0,12.04,11.4,117,13.8,0.021,2,,
+small_harbor_01,opencv,ok,24.31,0.7201,2.22,3.89,80.6,20.16,0.0,6.27,1.6,,13.8,0.317,0,2,
+small_harbor_01,reprojektion,ok,32.09,0.9464,0.1,0.26,0.0,99.68,0.0,2.91,2.5,,13.8,,,,
+vestibule,stitching,ok,12.13,0.3604,4.72,10.94,89.1,99.77,0.0,46.17,21.9,182,14.9,72.415,6,,
+vestibule,hugin_pinhole,ok,11.47,0.3707,3.69,10.25,80.6,40.36,0.0,57.52,16.8,158,14.9,125.37,8,,
+vestibule,opencv,ok,12.01,0.3892,4.26,11.34,83.9,85.91,0.0,47.51,3.6,,14.9,86.444,6,6,
+vestibule,reprojektion,ok,30.34,0.9254,0.11,0.26,0.0,99.69,0.0,4.35,2.3,,14.9,,,,
