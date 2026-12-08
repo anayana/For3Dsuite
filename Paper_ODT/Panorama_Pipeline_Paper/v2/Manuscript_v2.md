@@ -17,9 +17,9 @@ and which are reprojected directly. On sixty automatically selected CC0 referenc
 panoramas, pose-based reprojection yields a usable panorama in every case (median
 30.7 dB PSNR, 0.93 SSIM), whereas Hugin and OpenCV fail on the scanner-like camera
 layout: zenith and nadir frames are misplaced or dropped in nearly every run. On
-{N} real TLS setups neither stitcher registers the images at all, while the
+20 real TLS setups neither stitcher registers the images at all, while the
 reprojected panoramas agree with the scanner's own coloured point cloud to
-{DISP} px. Software and evaluation code are openly available.
+0.26 px. Software and evaluation code are openly available.
 
 **Keywords:** panorama stitching; 360° imaging; image reprojection; image quality
 assessment; terrestrial laser scanning; open-source software
@@ -50,7 +50,7 @@ a cloud dependency. The same chain thus covers the device spectrum from consumer
 360° cameras to survey-grade TLS.
 
 We evaluate the two routes against two widely used open stitchers, Hugin and OpenCV,
-on sixty CC0 panoramas selected by a fixed rule, on {N} real TLS setups with an
+on sixty CC0 panoramas selected by a fixed rule, on 20 real TLS setups with an
 independent geometric reference (the scanner's own point cloud), and on a real
 hand-held capture. The evaluation shows that for TLS camera layouts the stored poses
 are not an optimisation but a precondition: without them the images cannot be
@@ -140,7 +140,7 @@ OpenCV are rendered with the estimated poses through the same equirectangular
 renderer as the reprojection branch. A stitcher cannot know the absolute
 orientation, so its result is aligned to the reference by one global rotation,
 estimated for every method in the same way as the robust chordal mean of
-R<sub>true</sub>R<sub>est</sub><sup>T</sup> over the cameras (cameras off by more
+R~true~R~est~^T^ over the cameras (cameras off by more
 than 5° are excluded from the mean and counted as misregistered). The registration
 itself never sees the true poses. A run is **completed** if a panorama is written
 and **usable** if it also covers at least 95 % of the sphere with no misregistered
@@ -148,15 +148,19 @@ camera. Quality is measured against the original (PSNR, SSIM; Wang et al., 2004)
 together with the median local displacement (seam offset, below) and the median
 camera rotation error.
 
-**Table 1.** Sixty CC0 panoramas, four reconstruction routes. Medians with
-interquartile range over the completed runs.
+**Table 1.** Sixty CC0 panoramas, four reconstruction routes. Medians over the completed runs, for PSNR
+with interquartile range.
 
-| Route | completed | usable | runs with misregistered camera | PSNR (dB) | SSIM | coverage (%) | seam offset (px) | rotation error (°) | runtime (s) |
-|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Hugin, fisheye | 57 | 11 | 46 | 16.6 [13.7–19.0] | 0.57 [0.48–0.75] | 77.8 | 4.35 | – ¹ | 7.2 |
-| Hugin, pinhole | 44 | 1 | 43 | 21.0 [19.9–23.9] | 0.86 [0.81–0.91] | 48.8 | 0.13 | 0.023 | 10.1 |
-| OpenCV, pinhole | 56 | 0 | 13 | 22.2 [18.7–25.2] | 0.70 [0.54–0.76] | 48.6 | 1.02 | 0.21 | 1.8 |
-| **Reprojection (pose known)** | **60** | **60** | **0** | **30.7 [29.1–32.7]** | **0.93 [0.90–0.96]** | **99.7** | **0.11** | **0** | **1.4** |
+| Route | Compl. | Usable | Misreg. | PSNR (dB) | SSIM | Cov. (%) | Seam (px) | Rot. (°) | Time (s) |
+|--------------|-------|-------|-------|----------------|------|------|------|------|------|
+| Hugin fisheye | 57 | 11 | 46 | 16.6 [13.7–19.0] | 0.57 | 77.8 | 4.35 | – ¹ | 7.2 |
+| Hugin pinhole | 44 | 1 | 43 | 21.0 [19.9–23.9] | 0.86 | 48.8 | 0.13 | 0.023 | 10.1 |
+| OpenCV pinhole | 56 | 0 | 13 | 22.2 [18.7–25.2] | 0.70 | 48.6 | 1.02 | 0.21 | 1.8 |
+| **Reprojection** | **60** | **60** | **0** | **30.7 [29.1–32.7]** | **0.93** | **99.7** | **0.11** | **0** | **1.4** |
+
+Compl. = completed runs; Misreg. = runs with at least one misregistered camera;
+Cov. = coverage of the sphere; Seam = median seam offset; Rot. = median camera
+rotation error; Time = runtime per scene. Reprojection uses the known poses.
 
 ¹ In 46 of 57 completed fisheye runs the registration collapsed (median error 90°);
 over the 11 usable runs the median rotation error is 0.044°, PSNR 26.1 dB
@@ -192,12 +196,12 @@ The synthetic layout of Section 3.2 is taken from a real instrument. Every setup
 the Renon campaign (Leica BLK360, ICOS station IT-Ren; Chang et al., 2025) stores six
 2048×2048 pinhole images of about 90° field of view — four around the horizon, one
 to the zenith, one to the nadir — together with their poses. We streamed the first
-{N} setups of the public archive and processed each one three ways: with the stored
+20 setups of the public archive and processed each one three ways: with the stored
 poses (reprojection branch), and without poses through Hugin and through the OpenCV
 stitcher, configured as in Section 3.2.
 
 **Stitching.** Neither stitcher registers a single setup. Hugin finds no control
-points between the images ({HUGIN}); OpenCV aborts with too few matches ({OPENCV}).
+points between the images (`autooptimiser` reports no control points in 20 of 20 setups); OpenCV aborts with too few matches (20 of 20 setups).
 The images barely overlap — which also means that the reference-free seam offset of
 Section 3.4 cannot be measured on them.
 
@@ -205,10 +209,10 @@ Section 3.4 cannot be measured on them.
 each point of the coloured point cloud is projected from the camera origin into the
 panorama canvas with exactly the mapping of the renderer (nearest point per pixel),
 and the result is compared with the reprojected panorama, without any alignment
-(Fig. 2). Over {NC} setups the median local displacement between the two is
-**{DISP} px** at 2048 px width ({DEG}°; per-setup medians {DMIN}–{DMAX} px), and
-SSIM is {SSIM}. The geometric agreement is therefore at the sub-pixel level. PSNR
-({PSNR} dB) is low because point colours and image pixels differ photometrically
+(Fig. 2). Over 19 setups (the twentieth contains an unreadable image file) the median local displacement between the two is
+**0.26 px** at 2048 px width (0.046°; per-setup medians 0.24–0.30 px), and
+SSIM is 0.76 (per-setup range 0.68–0.78). The geometric agreement is therefore at the sub-pixel level. PSNR
+(12.9 dB) is low because point colours and image pixels differ photometrically
 (exposure, colour processing, gaps between points), not geometrically; it is
 reported for completeness only.
 
@@ -298,9 +302,9 @@ We presented an open-source, containerized, GUI-driven chain that converts
 multi-image captures — with or without known pose — into walkable web scenes,
 self-hostable end to end. On sixty CC0 reference panoramas, pose-based reprojection
 was usable in all cases and the most accurate route, while Hugin and OpenCV failed on
-the polar frames of the scanner-like layout; on {N} real TLS setups neither stitcher
+the polar frames of the scanner-like layout; on 20 real TLS setups neither stitcher
 could register the images, and the reprojected panoramas matched the scanner's point
-cloud to {DISP} px. Future work: calibrate the seam-offset quality flag on real
+cloud to 0.26 px. Future work: calibrate the seam-offset quality flag on real
 captures and integrate it into the GUI; extend the TLS comparison to other
 instruments as open data become available; and run a usability study with non-expert
 users (System Usability Scale; Brooke, 1996; Sauro and Lewis, 2016).
@@ -321,7 +325,7 @@ users (System Usability Scale; Brooke, 1996; Sauro and Lewis, 2016).
 
 All data used in this work are third-party open data. Terrestrial laser scans:
 Renon / ICOS IT-Ren, campaign CP2 (Leica BLK360, E57; CC BY 4.0; Chang et al., 2025),
-first {N} setups of the public archive, and SegmentedForests (MIT; Laino et al., 2026).
+first 20 setups of the public archive, and SegmentedForests (MIT; Laino et al., 2026).
 Reference panoramas: sixty Poly Haven HDRIs (CC0, https://polyhaven.com), selected by
 a fixed rule; the list of identifiers is part of the archived evaluation results.
 Real multi-image capture: PASSTA LunchRoom (CC BY 4.0; Meneghetti et al., 2015).
