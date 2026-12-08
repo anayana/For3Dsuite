@@ -1,12 +1,4 @@
-# Paper C: Alternativjournals, Gebuehren pruefen (DOAJ = reines OA; nicht gelistet = vermutlich hybrid/Abo)
-https://doaj.org/api/search/journals/bibjson.title:%22Croatian%20Journal%20of%20Forest%20Engineering%22
-https://doaj.org/api/search/journals/bibjson.title:%22Silva%20Fennica%22
-https://doaj.org/api/search/journals/bibjson.title:iForest
-https://doaj.org/api/search/journals/bibjson.title:%22Forest%20Ecosystems%22
-https://doaj.org/api/search/journals/bibjson.title:%22Annals%20of%20Forest%20Science%22
-https://doaj.org/api/search/journals/bibjson.title:%22Canadian%20Journal%20of%20Forest%20Research%22
-https://doaj.org/api/search/journals/bibjson.title:%22Scandinavian%20Journal%20of%20Forest%20Research%22
-https://doaj.org/api/search/journals/bibjson.title:%22Journal%20of%20Forestry%20Research%22
-https://doaj.org/api/search/journals/bibjson.title:%22Computers%20and%20Electronics%20in%20Agriculture%22
-https://doaj.org/api/search/journals/bibjson.title:%22Forest%20Science%22
-https://doaj.org/api/search/journals/bibjson.title:%22PFG%22
+# Ranking iForest / CroJFE (Scimago)
+https://www.scimagojr.com/journalsearch.php?q=iForest
+https://www.scimagojr.com/journalsearch.php?q=Croatian%20Journal%20of%20Forest%20Engineering
+https://www.scimagojr.com/journalsearch.php?q=European%20Journal%20of%20Forest%20Research
