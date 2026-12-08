@@ -1,0 +1,44 @@
+6 Referenzpanoramen
+
+[1/6] adams_place_bridge
+    stitching      PSNR  12.65 dB  SSIM 0.4884  Abd  83.4%  Yaw  +0.00°
+    hugin_pinhole  PSNR  22.63 dB  SSIM 0.8387  Abd  47.6%  Yaw  +0.00°
+    opencv         PSNR  13.44 dB  SSIM 0.4149  Abd  84.4%  Yaw  +0.00°
+    reprojektion   PSNR  32.74 dB  SSIM 0.9410  Abd  98.3%  Yaw  +0.00°
+[2/6] country_club
+    stitching      PSNR  28.46 dB  SSIM 0.9077  Abd 100.0%  Yaw  +0.00°
+    hugin_pinhole  PSNR  29.12 dB  SSIM 0.9218  Abd  99.7%  Yaw  +0.00°
+    opencv         PSNR  23.33 dB  SSIM 0.7304  Abd  28.0%  Yaw  +0.00°
+    reprojektion   PSNR  29.92 dB  SSIM 0.9362  Abd  99.7%  Yaw  +0.00°
+[3/6] hospital_room_2
+    stitching      PSNR  11.78 dB  SSIM 0.5823  Abd  70.6%  Yaw  +0.00°
+    hugin_pinhole  PSNR  24.47 dB  SSIM 0.9089  Abd  48.8%  Yaw  +0.00°
+    opencv         PSNR  15.53 dB  SSIM 0.5875  Abd  64.2%  Yaw  +0.00°
+    reprojektion   PSNR  33.35 dB  SSIM 0.9690  Abd  99.7%  Yaw  +0.00°
+[4/6] noga
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.2s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  PSNR  19.61 dB  SSIM 0.8465  Abd  48.8%  Yaw  +0.00°
+    opencv         PSNR  20.21 dB  SSIM 0.5300  Abd  48.4%  Yaw  +0.00°
+    reprojektion   PSNR  29.38 dB  SSIM 0.9439  Abd  99.7%  Yaw  +0.00°
+[5/6] rural_asphalt_road
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.3s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  PSNR  26.18 dB  SSIM 0.8917  Abd  74.2%  Yaw  +0.00°
+    opencv         PSNR  27.56 dB  SSIM 0.8280  Abd  48.6%  Yaw  +0.00°
+    reprojektion   PSNR  31.87 dB  SSIM 0.8900  Abd  99.7%  Yaw  +0.00°
+[6/6] teufelsberg_lookout
+    stitching      PSNR  28.27 dB  SSIM 0.9371  Abd  99.9%  Yaw  +0.00°
+    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.2s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.6s  (exit 0) |   enblend           1.2s  (exit 1)
+    opencv         PSNR  28.11 dB  SSIM 0.9534  Abd  48.6%  Yaw  +0.00°
+    reprojektion   PSNR  32.30 dB  SSIM 0.9573  Abd  99.6%  Yaw  +0.00°
+
+-> out/ergebnisse_2.csv
+
+Zweig              n            PSNR dB             SSIM   Abdeckung
+  (stitching: 4 von 6 Panoramen erfolgreich)
+stitching          4   20.29 ± 9.33  0.7289 ± 0.2270      88.5%   Versatz 0.79 px
+  (hugin_pinhole: 5 von 6 Panoramen erfolgreich)
+hugin_pinhole      5   24.40 ± 3.59  0.8815 ± 0.0372      63.8%   Versatz 0.14 px
+  (opencv: 6 von 6 Panoramen erfolgreich)
+opencv             6   21.36 ± 6.10  0.6740 ± 0.2002      53.7%   Versatz 2.11 px
+  (reprojektion: 6 von 6 Panoramen erfolgreich)
+reprojektion       6   31.59 ± 1.59  0.9396 ± 0.0271      99.4%   Versatz 0.11 px

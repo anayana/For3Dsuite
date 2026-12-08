@@ -1,0 +1,44 @@
+6 Referenzpanoramen
+
+[1/6] belfast_farmhouse
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.5s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.3s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.0s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.6s  (exit 0) |   enblend           1.3s  (exit 1)
+    opencv         PSNR  19.22 dB  SSIM 0.5697  Abd  19.7%  Yaw  +0.00°
+    reprojektion   PSNR  25.50 dB  SSIM 0.8956  Abd  99.7%  Yaw  +0.00°
+[2/6] ehingen_hillside
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.1s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  PSNR  19.61 dB  SSIM 0.7893  Abd  48.8%  Yaw  +0.00°
+    opencv         FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
+    reprojektion   PSNR  25.27 dB  SSIM 0.8933  Abd  99.7%  Yaw  +0.00°
+[3/6] kloppenheim_02_puresky
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.1s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  PSNR  20.38 dB  SSIM 0.8475  Abd  48.6%  Yaw  +0.00°
+    opencv         FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
+    reprojektion   PSNR  33.29 dB  SSIM 0.8935  Abd  99.7%  Yaw  +0.00°
+[4/6] photo_studio_01
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.6s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.2s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  PSNR  24.04 dB  SSIM 0.9317  Abd  48.7%  Yaw  +0.00°
+    opencv         PSNR  18.61 dB  SSIM 0.7588  Abd  76.2%  Yaw  +0.00°
+    reprojektion   PSNR  38.16 dB  SSIM 0.9561  Abd  99.6%  Yaw  +0.00°
+[5/6] small_harbor_01
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.5s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.1s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  PSNR  20.05 dB  SSIM 0.8782  Abd  48.8%  Yaw  +0.00°
+    opencv         PSNR  24.30 dB  SSIM 0.7201  Abd  20.2%  Yaw  +0.00°
+    reprojektion   PSNR  32.09 dB  SSIM 0.9464  Abd  99.7%  Yaw  +0.00°
+[6/6] vestibule
+    stitching      PSNR  12.78 dB  SSIM 0.3667  Abd  99.6%  Yaw  +0.00°
+    hugin_pinhole  PSNR  12.29 dB  SSIM 0.3818  Abd  44.8%  Yaw  +0.00°
+    opencv         PSNR  12.01 dB  SSIM 0.3892  Abd  85.9%  Yaw  +0.00°
+    reprojektion   PSNR  30.34 dB  SSIM 0.9254  Abd  99.7%  Yaw  +0.00°
+
+-> out/ergebnisse_5.csv
+
+Zweig              n            PSNR dB             SSIM   Abdeckung
+  (stitching: 1 von 6 Panoramen erfolgreich)
+stitching          1   12.78 ± 0.00  0.3667 ± 0.0000      99.6%   Versatz 4.43 px
+  (hugin_pinhole: 5 von 6 Panoramen erfolgreich)
+hugin_pinhole      5   19.27 ± 4.28  0.7657 ± 0.2207      47.9%   Versatz 0.94 px
+  (opencv: 4 von 6 Panoramen erfolgreich)
+opencv             4   18.54 ± 5.04  0.6095 ± 0.1680      50.5%   Versatz 2.56 px
+  (reprojektion: 6 von 6 Panoramen erfolgreich)
+reprojektion       6   30.77 ± 4.92  0.9184 ± 0.0284      99.7%   Versatz 0.12 px

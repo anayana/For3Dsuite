@@ -1,0 +1,44 @@
+6 Referenzpanoramen
+
+[1/6] aristea_wreck_puresky
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.8s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.7s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  PSNR  27.28 dB  SSIM 0.9831  Abd  74.2%  Yaw  +0.00°
+    opencv         FEHLGESCHLAGEN: OpenCV-Registrierung fehlgeschlagen (Status 1)
+    reprojektion   PSNR  40.18 dB  SSIM 0.9903  Abd  99.7%  Yaw  +0.00°
+[2/6] dark_autumn_forest
+    stitching      PSNR  19.29 dB  SSIM 0.7002  Abd 100.0%  Yaw  +0.00°
+    hugin_pinhole  PSNR  19.03 dB  SSIM 0.6803  Abd  48.7%  Yaw  +0.00°
+    opencv         PSNR  17.80 dB  SSIM 0.4970  Abd  19.8%  Yaw  +0.00°
+    reprojektion   PSNR  20.99 dB  SSIM 0.7883  Abd  99.5%  Yaw  +0.00°
+[3/6] je_gray_02
+    stitching      PSNR  20.09 dB  SSIM 0.7607  Abd 100.0%  Yaw  +0.00°
+    hugin_pinhole  PSNR  18.87 dB  SSIM 0.7211  Abd  48.7%  Yaw  +0.00°
+    opencv         PSNR  16.32 dB  SSIM 0.3590  Abd  43.8%  Yaw  +0.00°
+    reprojektion   PSNR  22.12 dB  SSIM 0.8341  Abd  99.6%  Yaw  +0.00°
+[4/6] ostrich_road
+    stitching      FEHLGESCHLAGEN: autooptimiser     1.0s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.7s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  FEHLGESCHLAGEN: autooptimiser     1.4s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              0.7s  (exit 0) |   enblend           1.7s  (exit 1)
+    opencv         PSNR  25.32 dB  SSIM 0.6999  Abd  48.6%  Yaw  +0.00°
+    reprojektion   PSNR  32.75 dB  SSIM 0.9448  Abd  99.7%  Yaw  +0.00°
+[5/6] school_quad
+    stitching      PSNR  13.54 dB  SSIM 0.1913  Abd  99.9%  Yaw  +0.00°
+    hugin_pinhole  PSNR  24.77 dB  SSIM 0.8842  Abd  74.2%  Yaw  +0.00°
+    opencv         PSNR  24.83 dB  SSIM 0.7963  Abd  48.7%  Yaw  +0.00°
+    reprojektion   PSNR  29.76 dB  SSIM 0.9008  Abd  99.7%  Yaw  +0.00°
+[6/6] toposcope_sunset
+    stitching      FEHLGESCHLAGEN: autooptimiser     0.8s  (exit 0) |   pano_modify       0.0s  (exit 0) |   nona              1.4s  (exit 0) |   enblend           0.1s  (exit 1)
+    hugin_pinhole  PSNR  20.32 dB  SSIM 0.8520  Abd  48.7%  Yaw  +0.00°
+    opencv         PSNR  14.49 dB  SSIM 0.3841  Abd  42.1%  Yaw  +0.00°
+    reprojektion   PSNR  31.57 dB  SSIM 0.9306  Abd  99.7%  Yaw  +0.00°
+
+-> out/ergebnisse_3.csv
+
+Zweig              n            PSNR dB             SSIM   Abdeckung
+  (stitching: 3 von 6 Panoramen erfolgreich)
+stitching          3   17.64 ± 3.57  0.5507 ± 0.3127      99.9%   Versatz 1.52 px
+  (hugin_pinhole: 5 von 6 Panoramen erfolgreich)
+hugin_pinhole      5   22.05 ± 3.77  0.8241 ± 0.1234      58.9%   Versatz 0.15 px
+  (opencv: 5 von 6 Panoramen erfolgreich)
+opencv             5   19.75 ± 5.00  0.5473 ± 0.1936      40.6%   Versatz 1.65 px
+  (reprojektion: 6 von 6 Panoramen erfolgreich)
+reprojektion       6   29.56 ± 7.15  0.8982 ± 0.0747      99.6%   Versatz 0.11 px

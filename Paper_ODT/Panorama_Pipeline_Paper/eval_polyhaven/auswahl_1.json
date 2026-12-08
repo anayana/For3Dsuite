@@ -1,0 +1,143 @@
+{
+ "gesamt_auf_polyhaven": 1001,
+ "n": 60,
+ "alle_gewaehlt": [
+  "aarfontein_dawn",
+  "abandoned_hopper_terminal_01",
+  "adams_place_bridge",
+  "aristea_wreck_puresky",
+  "autumn_meadow",
+  "belfast_farmhouse",
+  "bismarckturm",
+  "bloem_train_track_cloudy",
+  "brown_photostudio_05",
+  "cave_wall",
+  "christmas_photo_studio_04",
+  "clarens_night_01",
+  "country_club",
+  "dark_autumn_forest",
+  "donkin_reserve",
+  "ehingen_hillside",
+  "evening_road_01",
+  "ferndale_studio_08",
+  "fouriesburg_mountain_cloudy",
+  "glass_passage",
+  "green_sanctuary",
+  "hausdorf_clear_sky",
+  "hospital_room_2",
+  "je_gray_02",
+  "klippad_sunrise_2",
+  "kloppenheim_02_puresky",
+  "lakeside",
+  "limpopo_golf_course",
+  "magalies_field_sunset",
+  "misty_farm_road",
+  "moonless_golf",
+  "nagoya_wall_path",
+  "noga",
+  "ostrich_road",
+  "parking_garage",
+  "photo_studio_01",
+  "pond",
+  "quarry_01",
+  "qwantani_dusk_2_puresky",
+  "qwantani_sunrise",
+  "reinforced_concrete_02",
+  "roof_garden",
+  "rural_asphalt_road",
+  "school_quad",
+  "simons_town_rocks",
+  "small_harbor_01",
+  "snowy_forest_path_01",
+  "stadium_01",
+  "stream",
+  "studio_small_06",
+  "summer_stage_02",
+  "syferfontein_18d_clear",
+  "teufelsberg_lookout",
+  "toposcope_sunset",
+  "urban_courtyard_02",
+  "vestibule",
+  "waterkloof_farm",
+  "wildflower_field",
+  "wooden_studio_08",
+  "yaris_interior_garage"
+ ],
+ "dieser_teil": {
+  "abandoned_hopper_terminal_01": {
+   "kategorien": [
+    "outdoor",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "name": "Abandoned Hopper Terminal 01",
+   "lizenz": "CC0"
+  },
+  "clarens_night_01": {
+   "kategorien": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "partly cloudy",
+    "high contrast",
+    "skies",
+    "night"
+   ],
+   "name": "Clarens Night 01",
+   "lizenz": "CC0"
+  },
+  "hausdorf_clear_sky": {
+   "kategorien": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "name": "Hausdorf Clear Sky",
+   "lizenz": "CC0"
+  },
+  "nagoya_wall_path": {
+   "kategorien": [
+    "outdoor",
+    "nature",
+    "morning-afternoon",
+    "low contrast",
+    "natural light"
+   ],
+   "name": "Nagoya Wall Path",
+   "lizenz": "CC0"
+  },
+  "roof_garden": {
+   "kategorien": [
+    "outdoor",
+    "nature",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "name": "Roof Garden",
+   "lizenz": "CC0"
+  },
+  "syferfontein_18d_clear": {
+   "kategorien": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "name": "Syferfontein 18d Clear",
+   "lizenz": "CC0"
+  }
+ }
+}
