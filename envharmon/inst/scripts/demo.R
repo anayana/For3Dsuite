@@ -97,3 +97,14 @@ graphics::legend("topleft", c("Rohdaten", "gef\u00fcllt", "Wahrheit"), col = c(g
                  lwd = c(2, 2, 1), bty = "n", text.col = ink, horiz = TRUE)
 grDevices::dev.off()
 message("Geschrieben nach: ", normalizePath(out))
+
+# Steckbrief, Aenderungs-Metadaten und Katalog fuer die Demo-Station
+rawf <- file.path(out, "demo_rohdaten.csv")
+utils::write.csv(d$raw, rawf, row.names = FALSE)
+calf <- file.path(out, "demo_kalibrierung.csv")
+utils::write.csv(data.frame(zeit = format(cal$time, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), versatz = cal$offset), calf, row.names = FALSE)
+document_dataset(mit_kal, "demo_klimastation", "klimastation", file.path(out, "katalog"),
+                 inputs = c(rohdaten = rawf, kalibrierung_lufttemperatur = calf),
+                 meta = list(title = "Demo-Klimastation (künstliche Daten)", creator = "envharmon-Demo",
+                             description = "Künstliche Stundenwerte mit eingebauten Fehlern", lon = 10.45, lat = 51.08))
+message("Steckbrief: ", normalizePath(file.path(out, "katalog", "steckbriefe", "demo_klimastation.html")))

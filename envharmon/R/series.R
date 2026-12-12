@@ -46,23 +46,46 @@ eh_series <- function(time, value, name = "value", unit = NA_character_) {
 
 empty_log <- function() {
   data.frame(variable = character(), step = character(), method = character(),
-             n = integer(), details = character(), at = character(), stringsAsFactors = FALSE)
+             n = integer(), details = character(), at = character(),
+             actor = character(), description = character(), software = character(),
+             stringsAsFactors = FALSE)
 }
 
+log_row <- function(variable, step, method, n, details = "", actor = "automatisch") {
+  data.frame(variable = variable, step = step, method = method, n = as.integer(n), details = details,
+             at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), actor = actor,
+             description = method_text(method), software = software_version(), stringsAsFactors = FALSE)
+}
+
+software_version <- function() paste0("envharmon ", utils::packageVersion("envharmon"))
+
 #' Append an entry to the processing log
+#'
+#' Every entry records what was done (`step`, `method`, a German
+#' description), how (`details` with the parameters), how many values were
+#' affected, who did it (`actor`: "automatisch" or the name of a person),
+#' when, and with which software version.
+#'
 #' @param s an `eh_series`
 #' @param step processing step
 #' @param method method name
 #' @param n number of affected values
-#' @param details free text with parameters
+#' @param details free text with parameters or reasons
+#' @param actor "automatisch" or the person who decided
 #' @return the series with updated log
 #' @export
-add_log <- function(s, step, method, n, details = "") {
+add_log <- function(s, step, method, n, details = "", actor = "automatisch") {
   a <- attr(s, "eh")
-  a$log <- rbind(a$log, data.frame(variable = a$name, step = step, method = method,
-                                   n = as.integer(n), details = details,
-                                   at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-                                   stringsAsFactors = FALSE))
+  a$log <- rbind(a$log, log_row(a$name, step, method, n, details, actor))
+  attr(s, "eh") <- a
+  s
+}
+
+add_event <- function(s, time, label) {
+  if (!length(time)) return(s)
+  a <- attr(s, "eh")
+  a$events <- rbind(a$events, data.frame(variable = a$name, time = as.POSIXct(time, tz = "UTC"), label = label,
+                                         stringsAsFactors = FALSE))
   attr(s, "eh") <- a
   s
 }

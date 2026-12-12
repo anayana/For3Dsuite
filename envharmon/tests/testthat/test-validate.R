@@ -53,9 +53,13 @@ test_that("the inbox routine accepts good files and rejects bad ones", {
   writeLines(c("Datum_Zeit;Lufttemp", "01.06.2021 12:00;99"), file.path(root, "in", "klima_fehler.csv"))
   res <- process_inbox(file.path(root, "in"), file.path(root, "ok"), file.path(root, "nein"))
   expect_equal(sort(res$status), sort(c("\u00fcbernommen", "abgelehnt")))
-  expect_true(file.exists(file.path(root, "ok", "klima_test_harmonisiert.csv")))
+  expect_true(file.exists(file.path(root, "ok", "daten", "klima_test_harmonisiert.csv")))
+  expect_true(file.exists(file.path(root, "ok", "original", "klima_test.csv")))
+  expect_true(file.exists(file.path(root, "ok", "steckbriefe", "klima_test.html")))
+  expect_true(file.exists(file.path(root, "ok", "metadaten", "klima_test_iso19139.xml")))
   expect_true(file.exists(file.path(root, "nein", "klima_fehler_bericht.html")))
   expect_true(file.exists(file.path(root, "ok", "katalog.csv")))
+  expect_true(file.exists(file.path(root, "ok", "index.html")))
 })
 
 test_that("the demo station is repaired", {

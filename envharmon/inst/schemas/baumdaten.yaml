@@ -1,5 +1,9 @@
 name: baumdaten
 title: Baumdaten der Stichprobeninventur
+topic: biota
+steckbrief:
+  streudiagramm: [bhd_cm, hoehe_m]
+  gruppe: aufnahmejahr
 file_pattern: "^(baum|inventur)"
 key: [probekreis, baum_nr, aufnahmejahr]
 coordinates:

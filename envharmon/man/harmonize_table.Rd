@@ -4,7 +4,7 @@
 \alias{harmonize_table}
 \title{Harmonise a station table (several variables) according to a schema}
 \usage{
-harmonize_table(df, schema, refs = list(), cal = list())
+harmonize_table(df, schema, refs = list(), cal = list(), decisions = NULL)
 }
 \arguments{
 \item{df}{data frame as read by [read_any()]}
@@ -15,11 +15,14 @@ harmonize_table(df, schema, refs = list(), cal = list())
 each a data frame with `time` and `value`}
 
 \item{cal}{named list of calibration tables (`time`, `offset`)}
+
+\item{decisions}{expert decisions, see [read_decisions()]}
 }
 \value{
 data frame with `time` and, per variable, the columns
   `<var>`, `<var>_raw`, `<var>_flag`, `<var>_unc`; the processing log
-  is in `attr(, "log")`, the validation report in `attr(, "report")`
+  is in `attr(, "log")`, the validation report in `attr(, "report")`,
+  events (breaks, calibrations, decisions) in `attr(, "events")`
 }
 \description{
 Harmonise a station table (several variables) according to a schema

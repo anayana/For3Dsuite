@@ -13,8 +13,9 @@ catalog_entry(data, schema = NULL, file = NULL, meta = list())
 
 \item{file}{path of the stored file (for checksum and size)}
 
-\item{meta}{list with further fields: `title`, `creator`, `license`,
-`source`, `station`, `description`, `keywords`}
+\item{meta}{list with further fields: `id` (stable identifier, default
+derived from the checksum), `title`, `creator`, `license`, `source`,
+`station`, `description`, `keywords`}
 }
 \value{
 one-row data frame

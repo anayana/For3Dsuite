@@ -24,7 +24,7 @@ harmonize_raster(
 \item{method}{resampling method}
 }
 \value{
-SpatRaster
+SpatRaster (the processing steps can be logged with [log_entry()])
 }
 \description{
 Projects a raster onto a common grid (template or resolution in the
