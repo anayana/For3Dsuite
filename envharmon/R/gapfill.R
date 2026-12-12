@@ -73,7 +73,7 @@ find_gaps <- function(x) {
   data.frame(start = starts[r$values], end = ends[r$values])
 }
 
-fill_interp <- function(s, idx, how) {
+fill_interp <- function(s, idx, how, window_days = 7) {
   ok <- which(!is.na(s$value))
   t <- as.numeric(s$time)
   if (how == "linear") {
@@ -83,7 +83,23 @@ fill_interp <- function(s, idx, how) {
     if (length(w) < 4) return(NULL)
     v <- stats::splinefun(t[w], s$value[w], method = "fmm")(t[idx])
   }
-  list(v = v, u = NA_real_)
+  n_win <- round(window_days * 86400 / time_step(s$time))
+  list(v = v, u = interp_unc(s$value, length(idx), idx, n_win))
+}
+
+# Uncertainty of interpolation: the same gap length is cut out at many
+# places around the gap, interpolated and compared with the observed values.
+interp_unc <- function(x, L, idx, n_win) {
+  lo <- max(2, idx[1] - n_win); hi <- min(length(x) - L, idx[length(idx)] + n_win)
+  if (hi <= lo) return(NA_real_)
+  st <- seq(lo, hi, by = max(1, L))
+  w <- seq_len(L) / (L + 1)
+  err <- unlist(lapply(st, function(j) {
+    k <- j:(j + L - 1); a <- x[j - 1]; b <- x[j + L]
+    if (anyNA(c(a, b, x[k]))) return(NULL)
+    a + (b - a) * w - x[k]
+  }))
+  if (length(err) < 10) NA_real_ else sqrt(mean(err^2))
 }
 
 fill_diurnal <- function(s, idx, dt, window_days) {

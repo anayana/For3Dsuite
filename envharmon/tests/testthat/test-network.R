@@ -76,3 +76,62 @@ test_that("climatol can be called through envharmon", {
   before <- benchmark_metrics(n$raw, n$truth, n$time, n$raw)$network
   expect_lt(after$crmse_year, before$crmse_year)
 })
+
+test_that("DWD archives and station history are read", {
+  d <- tempfile(); dir.create(d)
+  writeLines(c("STATIONS_ID;MESS_DATUM;QN_9;TT_TU;RF_TU;eor",
+               "      5335;2021010100;    3;   1.5;  90.0;eor",
+               "      5335;2021010101;    3;-999;  91.0;eor"), file.path(d, "produkt_tu_stunde_20210101_20210101_05335.txt"))
+  writeLines(c("Stations_id;Stationshoehe;Geogr.Breite;Geogr.Laenge;von_datum;bis_datum;Stationsname",
+               "  5335;  340.00; 50.8900; 10.5400;19500101;19791231;Waltershausen",
+               "  5335;  352.00; 50.8960; 10.5480;19800101;        ;Waltershausen"), file.path(d, "Metadaten_Geographie_05335.txt"))
+  writeLines(c("Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Geberhoehe ueber Grund [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;",
+               "5335;Waltershausen;10.54;50.89;340;2;19500101;19911231;Psychrometer;konv.;eor;",
+               "5335;Waltershausen;10.55;50.90;352;2;19920101;20260101;PT 100 (Luft);elektr.;eor;"),
+             file.path(d, "Metadaten_Geraete_Lufttemperatur_05335.txt"))
+  skip_if(Sys.which("zip") == "", "zip not available")
+  z <- file.path(d, "stundenwerte_TU_05335_test_hist.zip")
+  old <- setwd(d); on.exit(setwd(old))
+  utils::zip(z, list.files(d, pattern = "txt$"), flags = "-q")
+  x <- read_dwd(z)
+  expect_equal(x$station[1], "05335")
+  expect_equal(format(x$time, "%Y-%m-%d %H"), c("2021-01-01 00", "2021-01-01 01"))
+  expect_true(is.na(x$tt_tu[2]))
+  expect_equal(attr(x, "position")$alt, 352)
+  ev <- dwd_station_events(z)
+  expect_setequal(ev$type, c("Verlegung", "Geraetewechsel"))
+  months <- seq(as.POSIXct("1970-01-01", tz = "UTC"), as.POSIXct("1999-12-01", tz = "UTC"), by = "month")
+  b <- data.frame(station = "05335", time = as.POSIXct(c("1980-06-01", "1975-01-01"), tz = "UTC"))
+  sc <- breaks_vs_events(b, ev, months)
+  expect_equal(sc$with_event, 1L)
+  expect_lt(sc$chance, sc$share)
+})
+
+test_that("spikes shared with the neighbour are kept, interpolation has an uncertainty", {
+  set.seed(5)
+  t <- seq(as.POSIXct("2022-01-01", tz = "UTC"), by = 3600, length.out = 24 * 60)
+  base <- 5 + 4 * sin(2 * pi * seq_along(t) / 24) + as.numeric(stats::filter(stats::rnorm(length(t), 0, 0.3), 0.9, "recursive"))
+  x <- base + stats::rnorm(length(t), 0, 0.1); ref <- base + stats::rnorm(length(t), 0, 0.1)
+  x[500] <- x[500] - 9; ref[500] <- ref[500] - 9      # front at both stations
+  x[900] <- x[900] + 12                                 # sensor spike only here
+  s0 <- qc_spike(eh_series(t, x))
+  s1 <- qc_spike(eh_series(t, x), ref = ref)
+  expect_equal(s0$flag[500], 2L)
+  expect_equal(s1$flag[500], 0L)
+  expect_equal(s1$flag[900], 2L)
+  s <- eh_series(t, x); s$value[700:702] <- NA
+  f <- fill_gaps(s, "linear")
+  expect_true(all(f$flag[700:702] == 4L))
+  expect_true(all(is.finite(f$unc[700:702]) & f$unc[700:702] > 0))
+})
+
+test_that("errors can be added to a clean series", {
+  t <- seq(as.POSIXct("2022-01-01", tz = "UTC"), by = 3600, length.out = 24 * 400)
+  v <- 8 + 6 * sin(2 * pi * seq_along(t) / 24)
+  e <- inject_errors(t, v, seed = 1)
+  expect_equal(nrow(e$raw), length(t))
+  expect_equal(e$value[e$index$hot], 85)
+  expect_true(all(is.na(e$value[e$index$gap_9d])))
+  expect_equal(length(unique(e$value[e$index$stuck])), 1L)
+  expect_equal(e$cal$offset[1], -1)
+})

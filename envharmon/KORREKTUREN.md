@@ -29,6 +29,7 @@ Stand: ✔ im Paket · ◐ teilweise · ○ geplant oder mit vorhandenem freiem 
 |---|---|---|
 | Grenzwerte | fester Bereich je Größe (z. B. −35…42 °C) | ✔ |
 | Ausreißer | Hampel-Filter, Streuung aus zweiten Differenzen | ✔ |
+| | mit Nachbarstation: nur, wenn der Nachbar nicht denselben Ausschlag zeigt (echte Fronten und Schauer bleiben) | ✔ |
 | Sprünge | größte plausible Änderung je Zeitschritt | ✔ |
 | hängender Sensor | gleicher Wert über n Schritte (Ausnahme z. B. 0 mm Regen) | ✔ |
 | Klimatologie | extreme Quantile je Kalendermonat | ✔ |
@@ -56,12 +57,13 @@ Stand: ✔ im Paket · ◐ teilweise · ○ geplant oder mit vorhandenem freiem 
 | | climatol (Guijarro, GPL) als zweites Verfahren: `method = "climatol"` | ✔ |
 | | HOMER selbst | ✗ (Programm nicht beziehbar, Lizenz nicht prüfbar, interaktiv) |
 | Prüfung der Verfahren | Benchmark MULTITEST (Format COST HOME) mit bekannten, eingebauten Brüchen: `run_benchmark()`, `inst/scripts/benchmark.R` | ✔ |
+| | echte DWD-Daten um den Hainich: eingebaute Fehler und Lücken in Stundenwerten, Brüche gegen Stationsgeschichte: `inst/scripts/echtdaten_dwd.R` | ✔ |
 
 ## E Lücken füllen
 
 | Lückenlänge | Methode | Stand |
 |---|---|---|
-| bis 3 Schritte | linear oder Spline | ✔ |
+| bis 3 Schritte | linear oder Spline; Unsicherheit aus Probelücken gleicher Länge im Umfeld | ✔ |
 | bis 24 h | mittlerer Tagesgang des Umfelds | ✔ |
 | bis 30 Tage | Regression auf Nachbarstation im gleitenden Fenster (erfasst auch nichtlineare, jahreszeitliche Beziehungen), mit Unsicherheit | ✔ |
 | länger | bleibt leer | ✔ |
