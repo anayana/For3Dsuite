@@ -21,7 +21,7 @@ License: GPL (>= 3)
 Copyright: see file inst/COPYRIGHTS (bundled plotly.js and Leaflet)
 Encoding: UTF-8
 Depends: R (>= 4.1)
-Imports: stats, utils, tools, graphics, grDevices, yaml, MASS, jsonlite
-Suggests: readxl, openxlsx, sf, terra, shiny, xml2, testthat (>= 3.0.0)
+Imports: stats, utils, tools, graphics, grDevices, parallel, yaml, MASS, jsonlite
+Suggests: readxl, openxlsx, sf, terra, shiny, xml2, climatol, testthat (>= 3.0.0)
 Config/testthat/edition: 3
 RoxygenNote: 7.3.1
