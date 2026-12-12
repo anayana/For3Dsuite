@@ -12,7 +12,7 @@
 \usage{
 qc_range(s, min = -Inf, max = Inf)
 
-qc_spike(s, width = 7, nmad = 6, scale_width = 30 * width)
+qc_spike(s, width = 7, nmad = 6, scale_width = 30 * width, ref = NULL)
 
 qc_step(s, max_step)
 
@@ -33,6 +33,8 @@ qc_neighbors(s, ref, nmad = 5)
 
 \item{scale_width}{window length for the robust spread (longer than `width`)}
 
+\item{ref}{numeric vector or data frame of neighbour values aligned with `s$time`}
+
 \item{max_step}{largest plausible change per time step}
 
 \item{n}{minimum run length for marking}
@@ -44,8 +46,6 @@ qc_neighbors(s, ref, nmad = 5)
 \item{probs}{quantiles}
 
 \item{widen}{share of the IQR added on both sides}
-
-\item{ref}{numeric vector or data frame of neighbour values aligned with `s$time`}
 }
 \description{
 All tests take an `eh_series` and return it with updated flags and log.
@@ -56,7 +56,10 @@ Hard limits remove values (flag 2), soft tests only mark them (flag 1).
 \item \code{qc_range()}: physical limits; values outside are removed
 
 \item \code{qc_spike()}: isolated spikes (Hampel filter: rolling median and MAD);
-beyond `2 * nmad` values are removed, beyond `nmad` marked
+beyond `2 * nmad` values are removed, beyond `nmad` marked. With a
+reference series (neighbour) a spike counts only if the neighbour does
+not show the same short excursion at the same time (real weather
+events such as fronts or showers are kept).
 
 \item \code{qc_step()}: jumps between consecutive values larger than `max_step`
 

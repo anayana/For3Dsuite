@@ -82,7 +82,8 @@ Schemas (was eine Datei enthalten muss) liegen als YAML in `inst/schemas/`: `kli
 | Prüfen | `validate_table`, `validate_file`, `write_report`, `qc_range`, `qc_spike`, `qc_step`, `qc_persistence`, `qc_climatology`, `qc_neighbors`, `qc_consistency` |
 | Korrigieren | `correct_drift`, `estimate_drift`, `detect_breaks`, `adjust_breaks`, `fill_gaps`, `regularize`, `correct_clock_drift` |
 | Messnetz | `homogenize_network` (eigenes Verfahren oder climatol), `homogenize_climatol`, `read_home` |
-| Benchmark | `run_benchmark`, `benchmark_metrics`, `true_breaks`, `break_scores` |
+| Benchmark | `run_benchmark`, `benchmark_metrics`, `true_breaks`, `break_scores`, `inject_errors` |
+| DWD | `read_dwd`, `dwd_station_events`, `breaks_vs_events` |
 | Raum | `fix_coordinates`, `harmonize_vector`, `harmonize_raster`, `fit_cross_calibration` |
 | Ablauf | `harmonize_series`, `harmonize_table`, `harmonize_records`, `process_inbox` |
 | Dokumentation | `document_dataset`, `read_decisions`, `apply_decisions`, `compare_versions`, `write_iso_metadata`, `write_provenance`, `write_profile`, `write_overview`, `catalog_entry`, `catalog_add`, `log_entry` |
@@ -154,11 +155,64 @@ Mit 4 Kernen dauert das etwa 75 Minuten, fast ausschließlich für climatol.
 
 Benchmarkdaten: Domonkos P., Guijarro J. A., Brunet M., Venema V., Sigró J. (2020): Benchmark dataset of MULTITEST – TEMP12. Zenodo, CC-BY-4.0.
 
+## Prüfung an echten Daten (DWD)
+
+Grundlage sind Daten des Deutschen Wetterdienstes von Stationen im Umkreis von 110 km um den Hainich. Quelle: Climate Data Center, Datenlizenz Deutschland – Namensnennung 2.0. Skript: `inst/scripts/echtdaten_dwd.R`. Mit dem Argument `laden` holt es die Dateien selbst vom DWD-Server.
+
+**A Stundenwerte mit eingebauten Fehlern.** Grundlage sind die Jahre 2021–2023 von 10 Stationen. Die geprüften DWD-Reihen gelten als Wahrheit. `inject_errors()` baut dieselben Fehler ein wie in der Demo. Je Station gab es 3 Durchgänge. Referenz war jeweils die am besten korrelierte Nachbarstation (r = 0,99).
+
+| | Rohdaten | mit Kalibrierprotokoll | nur Nachbarstation |
+|---|---|---|---|
+| RMSE (K) | 0,82 | 0,07 | 0,32 |
+| mittlerer Fehler in der Driftphase (K) | −0,39 | 0,00 | −0,10 |
+| Ausreißer entfernt | – | 99,6 % | 99,6 % |
+| 85-°C-Wert entfernt / hängender Sensor erkannt | – | 100 % / 100 % | 100 % / 100 % |
+| echte Werte fälschlich markiert (Fehlalarm) | – | 1,0 % | 1,0 % |
+| echte Werte fälschlich ersetzt | – | 0,04 % | 0,04 % |
+
+**Lücken.** In sonst unveränderte echte Reihen wurden 1800 Lücken an zufälligen Stellen geschnitten: 10 Stationen, 3 Durchgänge, je 60 Lücken.
+
+| Lücke | gefüllt | RMSE (K) | wahre Werte im angegebenen 95-%-Band |
+|---|---|---|---|
+| 3 h (Interpolation) | 100 % | 0,82 | 93 % |
+| 18 h (Nachbar-Regression) | 97 % | 1,20 | 94 % |
+| 9 Tage (Nachbar-Regression) | 99 % | 1,22 | 92 % |
+
+Die angegebenen Unsicherheiten stimmen also: Fast 95 % der wahren Werte liegen im Band. Nicht gefüllt wurde nur, wo auch der Nachbar fehlte.
+
+**Durch den Test verbessert:**
+
+- **Ausreißertest:** Er prüft jetzt gegen die Nachbarstation. Echte schnelle Wetterwechsel wie Fronten und Schauer bleiben erhalten. Fehlalarme sanken von 1,7 % auf 1,1 % markierte Werte und von 0,10 % auf 0,05 % ersetzte Werte.
+- **Interpolierte Werte:** Sie haben jetzt eine Unsicherheit. Sie wird aus Probelücken gleicher Länge im Umfeld geschätzt.
+- **Ohne Nachbarstation:** Der mittlere Tagesgang füllt 18-h-Lücken schlecht (RMSE 2,1 K statt 1,1 K mit Nachbar). Für Lücken über 3 h sollte immer eine Nachbarstation angegeben werden.
+
+**B Monatsmittel 1951–2025, Brüche gegen Stationsgeschichte.** Das Netz umfasst 19 Stationen. Die DWD-Metadaten dokumentieren 82 Änderungen: Verlegungen ab 50 m oder 2 m Höhe, Gerätewechsel und Änderungen der Messhöhe.
+
+| | envharmon | climatol |
+|---|---|---|
+| Brüche gefunden | 61 | 36 |
+| davon höchstens 12 Monate neben einer dokumentierten Änderung | 26 % | 58 % |
+| bei zufälliger Lage erwartet | 10 % | 12 % |
+| dokumentierte Änderungen mit gefundenem Bruch | 27 % | 35 % |
+| Trend der Stationen 1951–2025, Mittel (K/Jahrzehnt) | 0,30 (roh 0,33) | 0,31 |
+| Streuung der Stationstrends (K/Jahrzehnt) | 0,050 (roh 0,076) | 0,009 |
+
+![Brüche und Stationsgeschichte](abbildungen/echtdaten_brueche.png)
+
+**Einordnung:**
+
+- climatol trifft dokumentierte Änderungen fünfmal so oft wie der Zufall, das eigene Verfahren zweieinhalbmal. Viele Verlegungen verursachen keinen messbaren Sprung, deshalb ist eine Trefferquote unter 50 % normal.
+- climatol gleicht die Stationstrends fast vollständig an. Das kann auch echte örtliche Unterschiede glätten. Das eigene Verfahren ist hier zurückhaltender.
+- Auffällig ist Meiningen. Sein roher Trend ist mit 0,60 K/Jahrzehnt doppelt so hoch wie bei den Nachbarn. Beide Verfahren finden dort 1991/92 einen Sprung von rund 0,4 K, den die Stationsgeschichte nicht erklärt. Solche Fälle gehören vor einer Korrektur zur fachlichen Prüfung (`read_decisions`).
+- Für die Region ergibt sich eine Erwärmung von rund 0,3 K je Jahrzehnt, also etwa 2,2 K seit 1951.
+
+Ergebnistabellen: `abbildungen/echtdaten_*.csv`.
+
 ## Veröffentlichung
 
 - **Software:** Paket mit Zenodo-DOI archivieren; Artikel in *The R Journal* (kostenlos, frei zugänglich) oder *Environmental Modelling & Software* (Abo-Weg, ohne Gebühr). Im Artikeltext nur die Zenodo-DOI nennen.
 - **Daten:** harmonisierter 28-Jahres-Datensatz mit DOI (Zenodo oder REFODAT), beschrieben im selben Artikel.
-- **Neu daran:** nicht die Einzelmethoden, sondern die durchgehende, schemagesteuerte Kette vom Eingangsordner bis zum Katalog mit Flags und Protokoll – angewandt auf 28 Jahre Nationalparkdaten. Vergleich mit etablierten Homogenisierungsverfahren: erledigt (Benchmark oben). Für den Artikel noch nötig: Prüfung an echten Daten, z. B. Vergleich mit DWD-Stationen.
+- **Neu daran:** nicht die Einzelmethoden, sondern die durchgehende, schemagesteuerte Kette vom Eingangsordner bis zum Katalog mit Flags und Protokoll – angewandt auf 28 Jahre Nationalparkdaten. Vergleich mit etablierten Homogenisierungsverfahren und Prüfung an echten DWD-Daten: erledigt (siehe oben). Für den Artikel noch nötig: Anwendung auf die Nationalparkdaten selbst, Dokumentation auf Englisch und Archivierung mit DOI.
 
 ## Tests
 

@@ -17,12 +17,16 @@ qc_range <- function(s, min = -Inf, max = Inf) {
 }
 
 #' @describeIn qc isolated spikes (Hampel filter: rolling median and MAD);
-#'   beyond `2 * nmad` values are removed, beyond `nmad` marked
+#'   beyond `2 * nmad` values are removed, beyond `nmad` marked. With a
+#'   reference series (neighbour) a spike counts only if the neighbour does
+#'   not show the same short excursion at the same time (real weather
+#'   events such as fronts or showers are kept).
 #' @param width window length in values (odd)
 #' @param nmad threshold in robust standard deviations
 #' @param scale_width window length for the robust spread (longer than `width`)
+#' @param ref optional reference values aligned with `s$time`
 #' @export
-qc_spike <- function(s, width = 7, nmad = 6, scale_width = 30 * width) {
+qc_spike <- function(s, width = 7, nmad = 6, scale_width = 30 * width, ref = NULL) {
   x <- s$value
   ok <- !is.na(x)
   if (sum(ok) < width) return(add_log(s, "qc", "spike", 0, "too few values"))
@@ -40,8 +44,18 @@ qc_spike <- function(s, width = 7, nmad = 6, scale_width = 30 * width) {
   mad <- pmax(mad, floor_mad)
   z <- dev / mad
   z[!ok] <- 0
-  s <- set_bad(s, z > 2 * nmad, "qc", "spike_bad", sprintf("width=%d nmad=%s", k, 2 * nmad))
-  set_suspect(s, z > nmad, "qc", "spike_suspect", sprintf("width=%d nmad=%s", k, nmad))
+  det <- sprintf("width=%d nmad=%s", k, 2 * nmad)
+  if (!is.null(ref) && sum(is.finite(ref)) >= width) {
+    rok <- is.finite(ref)
+    ri <- stats::approx(which(rok), ref[rok], xout = seq_along(ref), rule = 2)$y
+    dref <- ri - stats::runmed(ri, k, endrule = "median")
+    zc <- abs((xi - med) - dref) / mad
+    zc[!rok] <- Inf
+    z <- pmin(z, zc)
+    det <- paste(det, "neighbour-confirmed")
+  }
+  s <- set_bad(s, z > 2 * nmad, "qc", "spike_bad", det)
+  set_suspect(s, z > nmad, "qc", "spike_suspect", sub(paste0("nmad=", 2 * nmad), paste0("nmad=", nmad), det))
 }
 
 #' @describeIn qc jumps between consecutive values larger than `max_step`

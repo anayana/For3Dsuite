@@ -24,7 +24,8 @@ harmonize_series <- function(time, value, name = "value", col = list(), ref = NU
   if (!is.null(ref)) ref <- align_ref(ref, time, s$time)
   q <- if (is.null(col$qc)) list() else col$qc
   if (!is.null(col$min) || !is.null(col$max)) s <- qc_range(s, if (is.null(col$min)) -Inf else col$min, if (is.null(col$max)) Inf else col$max)
-  if (!isFALSE(q$spike)) s <- qc_spike(s, width = if (is.null(q$spike_width)) 7 else q$spike_width, nmad = if (is.numeric(q$spike)) q$spike else 6)
+  if (!isFALSE(q$spike)) s <- qc_spike(s, width = if (is.null(q$spike_width)) 7 else q$spike_width, nmad = if (is.numeric(q$spike)) q$spike else 6,
+                                       ref = ref)
   if (!is.null(q$step)) s <- qc_step(s, q$step)
   if (!isFALSE(q$persistence)) s <- qc_persistence(s, n = if (is.numeric(q$persistence)) q$persistence else 6, ignore = q$persistence_ignore)
   if (isTRUE(q$climatology)) s <- qc_climatology(s)
