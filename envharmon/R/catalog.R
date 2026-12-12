@@ -8,8 +8,9 @@
 #' @param data data frame (harmonised) or `eh_series`
 #' @param schema schema list or name (optional)
 #' @param file path of the stored file (for checksum and size)
-#' @param meta list with further fields: `title`, `creator`, `license`,
-#'   `source`, `station`, `description`, `keywords`
+#' @param meta list with further fields: `id` (stable identifier, default
+#'   derived from the checksum), `title`, `creator`, `license`, `source`,
+#'   `station`, `description`, `keywords`
 #' @return one-row data frame
 #' @export
 catalog_entry <- function(data, schema = NULL, file = NULL, meta = list()) {
@@ -17,7 +18,7 @@ catalog_entry <- function(data, schema = NULL, file = NULL, meta = list()) {
   tcols <- names(data)[vapply(data, inherits, logical(1), "POSIXct")]
   t <- if (length(tcols)) data[[tcols[1]]] else NULL
   vars <- setdiff(names(data), c(tcols, grep("_(flag|raw|unc)$", names(data), value = TRUE)))
-  unit <- function(v) { u <- schema$columns[[v]]$unit; if (is.null(u)) "" else paste0(" [", u, "]") }
+  unit <- function(v) { u <- schema$columns[[v]]$unit; if (is.null(u)) "" else paste0(" [", unit_label(u), "]") }
   vlist <- paste0(vars, vapply(vars, unit, ""), collapse = "; ")
   flags <- unlist(data[grep("_flag$|^flag$", names(data))])
   qc <- if (length(flags)) {
@@ -34,7 +35,7 @@ catalog_entry <- function(data, schema = NULL, file = NULL, meta = list()) {
   md5 <- if (!is.null(file) && file.exists(file)) unname(tools::md5sum(file)) else ""
   g <- function(k, d = "") if (is.null(meta[[k]])) d else paste(meta[[k]], collapse = "; ")
   data.frame(
-    id = paste0("HAI-", substr(if (nzchar(md5)) md5 else digest_df(data), 1, 10)),
+    id = if (!is.null(meta$id)) meta$id else paste0("HAI-", substr(if (nzchar(md5)) md5 else digest_df(data), 1, 10)),
     title = g("title", if (is.null(schema$title)) "" else schema$title),
     schema = if (is.null(schema$name)) "" else schema$name,
     description = g("description"), creator = g("creator"), station = g("station"),

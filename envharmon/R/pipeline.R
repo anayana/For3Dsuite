@@ -11,9 +11,12 @@
 #' @param ref optional reference values (neighbour) aligned with `time`
 #' @param cal optional data frame with `time` and `offset` of calibration checks
 #' @param step time step (seconds or string); `NULL` uses the median step
-#' @return `eh_series`
+#' @param decisions expert decisions for this variable, see [read_decisions()];
+#'   applied after the automatic checks and before drift correction
+#' @return `eh_series`; detected breaks, calibration checks and decisions
+#'   are kept as events in `attr(, "eh")$events`
 #' @export
-harmonize_series <- function(time, value, name = "value", col = list(), ref = NULL, cal = NULL, step = NULL) {
+harmonize_series <- function(time, value, name = "value", col = list(), ref = NULL, cal = NULL, step = NULL, decisions = NULL) {
   s <- eh_series(time, value, name, if (is.null(col$unit)) NA_character_ else col$unit)
   s <- s[order(s$time), ]
   class(s) <- c("eh_series", "data.frame")
@@ -26,12 +29,17 @@ harmonize_series <- function(time, value, name = "value", col = list(), ref = NU
   if (!isFALSE(q$persistence)) s <- qc_persistence(s, n = if (is.numeric(q$persistence)) q$persistence else 6, ignore = q$persistence_ignore)
   if (isTRUE(q$climatology)) s <- qc_climatology(s)
   if (!is.null(ref) && !isFALSE(q$neighbors)) s <- qc_neighbors(s, ref)
+  if (!is.null(decisions) && nrow(decisions)) s <- apply_decisions(s, decisions)
+  if (!is.null(cal) && nrow(cal)) s <- add_event(s, cal$time, sprintf("Kalibrierung (Versatz %+.2f)", cal$offset))
   if (!is.null(cal) && nrow(cal)) s <- correct_drift(s, cal$time, cal$offset)
   else if (!is.null(ref) && isTRUE(q$drift)) s <- estimate_drift(s, ref)
   if (!is.null(ref) && !isFALSE(q$breaks)) {
     b <- detect_breaks(s, ref)
     s <- add_log(s, "homogenisation", "detect_snht", nrow(b), if (nrow(b)) paste(format(b$time, "%Y-%m"), collapse = ", ") else "no break")
-    if (nrow(b)) s <- adjust_breaks(s, b$time, ref)
+    if (nrow(b)) {
+      s <- add_event(s, b$time, sprintf("Bruch erkannt und angepasst (Versatz %+.2f)", b$shift))
+      s <- adjust_breaks(s, b$time, ref)
+    }
   }
   f <- if (is.null(col$fill)) list() else col$fill
   if (!isFALSE(f$enabled)) {
@@ -56,11 +64,13 @@ align_ref <- function(ref, t_ref, t_new) {
 #' @param refs named list of reference series (same names as variables),
 #'   each a data frame with `time` and `value`
 #' @param cal named list of calibration tables (`time`, `offset`)
+#' @param decisions expert decisions, see [read_decisions()]
 #' @return data frame with `time` and, per variable, the columns
 #'   `<var>`, `<var>_raw`, `<var>_flag`, `<var>_unc`; the processing log
-#'   is in `attr(, "log")`, the validation report in `attr(, "report")`
+#'   is in `attr(, "log")`, the validation report in `attr(, "report")`,
+#'   events (breaks, calibrations, decisions) in `attr(, "events")`
 #' @export
-harmonize_table <- function(df, schema, refs = list(), cal = list()) {
+harmonize_table <- function(df, schema, refs = list(), cal = list(), decisions = NULL) {
   if (!is.list(schema)) schema <- read_schema(schema)
   rep <- validate_table(df, schema)
   d <- attr(rep, "data")
@@ -68,11 +78,14 @@ harmonize_table <- function(df, schema, refs = list(), cal = list()) {
   if (is.null(tcol) || !(tcol %in% names(d))) stop("schema needs time$column for time series")
   vars <- names(schema$columns)[vapply(schema$columns, function(c) c$type %in% c("numeric", "integer"), TRUE)]
   vars <- intersect(vars, names(d))
-  out <- NULL; log <- empty_log()
+  out <- NULL; events <- NULL
+  log <- validation_log(rep, schema)
   for (v in vars) {
     r <- refs[[v]]
     rv <- if (is.null(r)) NULL else align_ref(r$value, r$time, d[[tcol]])
-    s <- harmonize_series(d[[tcol]], d[[v]], v, schema$columns[[v]], ref = rv, cal = cal[[v]], step = schema$time$interval)
+    dv <- if (is.null(decisions)) NULL else decisions[decisions$variable == v, , drop = FALSE]
+    s <- harmonize_series(d[[tcol]], d[[v]], v, schema$columns[[v]], ref = rv, cal = cal[[v]], step = schema$time$interval, decisions = dv)
+    events <- rbind(events, attr(s, "eh")$events)
     part <- data.frame(time = s$time, s$value, s$raw, s$flag, s$unc)
     names(part) <- c("time", v, paste0(v, c("_raw", "_flag", "_unc")))
     out <- if (is.null(out)) part else merge(out, part, by = "time", all = TRUE)
@@ -84,11 +97,11 @@ harmonize_table <- function(df, schema, refs = list(), cal = list()) {
     for (i in unique(v$row)) for (nm in intersect(all.vars(parse(text = v$rule[v$row == i][1])), vars)) {
       fc <- paste0(nm, "_flag"); if (out[[fc]][i] %in% c(0L, 3L)) out[[fc]][i] <- 1L
     }
-    log <- rbind(log, data.frame(variable = "*", step = "qc", method = "consistency", n = nrow(v), details = paste(rules, collapse = " | "),
-                                 at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")))
+    log <- rbind(log, log_row("*", "qc", "consistency", nrow(v), paste(rules, collapse = " | ")))
   }
   attr(out, "log") <- log
   attr(out, "report") <- rep
+  attr(out, "events") <- events
   out
 }
 
@@ -96,19 +109,19 @@ harmonize_table <- function(df, schema, refs = list(), cal = list()) {
 #'
 #' Meant to run regularly (cron, systemd timer) on the server that holds
 #' the central storage, e.g. on the Nextcloud folder `Eingang`. For each
-#' file the schema is chosen by `file_pattern`. Valid files are harmonised,
-#' stored with a catalogue entry and the original is archived; invalid
-#' files go to `rejected` together with an HTML report.
+#' file the schema is chosen by `file_pattern`. Valid files are harmonised
+#' and stored with [document_dataset()] (data, processing log, metadata,
+#' profile page, catalogue entry, overview page); the original is archived
+#' in `original/`. Invalid files go to `rejected` together with an HTML
+#' report.
 #'
 #' @param inbox folder with new files
-#' @param accepted folder for harmonised data
+#' @param accepted folder for harmonised data (central storage)
 #' @param rejected folder for files with errors
 #' @param schema_dir folder with schema files
-#' @param catalog path of the catalogue CSV
 #' @return data frame with one row per processed file
 #' @export
-process_inbox <- function(inbox, accepted, rejected, schema_dir = system.file("schemas", package = "envharmon"),
-                          catalog = file.path(accepted, "katalog.csv")) {
+process_inbox <- function(inbox, accepted, rejected, schema_dir = system.file("schemas", package = "envharmon")) {
   for (d in c(accepted, rejected, file.path(accepted, "original"))) dir.create(d, recursive = TRUE, showWarnings = FALSE)
   schemas <- lapply(list.files(schema_dir, pattern = "\\.ya?ml$", full.names = TRUE), read_schema)
   files <- list.files(inbox, pattern = "\\.(csv|txt|xlsx|xls)$", full.names = TRUE, ignore.case = TRUE)
@@ -133,15 +146,11 @@ process_inbox <- function(inbox, accepted, rejected, schema_dir = system.file("s
       file.rename(f, file.path(rejected, basename(f)))
       return(data.frame(file = basename(f), schema = s$name, status = "abgelehnt", errors = ne, warnings = nw))
     }
-    data <- if (!is.null(s$time$column)) harmonize_table(read_any(f), s) else attr(rep, "data")
-    outf <- file.path(accepted, paste0(stem, "_harmonisiert.csv"))
-    tcols <- vapply(data, inherits, logical(1), "POSIXct")
-    w <- data; w[tcols] <- lapply(w[tcols], format, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-    utils::write.csv(w, outf, row.names = FALSE, fileEncoding = "UTF-8", na = "")
-    if (!is.null(attr(data, "log"))) utils::write.csv(attr(data, "log"), file.path(accepted, paste0(stem, "_protokoll.csv")), row.names = FALSE, fileEncoding = "UTF-8")
-    write_report(rep, file.path(accepted, paste0(stem, "_bericht")))
-    catalog_add(catalog_entry(data, s, outf, list(source = basename(f))), catalog)
-    file.rename(f, file.path(accepted, "original", basename(f)))
+    started <- Sys.time()
+    data <- if (!is.null(s$time$column)) harmonize_table(read_any(f), s) else harmonize_records(read_any(f), s)
+    arch <- file.path(accepted, "original", basename(f))
+    file.rename(f, arch)
+    document_dataset(data, stem, s, accepted, inputs = c(rohdaten = arch), meta = list(source = basename(f)), started = started)
     data.frame(file = basename(f), schema = s$name, status = "\u00fcbernommen", errors = 0, warnings = nw)
   })
   if (!length(res)) return(data.frame(file = character(), schema = character(), status = character(), errors = integer(), warnings = integer()))

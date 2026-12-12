@@ -8,20 +8,17 @@ process_inbox(
   inbox,
   accepted,
   rejected,
-  schema_dir = system.file("schemas", package = "envharmon"),
-  catalog = file.path(accepted, "katalog.csv")
+  schema_dir = system.file("schemas", package = "envharmon")
 )
 }
 \arguments{
 \item{inbox}{folder with new files}
 
-\item{accepted}{folder for harmonised data}
+\item{accepted}{folder for harmonised data (central storage)}
 
 \item{rejected}{folder for files with errors}
 
 \item{schema_dir}{folder with schema files}
-
-\item{catalog}{path of the catalogue CSV}
 }
 \value{
 data frame with one row per processed file
@@ -29,7 +26,9 @@ data frame with one row per processed file
 \description{
 Meant to run regularly (cron, systemd timer) on the server that holds
 the central storage, e.g. on the Nextcloud folder `Eingang`. For each
-file the schema is chosen by `file_pattern`. Valid files are harmonised,
-stored with a catalogue entry and the original is archived; invalid
-files go to `rejected` together with an HTML report.
+file the schema is chosen by `file_pattern`. Valid files are harmonised
+and stored with [document_dataset()] (data, processing log, metadata,
+profile page, catalogue entry, overview page); the original is archived
+in `original/`. Invalid files go to `rejected` together with an HTML
+report.
 }

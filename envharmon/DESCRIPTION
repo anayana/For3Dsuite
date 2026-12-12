@@ -11,11 +11,17 @@ Description: Tools to bring heterogeneous long-term environmental data
     break detection (SNHT, Pettitt) and adjustment, gap filling with
     documented uncertainty, schema-based validation of incoming CSV and
     Excel files, Excel entry templates, a data catalogue and a processing
-    log. Raw values are never overwritten.
+    log. Every change is documented: per-value flags, a processing log
+    with method, parameters, person and software version, expert
+    decisions, versions, ISO 19115/19139 metadata with lineage and W3C
+    PROV provenance. For each dataset an interactive profile page with
+    summary statistics and charts is created, plus an overview page of the
+    whole catalogue. Raw values are never overwritten.
 License: GPL (>= 3)
+Copyright: see file inst/COPYRIGHTS (bundled plotly.js and Leaflet)
 Encoding: UTF-8
 Depends: R (>= 4.1)
-Imports: stats, utils, tools, yaml, MASS
-Suggests: readxl, openxlsx, sf, terra, shiny, testthat (>= 3.0.0)
+Imports: stats, utils, tools, graphics, grDevices, yaml, MASS, jsonlite
+Suggests: readxl, openxlsx, sf, terra, shiny, xml2, testthat (>= 3.0.0)
 Config/testthat/edition: 3
 RoxygenNote: 7.3.1

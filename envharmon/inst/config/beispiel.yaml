@@ -3,24 +3,56 @@
 ausgabe: ../ausgabe
 # schemas: ../schemas        # eigener Schemaordner, sonst die mitgelieferten
 
+# Angaben fuer alle Datensaetze (einzelne Datensaetze koennen sie ueberschreiben)
+metadaten:
+  organisation: Nationalpark Hainich
+  email: ""                   # Funktionsadresse fuer Rueckfragen
+  license: CC-BY-4.0
+
+# Kartengrund der Steckbriefe (Standard: OpenStreetMap); url: "" fuer keinen
+# kartengrund:
+#   url: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+#   attribution: "&copy; OpenStreetMap-Mitwirkende"
+
 datensaetze:
   - name: klima_weberstedt
     schema: klimastation
     datei: ../rohdaten/klima_weberstedt_1998-2025.csv
-    nachbarn:                 # Referenzreihe fuer Nachbarschaftspruefung, Bruecherkennung, Lueckenfuellung
+    nachbarn:                 # Referenz fuer Nachbarpruefung, Bruchsuche, Lueckenfuellung
       - variable: lufttemperatur
         datei: ../rohdaten/klima_turm_de-hai.csv
-    kalibrierung:             # CSV mit Spalten Zeit, Versatz (Sensor minus Referenz)
+    kalibrierung:             # CSV: Zeitpunkt, Versatz (Sensor minus Referenz)
       - variable: lufttemperatur
         datei: ../rohdaten/kalibrierung_weberstedt_ta.csv
+    entscheidungen: ../rohdaten/entscheidungen_weberstedt.csv   # fachliche Entscheidungen zu markierten Werten
     meta:
       title: Klimastation Weberstedt, Stundenwerte
-      creator: Nationalpark Hainich
-      license: CC-BY-4.0
+      creator: Name der verantwortlichen Person
+      description: Lufttemperatur, Feuchte, Niederschlag, Strahlung und Wind seit 1998
+      keywords: Klima; Wetterstation; Hainich
+      topic: climatologyMeteorologyAtmosphere
+      lon: 10.52
+      lat: 51.08
 
   - name: inventur_2020
     schema: baumdaten
     datei: ../rohdaten/inventur_2020.xlsx
     meta:
       title: Stichprobeninventur 2020, Baumdaten
-      creator: Nationalpark Hainich
+      topic: biota
+
+  - name: wegenetz
+    typ: vektor
+    datei: ../rohdaten/wege.shp
+    meta:
+      title: Wegenetz
+      topic: transportation
+
+  - name: dgm_2016
+    typ: raster
+    datei: ../rohdaten/dgm1_2016.tif
+    aufloesung: 1
+    methode: bilinear
+    meta:
+      title: Digitales Geländemodell 2016
+      topic: elevation

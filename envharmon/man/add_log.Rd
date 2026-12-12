@@ -4,7 +4,7 @@
 \alias{add_log}
 \title{Append an entry to the processing log}
 \usage{
-add_log(s, step, method, n, details = "")
+add_log(s, step, method, n, details = "", actor = "automatisch")
 }
 \arguments{
 \item{s}{an `eh_series`}
@@ -15,11 +15,16 @@ add_log(s, step, method, n, details = "")
 
 \item{n}{number of affected values}
 
-\item{details}{free text with parameters}
+\item{details}{free text with parameters or reasons}
+
+\item{actor}{"automatisch" or the person who decided}
 }
 \value{
 the series with updated log
 }
 \description{
-Append an entry to the processing log
+Every entry records what was done (`step`, `method`, a German
+description), how (`details` with the parameters), how many values were
+affected, who did it (`actor`: "automatisch" or the name of a person),
+when, and with which software version.
 }

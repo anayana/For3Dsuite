@@ -1,5 +1,6 @@
 name: standorte
 title: Mess- und Probestandorte
+topic: environment
 file_pattern: "^(standort|messpunkt)"
 key: [standort_id]
 coordinates:

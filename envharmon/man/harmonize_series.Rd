@@ -11,7 +11,8 @@ harmonize_series(
   col = list(),
   ref = NULL,
   cal = NULL,
-  step = NULL
+  step = NULL,
+  decisions = NULL
 )
 }
 \arguments{
@@ -28,9 +29,13 @@ harmonize_series(
 \item{cal}{optional data frame with `time` and `offset` of calibration checks}
 
 \item{step}{time step (seconds or string); `NULL` uses the median step}
+
+\item{decisions}{expert decisions for this variable, see [read_decisions()];
+applied after the automatic checks and before drift correction}
 }
 \value{
-`eh_series`
+`eh_series`; detected breaks, calibration checks and decisions
+  are kept as events in `attr(, "eh")$events`
 }
 \description{
 Order of steps: regular time grid, physical limits, spike, step and

@@ -1,5 +1,6 @@
 name: klimastation
 title: Klimastation (Logger-Export)
+topic: climatologyMeteorologyAtmosphere
 file_pattern: "^klima"
 time:
   column: zeit
@@ -36,6 +37,7 @@ columns:
     min: 0
     max: 80
     description: Niederschlagssumme je Zeitschritt
+    aggregate: sum            # Steckbrief: Summen statt Mittelwerte
     aliases: [precip, rr, ns, regen]
     qc: {spike: false, persistence: 6, persistence_ignore: [0]}
     fill: {enabled: false}

@@ -1,0 +1,8 @@
+envharmon bundles the following JavaScript libraries in inst/lib:
+
+plotly.js 2.35.2 (cartesian partial bundle, minified)
+  Copyright (c) 2021 Plotly, Inc. MIT License, see inst/lib/LICENSE.plotly.txt
+
+Leaflet 1.9.4
+  Copyright (c) 2010-2023, Volodymyr Agafonkin; Copyright (c) 2010-2011, CloudMade.
+  BSD 2-Clause License, see inst/lib/LICENSE.leaflet.txt

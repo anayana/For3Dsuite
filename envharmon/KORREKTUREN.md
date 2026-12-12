@@ -4,7 +4,8 @@ Grundsätze:
 - **Rohwerte werden nie überschrieben.** Jede Reihe trägt Rohwert, korrigierten Wert, Flag und Unsicherheit.
 - **Flags je Wert:** 0 in Ordnung · 1 verdächtig · 2 fehlerhaft (entfernt) · 3 korrigiert · 4 gefüllt (Interpolation) · 5 gefüllt (Modell/Nachbar) · 9 fehlt.
 - **Automatisch korrigiert wird nur, was eindeutig ist.** Zweifelsfälle werden markiert (Flag 1) und kommen in den Prüfbericht.
-- **Jeder Schritt steht im Protokoll** (Methode, Parameter, Anzahl betroffener Werte, Zeitpunkt).
+- **Jeder Schritt steht im Protokoll** (Methode in Klartext, Einstellungen, Anzahl betroffener Werte, wer, wann, Softwareversion) und in den Metadaten (ISO 19115 Herkunft, W3C PROV).
+- **Fachliche Entscheidungen** zu markierten Werten (bestätigen, verwerfen, ersetzen) nur mit Name und Begründung; sie stehen im Protokoll wie automatische Schritte.
 
 Stand: ✔ im Paket · ◐ teilweise · ○ geplant oder mit vorhandenem freiem Werkzeug
 
