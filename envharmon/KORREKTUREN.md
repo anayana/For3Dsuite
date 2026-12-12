@@ -50,6 +50,12 @@ Stand: ✔ im Paket · ◐ teilweise · ○ geplant oder mit vorhandenem freiem 
 | Sensorwechsel, Umsetzen, neue Hütte | Erkennung mit SNHT und Pettitt (binäre Segmentierung) gegen Referenz | ✔ |
 | | Anpassung an das jüngste Segment: Mittelwert oder Quantile | ✔ |
 | | Stationsgeschichte (Metadaten) hat Vorrang vor Statistik | ◐ (Bruchdaten können vorgegeben werden) |
+| Brüche in einem ganzen Messnetz | `homogenize_network()`: Referenz aus den 5 am besten korrelierten Nachbarn, SNHT auf Jahresmittel und Sommer-minus-Winter zugleich, Bruchmonat verfeinert, bis zu 3 Runden | ✔ |
+| | Anpassung mit gemeinsamem ANOVA-Modell des Netzes (Caussinus & Mestre 2004, Korrekturkern von HOMER), je Kalendermonat, harmonisch geglättet | ✔ |
+| | einzelne Ausreißer gegen die Referenz ersetzt | ✔ |
+| | climatol (Guijarro, GPL) als zweites Verfahren: `method = "climatol"` | ✔ |
+| | HOMER selbst | ✗ (Programm nicht beziehbar, Lizenz nicht prüfbar, interaktiv) |
+| Prüfung der Verfahren | Benchmark MULTITEST (Format COST HOME) mit bekannten, eingebauten Brüchen: `run_benchmark()`, `inst/scripts/benchmark.R` | ✔ |
 
 ## E Lücken füllen
 

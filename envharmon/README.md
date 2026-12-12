@@ -81,6 +81,8 @@ Schemas (was eine Datei enthalten muss) liegen als YAML in `inst/schemas/`: `kli
 | Einlesen | `read_any`, `parse_time`, `parse_number`, `clean_names`, `convert_units`, `harmonize_codes` |
 | Prüfen | `validate_table`, `validate_file`, `write_report`, `qc_range`, `qc_spike`, `qc_step`, `qc_persistence`, `qc_climatology`, `qc_neighbors`, `qc_consistency` |
 | Korrigieren | `correct_drift`, `estimate_drift`, `detect_breaks`, `adjust_breaks`, `fill_gaps`, `regularize`, `correct_clock_drift` |
+| Messnetz | `homogenize_network` (eigenes Verfahren oder climatol), `homogenize_climatol`, `read_home` |
+| Benchmark | `run_benchmark`, `benchmark_metrics`, `true_breaks`, `break_scores` |
 | Raum | `fix_coordinates`, `harmonize_vector`, `harmonize_raster`, `fit_cross_calibration` |
 | Ablauf | `harmonize_series`, `harmonize_table`, `harmonize_records`, `process_inbox` |
 | Dokumentation | `document_dataset`, `read_decisions`, `apply_decisions`, `compare_versions`, `write_iso_metadata`, `write_provenance`, `write_profile`, `write_overview`, `catalog_entry`, `catalog_add`, `log_entry` |
@@ -100,11 +102,63 @@ Die Kalibrierwerte der Demo sind fehlerfrei; in der Praxis liegt ihre Unsicherhe
 
 ![Vorher/Nachher](abbildungen/demo_vorher_nachher.png)
 
+## Homogenisierung im Messnetz und Benchmark
+
+`homogenize_network()` sucht und korrigiert Brüche gemeinsam für alle Stationen eines Netzes, wahlweise mit
+
+- **eigenem Verfahren** (`method = "envharmon"`): Referenz aus den 5 am besten korrelierten Nachbarn; Bruchsuche mit SNHT auf Jahresmittel und Sommer-minus-Winter zugleich; Bruchmonat verfeinert; bis zu 3 Runden. Korrektur mit einem gemeinsamen ANOVA-Modell des ganzen Netzes (Caussinus & Mestre 2004; das ist der Korrekturkern von HOMER), je Kalendermonat und geglättet. Danach werden einzelne Ausreißer gegen die Referenz ersetzt.
+- **climatol** (`method = "climatol"`, Guijarro, CRAN, GPL ≥ 3): envharmon schreibt die Eingabedateien, ruft `climatol::homogen()` auf und liest die homogenisierten Reihen und Brüche zurück. Alles landet mit Flags, Protokoll und Ereignissen in den Metadaten.
+
+Eingabe ist eine Matrix mit Monatswerten oder eine Liste von Zeitreihen beliebiger Auflösung. Bei Tages- oder Stundenwerten gilt die Monatskorrektur für jeden Wert des Monats.
+
+**HOMER** ist nicht eingebunden. Das Programm war über keine erreichbare Quelle zu bekommen, seine Lizenz ließ sich nicht prüfen, und es arbeitet interaktiv. Sein Korrekturkern (ANOVA) steckt im eigenen Verfahren.
+
+### Prüfung mit bekannten, eingebauten Brüchen
+
+Die Originaldaten des HOME-Benchmarks (Venema et al. 2012) waren von hier aus nicht abrufbar: Der Server der Uni Bonn und homogenisation.org sind nicht erreichbar. Geprüft wurde deshalb mit dem Nachfolge-Benchmark **MULTITEST TEMP12**: Domonkos, Guijarro, Brunet, Venema, Sigró, Zenodo-Datensatz 4421765, Lizenz CC-BY-4.0. Er nutzt dasselbe Dateiformat wie HOME.
+
+Der Benchmark umfasst 12 Datensätze mit Monatstemperaturen, 6 synthetische und 6 Surrogat-Datensätze. Jeder enthält:
+
+- die wahren Reihen;
+- Reihen mit eingebauten Brüchen, jahreszeitlich wechselnden Inhomogenitäten, Ausreißern und Lücken;
+- die Ergebnisse von 9 etablierten Verfahren.
+
+Die Netze 1–10 von U1, Y1 und U5 dienten zur Wahl der Einstellungen. Bewertet wurde auf anderen Netzen: Netze 11–30 aller 12 Datensätze, zusammen 240 Netze. Die Maße stammen von Venema et al. (2012): zentrierter RMSE der Monats- und Jahreswerte sowie Trendfehler der Stationen und des Netzmittels. Kleiner ist besser.
+
+| Verfahren | CRMSE Monat (K) | CRMSE Jahr (K) | Trendfehler Station (K/100 a) | Trendfehler Netzmittel (K/100 a) | Brüche gefunden | Fehlalarme |
+|---|---|---|---|---|---|---|
+| unbearbeitet | 0,65 | 0,55 | 1,42 | 0,54 | – | – |
+| ACMANT v4 | 0,29 | 0,20 | 0,43 | 0,35 | – | – |
+| Climatol-2 (veröffentlicht) | 0,35 | 0,23 | 0,54 | 0,47 | – | – |
+| **climatol 4.5 über envharmon** | 0,37 | 0,24 | 0,51 | 0,41 | 39 % | 15 % |
+| **envharmon (eigenes Verfahren)** | 0,37 | 0,28 | 0,55 | 0,50 | 37 % | 38 % |
+| PHA | 0,43 | 0,29 | 0,72 | 0,42 | – | – |
+| RHtests | 0,43 | 0,28 | 0,60 | 0,56 | – | – |
+
+Die Tabelle zeigt eine Auswahl. Alle 11 Verfahren stehen in `abbildungen/benchmark_verfahren.csv`, die Werte je Datensatz in `benchmark_datensaetze.csv`, die Werte je Netz in `benchmark_netze.csv`. Bruchtreffer zählen bei höchstens 12 Monaten Abstand und nur für eingebaute Brüche ab 0,2 K. Für die veröffentlichten Ergebnisse gibt es keine Bruchlisten.
+
+**Ergebnis:**
+
+- Die climatol-Anbindung arbeitet richtig. Sie liegt nahe an den veröffentlichten Climatol-2-Ergebnissen, beim Trend sogar etwas besser. Sie ist das empfohlene Standardverfahren für die Messnetze.
+- Das eigene Verfahren halbiert den Fehler der Rohdaten. Bei Monatswerten ist es so gut wie climatol und besser als PHA, RHtests und MASH. Bei Jahreswerten und beim Netzmittel ist es schwächer und hat mehr Fehlalarme.
+- Das eigene Verfahren ist etwa 50-mal schneller (1 s statt 67 s je Netz) und eignet sich zur schnellen Vorprüfung.
+- Kein frei verfügbares Verfahren erreicht ACMANT v4.
+
+![Benchmark](abbildungen/benchmark.png)
+
+Selbst nachrechnen: `Base_MULTITEST_TEMP12.zip` von Zenodo laden (Datensatz 4421765) und entpacken. Dann ausführen:
+
+`Rscript inst/scripts/benchmark.R Base_MULTITEST_TEMP12 ergebnis 11:30 4`
+
+Mit 4 Kernen dauert das etwa 75 Minuten, fast ausschließlich für climatol.
+
+Benchmarkdaten: Domonkos P., Guijarro J. A., Brunet M., Venema V., Sigró J. (2020): Benchmark dataset of MULTITEST – TEMP12. Zenodo, CC-BY-4.0.
+
 ## Veröffentlichung
 
 - **Software:** Paket mit Zenodo-DOI archivieren; Artikel in *The R Journal* (kostenlos, frei zugänglich) oder *Environmental Modelling & Software* (Abo-Weg, ohne Gebühr). Im Artikeltext nur die Zenodo-DOI nennen.
 - **Daten:** harmonisierter 28-Jahres-Datensatz mit DOI (Zenodo oder REFODAT), beschrieben im selben Artikel.
-- **Neu daran:** nicht die Einzelmethoden, sondern die durchgehende, schemagesteuerte Kette vom Eingangsordner bis zum Katalog mit Flags und Protokoll – angewandt auf 28 Jahre Nationalparkdaten. Für den Artikel nötig: Prüfung an echten Daten (z. B. Vergleich mit DWD-Stationen) und Vergleich mit etablierten Homogenisierungsverfahren.
+- **Neu daran:** nicht die Einzelmethoden, sondern die durchgehende, schemagesteuerte Kette vom Eingangsordner bis zum Katalog mit Flags und Protokoll – angewandt auf 28 Jahre Nationalparkdaten. Vergleich mit etablierten Homogenisierungsverfahren: erledigt (Benchmark oben). Für den Artikel noch nötig: Prüfung an echten Daten, z. B. Vergleich mit DWD-Stationen.
 
 ## Tests
 
