@@ -1,0 +1,21 @@
+Package: envharmon
+Type: Package
+Title: Quality Control, Correction and Harmonisation of Long-Term Environmental Data
+Version: 0.1.0
+Authors@R: person("Nationalpark Hainich", "Geodatenmanagement", role = c("aut", "cre"), email = "geodaten@example.org")
+Description: Tools to bring heterogeneous long-term environmental data
+    (station and sensor time series, field inventories, coordinates,
+    vector and raster data) into one consistent form. Includes parsing of
+    mixed date, number and coordinate formats, unit conversion, rule-based
+    quality control with per-value flags, sensor drift correction,
+    break detection (SNHT, Pettitt) and adjustment, gap filling with
+    documented uncertainty, schema-based validation of incoming CSV and
+    Excel files, Excel entry templates, a data catalogue and a processing
+    log. Raw values are never overwritten.
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: stats, utils, tools, yaml, MASS
+Suggests: readxl, openxlsx, sf, terra, shiny, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1

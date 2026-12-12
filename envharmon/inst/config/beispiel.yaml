@@ -1,0 +1,26 @@
+# Beispielkonfiguration fuer harmonisieren.R
+# Pfade relativ zu dieser Datei oder absolut.
+ausgabe: ../ausgabe
+# schemas: ../schemas        # eigener Schemaordner, sonst die mitgelieferten
+
+datensaetze:
+  - name: klima_weberstedt
+    schema: klimastation
+    datei: ../rohdaten/klima_weberstedt_1998-2025.csv
+    nachbarn:                 # Referenzreihe fuer Nachbarschaftspruefung, Bruecherkennung, Lueckenfuellung
+      - variable: lufttemperatur
+        datei: ../rohdaten/klima_turm_de-hai.csv
+    kalibrierung:             # CSV mit Spalten Zeit, Versatz (Sensor minus Referenz)
+      - variable: lufttemperatur
+        datei: ../rohdaten/kalibrierung_weberstedt_ta.csv
+    meta:
+      title: Klimastation Weberstedt, Stundenwerte
+      creator: Nationalpark Hainich
+      license: CC-BY-4.0
+
+  - name: inventur_2020
+    schema: baumdaten
+    datei: ../rohdaten/inventur_2020.xlsx
+    meta:
+      title: Stichprobeninventur 2020, Baumdaten
+      creator: Nationalpark Hainich

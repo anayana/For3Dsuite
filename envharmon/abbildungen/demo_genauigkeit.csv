@@ -1,0 +1,6 @@
+"Kennzahl","Rohdaten","mit_Kalibrierung","nur_Nachbarstation"
+"RMSE gesamt (K)",0.84,0.04,0.15
+"mittlerer Fehler Driftphase (K)",-0.39,0,-0.03
+"RMSE gefüllte Lücken (K)",NA,0.37,0.37
+"Anteil Werte vorhanden (%)",99.09,100,100
+"Rohwerte verworfen und ersetzt",NA,57,57

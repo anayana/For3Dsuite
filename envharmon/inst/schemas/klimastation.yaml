@@ -1,0 +1,60 @@
+name: klimastation
+title: Klimastation (Logger-Export)
+file_pattern: "^klima"
+time:
+  column: zeit
+  tz: Etc/GMT-1
+  interval: 1 hour
+key: [zeit]
+columns:
+  zeit:
+    type: datetime
+    required: true
+    description: Messzeitpunkt, Logger-Uhr in Winterzeit (UTC+1)
+    aliases: [datum_zeit, datum_uhrzeit, timestamp, date_time, time, datum]
+  lufttemperatur:
+    type: numeric
+    unit: degC
+    min: -35
+    max: 42
+    warn_min: -25
+    warn_max: 38
+    description: Lufttemperatur in 2 m
+    aliases: [lufttemp, ta, t_air, temp, temperatur, {name: lufttemp_f, unit: degF}]
+    qc: {spike: 6, step: 6, persistence: 6, climatology: true}
+  rel_feuchte:
+    type: numeric
+    unit: "%"
+    min: 0
+    max: 100
+    description: relative Luftfeuchte in 2 m
+    aliases: [rh, rf, feuchte, luftfeuchte]
+    qc: {spike: 6, persistence: 12}
+  niederschlag:
+    type: numeric
+    unit: mm
+    min: 0
+    max: 80
+    description: Niederschlagssumme je Zeitschritt
+    aliases: [precip, rr, ns, regen]
+    qc: {spike: false, persistence: 6, persistence_ignore: [0]}
+    fill: {enabled: false}
+  globalstrahlung:
+    type: numeric
+    unit: W/m2
+    min: 0
+    max: 1400
+    description: Globalstrahlung
+    aliases: [rad, sw_in, strahlung, global_radiation]
+    qc: {spike: 8, persistence: 6, persistence_ignore: [0]}
+  windgeschwindigkeit:
+    type: numeric
+    unit: m/s
+    min: 0
+    max: 60
+    description: mittlere Windgeschwindigkeit
+    aliases: [ws, wind, wind_speed, {name: wind_kmh, unit: km/h}]
+    qc: {spike: 8, persistence: 12, persistence_ignore: [0]}
+rules:
+  - rule: "is.na(rel_feuchte) | rel_feuchte <= 100"
+    severity: error
