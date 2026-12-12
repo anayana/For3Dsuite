@@ -1,0 +1,71 @@
+name: baumdaten
+title: Baumdaten der Stichprobeninventur
+file_pattern: "^(baum|inventur)"
+key: [probekreis, baum_nr, aufnahmejahr]
+coordinates:
+  x: rechtswert
+  "y": hochwert
+  crs: 25832
+  bbox: [585000, 5645000, 615000, 5680000]
+columns:
+  probekreis:
+    type: character
+    required: true
+    pattern: "^[0-9]{1,5}$"
+    description: Nummer des Probekreises
+    aliases: [pk, plot, plot_id, probekreis_nr]
+  baum_nr:
+    type: integer
+    required: true
+    min: 1
+    max: 999
+    description: Baumnummer im Probekreis
+    aliases: [baum, tree_id, nr]
+  aufnahmejahr:
+    type: integer
+    required: true
+    min: 1990
+    max: 2035
+    description: Jahr der Aufnahme
+    aliases: [jahr, year, inventurjahr]
+  baumart:
+    type: character
+    required: true
+    map: tree_species
+    description: Baumart (Kuerzel, deutscher oder wissenschaftlicher Name)
+    aliases: [ba, art, species]
+  bhd_cm:
+    type: numeric
+    unit: cm
+    min: 7
+    max: 250
+    warn_max: 150
+    description: Brusthoehendurchmesser in 1,3 m
+    aliases: [bhd, dbh, d13, {name: bhd_mm, unit: mm}]
+  hoehe_m:
+    type: numeric
+    unit: m
+    min: 1
+    max: 55
+    warn_max: 45
+    description: Baumhoehe
+    aliases: [hoehe, h, height]
+  zustand:
+    type: character
+    allowed: [lebend, tot_stehend, tot_liegend]
+    description: Zustand des Baums
+    aliases: [status]
+  rechtswert:
+    type: numeric
+    description: Rechtswert ETRS89 / UTM 32N
+    aliases: [x, easting, ostwert]
+  hochwert:
+    type: numeric
+    description: Hochwert ETRS89 / UTM 32N
+    aliases: [y, northing, nordwert]
+  bemerkung:
+    type: character
+    aliases: [notiz, kommentar]
+rules:
+  - rule: "is.na(hoehe_m) | is.na(bhd_cm) | hoehe_m / (bhd_cm / 100) < 150"
+    severity: warning

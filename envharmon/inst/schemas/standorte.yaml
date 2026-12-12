@@ -1,0 +1,42 @@
+name: standorte
+title: Mess- und Probestandorte
+file_pattern: "^(standort|messpunkt)"
+key: [standort_id]
+coordinates:
+  x: rechtswert
+  "y": hochwert
+  crs: 25832
+  bbox: [585000, 5645000, 615000, 5680000]
+columns:
+  standort_id:
+    type: character
+    required: true
+    pattern: "^[A-Za-z0-9_-]+$"
+    aliases: [id, station, station_id]
+  name:
+    type: character
+    aliases: [bezeichnung]
+  typ:
+    type: character
+    allowed: [klimastation, bodenfeuchte, dendrometer, saftfluss, wildkamera, akustik, probekreis, sonstiges]
+    aliases: [art, sensor]
+  rechtswert:
+    type: numeric
+    required: true
+    aliases: [x, easting, ostwert, lon, laenge]
+  hochwert:
+    type: numeric
+    required: true
+    aliases: [y, northing, nordwert, lat, breite]
+  hoehe_m:
+    type: numeric
+    min: 150
+    max: 600
+    description: Gelaendehoehe ueber NHN (DHHN2016)
+    aliases: [hoehe, elevation, z]
+  seit:
+    type: date
+    aliases: [beginn, start]
+  bis:
+    type: date
+    aliases: [ende, end]
